@@ -1,0 +1,139 @@
+{
+ "students": [
+  {
+   "persona_id": "demo_data",
+   "name": "Aarav Mehta",
+   "email": "aarav.demo@learning-buddy.local",
+   "title": "Aarav, future data scientist",
+   "subtitle": "Knows some Python, new to machine learning",
+   "goal_text": "I want to become a data scientist",
+   "profile": {
+    "goal_id": "data_scientist",
+    "self_declared_skills": {
+     "programming": 0.6,
+     "probability_statistics": 0.4
+    },
+    "diagnostic_scores": [
+     {
+      "skill_id": "programming",
+      "score": 0.7,
+      "n_items": 6
+     },
+     {
+      "skill_id": "probability_statistics",
+      "score": 0.5,
+      "n_items": 6
+     },
+     {
+      "skill_id": "data_science_ml",
+      "score": 0.3,
+      "n_items": 6
+     }
+    ],
+    "constraints": {
+     "hours_per_week": 10
+    },
+    "preferences": [
+     "learning:projects"
+    ]
+   }
+  },
+  {
+   "persona_id": "demo_software",
+   "name": "Kavya Iyer",
+   "email": "kavya.demo@learning-buddy.local",
+   "title": "Kavya, future developer",
+   "subtitle": "Codes every week, wants stronger algorithms",
+   "goal_text": "I want a software job",
+   "profile": {
+    "goal_id": "software_developer",
+    "self_declared_skills": {
+     "programming": 0.75,
+     "dsa": 0.4
+    },
+    "diagnostic_scores": [
+     {
+      "skill_id": "programming",
+      "score": 0.85,
+      "n_items": 6
+     },
+     {
+      "skill_id": "dsa",
+      "score": 0.4,
+      "n_items": 6
+     }
+    ],
+    "constraints": {
+     "hours_per_week": 8
+    },
+    "preferences": [
+     "learning:problems_first"
+    ]
+   }
+  },
+  {
+   "persona_id": "demo_analyst",
+   "name": "Meera Nair",
+   "email": "meera.demo@learning-buddy.local",
+   "title": "Meera, future data analyst",
+   "subtitle": "Good with numbers, new to SQL",
+   "goal_text": "I want to work with data in a business team",
+   "profile": {
+    "goal_id": "data_analyst",
+    "self_declared_skills": {
+     "probability_statistics": 0.6
+    },
+    "diagnostic_scores": [
+     {
+      "skill_id": "probability_statistics",
+      "score": 0.7,
+      "n_items": 6
+     },
+     {
+      "skill_id": "databases_systems",
+      "score": 0.2,
+      "n_items": 6
+     }
+    ],
+    "constraints": {
+     "hours_per_week": 6
+    },
+    "preferences": [
+     "learning:video"
+    ]
+   }
+  },
+  {
+   "persona_id": "demo_research",
+   "name": "Rohan Das",
+   "email": "rohan.demo@learning-buddy.local",
+   "title": "Rohan, research and simulation",
+   "subtitle": "Strong in calculus, new to numerical methods",
+   "goal_text": "I want to do research with simulations",
+   "profile": {
+    "goal_id": "scientific_computing",
+    "self_declared_skills": {
+     "math_calculus": 0.7
+    },
+    "diagnostic_scores": [
+     {
+      "skill_id": "math_calculus",
+      "score": 0.8,
+      "n_items": 6
+     },
+     {
+      "skill_id": "programming",
+      "score": 0.4,
+      "n_items": 6
+     }
+    ],
+    "constraints": {
+     "hours_per_week": 8
+    },
+    "preferences": [
+     "learning:reading"
+    ]
+   }
+  }
+ ]
+}
