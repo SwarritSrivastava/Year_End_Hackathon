@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { reviewApi } from "@/lib/api/review";
 
-export function PrismFeedback({ questionId }: { questionId: string }) {
+export function PrismFeedback({ questionId, attemptId }: { questionId: string; attemptId: string }) {
   const [loading, setLoading] = useState(false);
   const [revisit, setRevisit] = useState<string[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -12,7 +12,7 @@ export function PrismFeedback({ questionId }: { questionId: string }) {
     setLoading(true);
     setError(null);
     try {
-      setRevisit((await reviewApi.feedback(questionId)).revisit);
+      setRevisit((await reviewApi.feedback(questionId, attemptId)).revisit);
     } catch (error) {
       setError(error instanceof Error ? error.message : "Extra feedback is unavailable.");
     } finally {

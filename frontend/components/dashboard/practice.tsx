@@ -26,6 +26,7 @@ type Answered = {
   response: AnswerValue | null;
   skipped: boolean;
   grade: M.Grade;
+  attemptId: string | null;
   before: SkillSummary;
   after: SkillSummary;
   becameReady: boolean;
@@ -196,7 +197,7 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
         hint,
         time_spent_sec: Math.round((Date.now() - item.shownAt) / 1000),
       });
-      setAnswered({ choice, reason: extra.reason_choice, response: extra.response, skipped: choice === null && extra.response === null, ...r });
+      setAnswered({ choice, reason: extra.reason_choice, response: extra.response, skipped: choice === null && extra.response === null, attemptId: r.grade.attempt_id ?? null, ...r });
       setCount((c) => c + 1);
       void onChange();
       return null;
@@ -385,7 +386,7 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
         </p>
       )}
       {g.feedback && <p className="mt-2">{g.feedback}</p>}
-      {g.prism_feedback && <PrismFeedback questionId={q.question_id} />}
+      {g.prism_feedback && a.attemptId && <PrismFeedback questionId={q.question_id} attemptId={a.attemptId} />}
       {!g.correct && g.explanation && g.feedback !== g.explanation && <p className="mt-2 text-graphite">Worked through: {g.explanation}</p>}
       {moved.length > 0 && (
         <p className="mt-3 text-[0.9375rem] text-graphite">

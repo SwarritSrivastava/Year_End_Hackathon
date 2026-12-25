@@ -9,15 +9,18 @@ const queryPool = (...args) => pool.query(...args);
 export const prismEnabled = () =>
     process.env.SARVAM_PRISM_ENABLED === "1" && Boolean(process.env.SARVAM_API_KEY?.trim());
 
-export async function practiceFeedback(studentId, questionId, query = queryPool, call = sarvamRequest) {
+export async function practiceFeedback(studentId, questionId, attemptId, query = queryPool, call = sarvamRequest) {
     const question = findQuestion(questionId);
     if (question.pool !== "practice" || question.format !== "short_answer") {
         throw invalid("Feedback is only available for short-answer practice.", 404);
     }
+    if (typeof attemptId !== "string" || !/^[A-Za-z0-9_-]{1,200}$/.test(attemptId)) {
+        throw invalid("Submit this answer again, then ask for feedback.", 400);
+    }
     const { rows: [submitted] } = await query(
         `SELECT source, event->'engine'->>'response' AS response FROM student_events
-         WHERE student_id = $1 AND event->>'question_id' = $2 ORDER BY id DESC LIMIT 1`,
-        [studentId, questionId]
+         WHERE student_id = $1 AND event->>'question_id' = $2 AND event->>'event_id' = $3 ORDER BY id DESC LIMIT 1`,
+        [studentId, questionId, attemptId]
     );
     if (submitted?.source !== "exercise" || !submitted.response?.trim()) {
         throw invalid("Submit a written practice answer before asking for feedback.", 409);

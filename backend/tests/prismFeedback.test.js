@@ -7,10 +7,10 @@ const practice = questions.find((q) => q.pool === "practice" && q.format === "sh
 const mastery = questions.find((q) => q.pool === "mastery" && q.format === "short_answer");
 
 test("Prism reports a rubric point to revisit from the student's saved practice answer", async () => {
-    const result = await practiceFeedback("student", practice.question_id,
+    const result = await practiceFeedback("student", practice.question_id, "student-exercise-q1-123",
         async (sql, params) => {
-            assert.match(sql, /WHERE student_id = \$1/);
-            assert.deepEqual(params, ["student", practice.question_id]);
+            assert.match(sql, /event->>'event_id' = \$3/);
+            assert.deepEqual(params, ["student", practice.question_id, "student-exercise-q1-123"]);
             return { rows: [{ source: "exercise", response: "I explained part of this idea." }] };
         }, async (path, options) => {
             assert.equal(path, "/v2/systemone");
@@ -26,7 +26,9 @@ test("Prism reports a rubric point to revisit from the student's saved practice 
 
 test("assessment questions are rejected before any grading or provider call", async () => {
     const unexpected = async () => assert.fail("an assessment reached the provider");
-    await assert.rejects(() => practiceFeedback("student", mastery.question_id, unexpected, unexpected), { statusCode: 404 });
-    await assert.rejects(() => practiceFeedback("student", practice.question_id,
+    await assert.rejects(() => practiceFeedback("student", mastery.question_id, "x", unexpected, unexpected), { statusCode: 404 });
+    await assert.rejects(() => practiceFeedback("student", practice.question_id, "x",
+        async () => ({ rows: [] }), unexpected), { statusCode: 409 });
+    await assert.rejects(() => practiceFeedback("student", practice.question_id, "x",
         async () => ({ rows: [{ source: "mock_test", response: "A scheduled test answer." }] }), unexpected), { statusCode: 409 });
 });

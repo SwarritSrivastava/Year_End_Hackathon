@@ -6,6 +6,6 @@ export const reviewApi = {
   available: () => request<{ enabled: boolean }>("/me/review-questions"),
   generate: (kind: "note" | "lesson", id: string) =>
     post<{ questions: ReviewQuestion[] }>("/me/review-questions", { kind, id }),
-  feedback: (questionId: string) =>
-    post<{ revisit: string[] }>(`/questions/${encodeURIComponent(questionId)}/practice-feedback`),
+  feedback: (questionId: string, attemptId: string) =>
+    post<{ revisit: string[] }>(`/questions/${encodeURIComponent(questionId)}/practice-feedback`, { attempt_id: attemptId }),
 };

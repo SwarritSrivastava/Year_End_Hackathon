@@ -200,16 +200,26 @@ router.post("/questions/:qid/grade", requireAuth, wrap(async (req, res) => {
     await addEvents(req.user.id, [ev], { source: src, sessionId: session_id || null });
     const choiceItem = g.q.format === "mcq" || g.q.format === "two_tier";
     res.json({ correct: g.correct, misconception: g.misconception, score: g.score, time_sec: t.time, reopened: t.reopened,
-        ...(src === "exercise" ? { ...(choiceItem ? { answer: g.q.answer, reason_answer: g.q.reason_answer } : revealFields(g.q, g)),
+        ...(src === "exercise" ? { attempt_id: ev.event_id, ...(choiceItem ? { answer: g.q.answer, reason_answer: g.q.reason_answer } : revealFields(g.q, g)),
             ...(g.q.format === "short_answer" && typeof response === "string" && response.trim() && prismEnabled()
                 ? { prism_feedback: true } : {}),
             feedback: g.feedback, explanation: g.q.explanation } : {}) });
 }));
 
 const prismLimit = perStudent(12, "You've reached the hourly explanation feedback limit.");
-router.post("/questions/:qid/practice-feedback", requireAuth, prismLimit, dailySarvamLimit, wrap(async (req, res) => {
-    if (!prismEnabled()) throw bad("Extra practice feedback is off.", 503);
-    res.json(await practiceFeedback(req.user.id, req.params.qid));
+router.post("/questions/:qid/practice-feedback", requireAuth, (req, res, next) => {
+    if (!prismEnabled()) return res.status(503).json({ success: false, message: "Extra practice feedback is off." });
+    let question;
+    try { question = findQuestion(req.params.qid); } catch (error) { return next(error); }
+    if (question.pool !== "practice" || question.format !== "short_answer") {
+        return res.status(404).json({ success: false, message: "Feedback is only available for short-answer practice." });
+    }
+    if (typeof req.body?.attempt_id !== "string" || !/^[A-Za-z0-9_-]{1,200}$/.test(req.body.attempt_id)) {
+        return res.status(400).json({ success: false, message: "Submit this answer again, then ask for feedback." });
+    }
+    next();
+}, prismLimit, dailySarvamLimit, wrap(async (req, res) => {
+    res.json(await practiceFeedback(req.user.id, req.params.qid, req.body.attempt_id));
 }));
 
 const verifyEvents = async (studentId, events) => {
