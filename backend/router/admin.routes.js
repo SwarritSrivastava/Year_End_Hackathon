@@ -10,6 +10,7 @@ import { findGoal, goals, isSkill, lessons, questions, skills } from "../service
 import { embedMissing, embeddingStats } from "../services/lessonSearch.service.js";
 import { addEvents, engine, getProfileRow, latestPlan, saveProfile, syncStudent } from "../services/student.service.js";
 import { clearAdminCookie, setAdminCookie } from "../utils/token.util.js";
+import { adminDubbingRoutes } from "./lessonDubbing.routes.js";
 
 const router = express.Router();
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -38,6 +39,7 @@ router.post("/logout", (req, res) => {
 });
 
 router.use(requireAdmin);
+router.use("/lesson-dub", adminDubbingRoutes);
 
 router.get("/me", (req, res) => res.json({ ok: true, role: req.user.role, email: req.user.email }));
 

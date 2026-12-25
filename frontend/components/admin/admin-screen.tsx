@@ -9,11 +9,12 @@ import { OverviewTab } from "./overview-tab";
 import { StudentsTab } from "./students-tab";
 import { SkillsTab } from "./skills-tab";
 import { ActivityTab } from "./activity-tab";
+import { LessonDubTab } from "./lesson-dub-tab";
 import { btnPrimary, inputCls } from "./ui";
 
 const ADMINER_URL = process.env.NEXT_PUBLIC_ADMINER_URL ?? "http://localhost:8080";
 
-export type AdminTab = "overview" | "students" | "skills" | "activity" | "database";
+export type AdminTab = "overview" | "students" | "skills" | "activity" | "database" | "recordings";
 const I = (d: string) =>
   function Icon() {
     return (
@@ -27,6 +28,7 @@ const TABS: [AdminTab, string, string, () => React.ReactElement][] = [
   ["students", "Students", "Open a student to see and edit their profile, scores and plan.", I("M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21v-1a6 6 0 0 1 12 0v1M16 3.5a4 4 0 0 1 0 7M22 21v-1a6 6 0 0 0-4-5.6")],
   ["skills", "Skills", "The skills in the app, with their lessons and questions.", I("M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM12 12h.01")],
   ["activity", "Activity log", "All changes by students and admins.", I("M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01")],
+  ["recordings", "Recordings", "Review and publish localized micro-lessons.", I("M3 9h4l5-5v16l-5-5H3zM16 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12")],
   ["database", "Database", "The local database, for looking at raw tables.", I("M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3")],
 ];
 
@@ -131,6 +133,7 @@ export function AdminScreen() {
             {tab === "students" && <StudentsTab focus={focusStudent} />}
             {tab === "skills" && <SkillsTab />}
             {tab === "activity" && <ActivityTab openTarget={openTarget} />}
+            {tab === "recordings" && <LessonDubTab />}
             {tab === "database" && (
               <div className="max-w-2xl rounded-panel border border-line bg-surface p-6">
                 <h2 className="text-lg font-extrabold">Adminer</h2>

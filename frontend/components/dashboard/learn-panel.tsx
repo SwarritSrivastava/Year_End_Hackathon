@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadLearn, pickTopic, type LearnTask, type LearnTopic } from "@/lib/content/learn";
 import { useDashboard } from "./context";
 import { ReviewQuestions } from "./review-questions";
+import { DubbedLesson } from "./dubbed-lesson";
 
 type Mark = "got" | "not";
 
@@ -102,6 +103,7 @@ function TopicBody({ topic }: { topic: LearnTopic }) {
         <h3 className="text-lg font-extrabold">{topic.title}</h3>
         <p className="mt-2">{topic.explanation}</p>
       </div>
+      <DubbedLesson topic={topic.topic_id} />
       {topic.example && (
         <div className="rounded-field bg-pen-wash p-3">
           <p className="font-bold">Worked example</p>

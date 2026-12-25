@@ -1,0 +1,65 @@
+"use client";
+
+import { useState } from "react";
+import { DubAudio } from "@/components/dashboard/dubbed-lesson";
+import { lessonDubApi, type DubStatus } from "@/lib/api/lesson-dub";
+import { readBase64 } from "@/lib/read-base64";
+import { useAsync } from "@/lib/use-async";
+import { btnPrimary } from "./ui";
+
+export function LessonDubTab() {
+  const current = useAsync(lessonDubApi.status, []);
+  const [updated, setUpdated] = useState<DubStatus | null>(null);
+  const [clip, setClip] = useState<File | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const state = updated ?? current.data;
+
+  async function run(action: "start" | "check" | "publish") {
+    setBusy(true);
+    setError(null);
+    try {
+      if (action === "start" && clip) {
+        if (clip.size > 1_000_000) throw new Error("Choose a WAV under 1 MB.");
+        const audio = await readBase64(clip);
+        await lessonDubApi.start(audio);
+        setClip(null);
+      }
+      setUpdated(await (action === "publish" ? lessonDubApi.publish() : lessonDubApi.status()));
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "The recording could not be processed.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="max-w-2xl space-y-3 rounded-panel border border-line bg-surface p-5">
+      <h2 className="text-lg font-extrabold">Abstraction and program structure</h2>
+      <p className="text-sm text-graphite">Dub one original English recording into Hindi and Tamil. This uses Sarvam credits.</p>
+      {current.loading && !state && <p role="status">Loading the dubbing job…</p>}
+      {current.error && !updated && <p role="alert">{current.error}</p>}
+      {state && !state.enabled && <p>Lesson dubbing is off.</p>}
+      {state?.enabled && <>
+        <p role="status">Status: {state.published ? "published" : state.status.replaceAll("_", " ")}</p>
+        {state.status === "not_started" && (
+          <label className="block text-sm font-bold">
+            Original English WAV (mono PCM, 1–20 seconds)
+            <input type="file" accept=".wav,audio/wav" disabled={busy} className="mt-2 block w-full"
+              onChange={(event) => setClip(event.target.files?.[0] ?? null)} />
+          </label>
+        )}
+        {state.languages.length > 0 && <DubAudio topic={state.topic} languages={state.languages} preview />}
+        <div className="flex flex-wrap gap-2">
+          {state.status === "not_started" && <button type="button" className={btnPrimary} disabled={!clip || busy}
+            onClick={() => void run("start")}>Start dub</button>}
+          {state.status === "ready" && !state.published && <button type="button" className={btnPrimary} disabled={busy}
+            onClick={() => void run("publish")}>Publish recordings</button>}
+        </div>
+      </>}
+      <button type="button" className="font-bold text-accent underline" disabled={busy}
+        onClick={() => void run("check")}>{busy ? "Working…" : "Check status"}</button>
+      {error && <p role="alert" className="text-danger">{error}</p>}
+    </section>
+  );
+}
