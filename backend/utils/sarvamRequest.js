@@ -1,7 +1,7 @@
 export const sarvamApiUrl = () => (process.env.SARVAM_PRODUCT_API_BASE || "https://api.sarvam.ai").replace(/\/+$/, "");
 
 export async function sarvamRequest(path, init = {}, {
-    baseUrl = sarvamApiUrl(), fetchImpl = fetch, timeout = 30000, bearer = false
+    baseUrl = sarvamApiUrl(), fetchImpl = fetch, timeout = 30000, bearer = false, rawResponse = false
 } = {}) {
     const key = process.env.SARVAM_API_KEY?.trim();
     const headers = new Headers(init.headers);
@@ -21,5 +21,6 @@ export async function sarvamRequest(path, init = {}, {
         throw unavailable();
     }
     if (!response.ok) throw unavailable(response.status);
+    if (rawResponse) return response;
     return response.json().catch(() => { throw unavailable(response.status); });
 }

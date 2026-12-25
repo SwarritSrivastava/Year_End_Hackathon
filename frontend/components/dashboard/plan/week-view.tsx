@@ -6,6 +6,7 @@ import { ErrorNote } from "@/components/ui/states";
 import { useDashboard, useScreenContext } from "../context";
 import { addDays, isoDay, mins, mondayOf, parseDay } from "../format";
 import { splitTitle, useSchedule } from "../use-schedule";
+import { WeeklyReview } from "./weekly-review";
 
 const BLOCK = {
   new: "border-l-accent bg-surface",
@@ -75,6 +76,7 @@ export function WeekView() {
         </ul>
       </section>
 
+      <WeeklyReview />
       <section className="rounded-panel border border-line bg-surface p-4">
         <h2 className="font-extrabold">Exams and breaks</h2>
         <p className="mt-1 text-[0.9375rem] text-graphite">Tell Buddy about a busy stretch and your plan gets lighter for those days.</p>
