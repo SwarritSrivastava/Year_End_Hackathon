@@ -8,18 +8,21 @@ const run = async () => {
     let added = 0;
     for (const p of demoStudents) {
         const hash = await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10);
-        await pool.query("INSERT INTO students (full_name, email, password_hash) VALUES ($1, $2, $3) ON CONFLICT (email) DO NOTHING",
-            [p.name, p.email, hash]);
-        const { id } = (await pool.query("SELECT id FROM students WHERE email = $1", [p.email])).rows[0];
         const res = await pool.query(
-            "INSERT INTO student_profiles (student_id, persona_id, profile, extras) VALUES ($1, $2, $3, $4) ON CONFLICT (student_id) DO NOTHING",
-            [id, p.persona_id, JSON.stringify({ ...p.profile, student_id: id }),
+            `WITH account AS (
+                INSERT INTO students (full_name, email, password_hash)
+                SELECT $1, $2, $3 WHERE NOT EXISTS (SELECT 1 FROM student_profiles WHERE persona_id = $4)
+                ON CONFLICT (email) DO NOTHING RETURNING id
+             )
+             INSERT INTO student_profiles (student_id, persona_id, profile, extras)
+             SELECT id, $4, $5::jsonb || jsonb_build_object('student_id', id), $6::jsonb FROM account`,
+            [p.name, p.email, hash, p.persona_id, JSON.stringify(p.profile),
                 JSON.stringify({ name: p.name, goal_text: p.goal_text, plan_start: new Date().toISOString().slice(0, 10) })]);
         added += res.rowCount;
     }
     console.log(`seed: ${added} new demo student(s)`);
 
-    const email = (process.env.ADMIN_EMAIL || "admin@learning-buddy.local").trim().toLowerCase();
+    const email = (process.env.ADMIN_EMAIL || "admin@manabi.local").trim().toLowerCase();
     const password = process.env.ADMIN_PASSWORD || "";
     if (password.length < 8) {
         console.log("seed: no admin account (set ADMIN_PASSWORD to at least 8 characters to create one)");

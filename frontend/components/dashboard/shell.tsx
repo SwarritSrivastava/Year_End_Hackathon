@@ -178,7 +178,7 @@ function Layout({ children }: { children: React.ReactNode }) {
     setEpoch((e) => e + 1);
   });
   const [ask, setAsk] = useState("");
-  const hint = HINTS.find(([h]) => pathname.startsWith(h))?.[1] ?? "Ask Buddy anything about your plan";
+  const hint = HINTS.find(([h]) => pathname.startsWith(h))?.[1] ?? "Ask Manabi anything about your plan";
 
   const o = data.overview;
 
@@ -262,10 +262,10 @@ function Layout({ children }: { children: React.ReactNode }) {
           className="flex size-9 shrink-0 items-center justify-center rounded-field bg-accent text-white hover:bg-accent-strong"
         >
           <ChatIcon className="size-[18px]" />
-          <span className="sr-only">Open Ask Buddy</span>
+          <span className="sr-only">Open Ask Manabi</span>
         </button>
         <label htmlFor="ask-bar" className="sr-only">
-          Ask Buddy
+          Ask Manabi
         </label>
         <input
           id="ask-bar"

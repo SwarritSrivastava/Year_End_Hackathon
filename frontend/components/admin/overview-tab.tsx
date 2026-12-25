@@ -23,7 +23,7 @@ export function OverviewTab({ go, openTarget, onSignedOut }: { go: (t: AdminTab)
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
         <Stat label="Students with a plan" value={c.students} note={`${c.demo_students} sample students`} onClick={() => go("students")} />
         <Stat label="Skills" value={c.skills} note={`${c.goals} goals use them`} onClick={() => go("skills")} />
-        <Stat label="Lessons" value={c.lessons} note="searched by Ask Buddy" onClick={() => go("skills")} />
+        <Stat label="Lessons" value={c.lessons} note="searched by Ask Manabi" onClick={() => go("skills")} />
         <Stat label="Questions" value={c.questions} note={`${c.evidence_events} answers so far`} onClick={() => go("skills")} />
       </div>
 
@@ -75,7 +75,7 @@ export function OverviewTab({ go, openTarget, onSignedOut }: { go: (t: AdminTab)
 
       <Card title="LLM calls, last 7 days" id="llm-h">
         {d.llm.length === 0 ? (
-          <p className="text-graphite">No LLM calls yet. Ask Buddy a question to see latency and tokens here.</p>
+          <p className="text-graphite">No LLM calls yet. Ask Manabi a question to see latency and tokens here.</p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-[0.9375rem]">
@@ -119,7 +119,7 @@ export function OverviewTab({ go, openTarget, onSignedOut }: { go: (t: AdminTab)
 }
 
 const LLM_PURPOSE: Record<string, string> = {
-  buddy_chat: "Ask Buddy",
+  buddy_chat: "Ask Manabi",
   chat: "Other chat",
   diagnostic_note: "Diagnostic note",
   goal_parsing: "Reading a typed goal",

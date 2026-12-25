@@ -13,7 +13,7 @@ const atkinson = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Learning Buddy",
+  title: "Manabi",
   description: "A skill path for any goal, with lessons, practice and a tutor in your language.",
 };
 

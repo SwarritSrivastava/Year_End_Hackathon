@@ -8,7 +8,7 @@ import { studentDubbingRoutes } from "./lessonDubbing.routes.js";
 import weeklyReviewRoutes from "./weeklyReview.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, listenLimit, perStudent, speakLimit } from "../middleware/sarvamLimits.middleware.js";
-import { findStudentByEmail, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
+import { findDemoStudent, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
 import { buddyAct, buddyChat, buddyMemorySummary, expireLifeEvent } from "../services/buddyAgent.service.js";
 import {
     bankMeta, demoStudents, findGoal, findQuestion, goals, goalSkills, gradeAnswer, isSkill, lessonFile, renderQuestion, skills
@@ -49,7 +49,7 @@ router.get("/auth/demo-personas", (req, res) => {
 router.post("/auth/demo-login", wrap(async (req, res) => {
     const persona = demoStudents.find((p) => p.persona_id === req.body?.persona_id);
     if (!persona) throw bad("That demo student no longer exists.", 404);
-    const student = await findStudentByEmail(persona.email);
+    const student = await findDemoStudent(persona.persona_id);
     if (!student) throw bad("Demo students are not loaded yet. Run the backend seed.", 503);
     signIn(res, student);
 }));

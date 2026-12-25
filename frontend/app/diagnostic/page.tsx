@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DiagnosticFlow } from "@/components/diagnostic/diagnostic-flow";
 
-export const metadata: Metadata = { title: "Diagnostic test | Learning Buddy" };
+export const metadata: Metadata = { title: "Diagnostic test | Manabi" };
 
 export default function DiagnosticPage() {
   return <DiagnosticFlow />;

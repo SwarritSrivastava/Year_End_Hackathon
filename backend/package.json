@@ -1,7 +1,7 @@
 {
-  "name": "learning-buddy-backend",
+  "name": "manabi-backend",
   "version": "1.0.0",
-  "description": "Learning Buddy API: accounts, skill path, practice, Ask Buddy and voice",
+  "description": "Manabi API: accounts, skill paths, practice, tutoring and voice",
   "main": "index.js",
   "private": true,
   "scripts": {

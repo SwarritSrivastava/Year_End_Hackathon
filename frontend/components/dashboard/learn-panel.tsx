@@ -178,7 +178,7 @@ function QuestionRow({ n, q, mark, onMark }: { n: number; q: LearnTopic["questio
             onClick={() => openChat(`Check my answer.\nQuestion: ${q.q}\nMy answer: ${answer.trim()}\nTell me what I got right and what I missed, without just giving the answer.`)}
             className="min-h-11 rounded-field border border-ink px-4 font-bold text-ink hover:bg-chalk"
           >
-            Ask Buddy to check
+            Ask Manabi to check
           </button>
         )}
       </div>
@@ -254,7 +254,7 @@ function TaskBody({ task }: { task: LearnTask }) {
         }
         className="min-h-11 rounded-field bg-ink px-4 font-bold text-white hover:opacity-90 disabled:opacity-40"
       >
-        Get feedback from Buddy
+        Get feedback from Manabi
       </button>
     </div>
   );

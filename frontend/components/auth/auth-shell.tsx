@@ -26,7 +26,7 @@ function BrandPanel() {
 
       <div className="relative mt-10 max-w-[32rem] lg:mt-0">
         <h2 id="welcome-heading" className="text-[1.75rem] font-extrabold leading-tight tracking-tight lg:text-[2rem]">
-          Welcome to Learning Buddy
+          Welcome to Manabi
         </h2>
         <p className="mt-3 text-white">
           Tell us what you&apos;re aiming for. We work out the skills it needs, test what you already know, and give you a path you can follow day by day.

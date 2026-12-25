@@ -97,7 +97,7 @@ export function PracticeScreen() {
         title={mode === "check" ? "Mastery check" : "Practice"}
         subtitle={
           mode === "check"
-            ? "Questions you have never seen, no hints and no Ask Buddy help. Only this check can mark a skill mastered."
+            ? "Questions you have never seen, no hints and no Ask Manabi help. Only this check can mark a skill mastered."
             : "Questions on the parts of a skill you haven't got yet. Hints are on. Not graded."
         }
       />
@@ -354,7 +354,7 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
         <div className="mt-3">
           <p className="font-bold">
             Your explanation covered {g.rubric.filter((r) => r.met).length} of {g.rubric.length} points
-            <span className="font-normal text-graphite">{g.graded_by === "keywords+llm" ? " (checked by keywords and the buddy)" : " (checked by keywords)"}</span>
+            <span className="font-normal text-graphite">{g.graded_by === "keywords+llm" ? " (checked by keywords and Manabi)" : " (checked by keywords)"}</span>
           </p>
           <ul className="mt-1.5 space-y-1">
             {g.rubric.map((r, i) => (
@@ -405,7 +405,7 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
           </button>
         )}
         <button type="button" onClick={onExplain} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
-          Ask Buddy to explain
+          Ask Manabi to explain
         </button>
       </div>
     </div>

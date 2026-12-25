@@ -1,5 +1,5 @@
 const RUNTIME = "https://apps.sarvam.ai/api/app-runtime";
-const unavailable = () => Object.assign(new Error("Live tutor is unavailable. You can still use Ask Buddy."), { statusCode: 503 });
+const unavailable = () => Object.assign(new Error("Live tutor is unavailable. You can still use Ask Manabi."), { statusCode: 503 });
 
 export function liveTutorConfig() {
     const { SARVAM_VOICE_ORG_ID: org_id, SARVAM_VOICE_WORKSPACE_ID: workspace_id,

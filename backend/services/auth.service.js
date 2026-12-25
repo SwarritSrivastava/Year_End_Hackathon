@@ -10,6 +10,13 @@ const cleanEmail = (email) => String(email ?? "").trim().toLowerCase();
 export const findStudentByEmail = async (email) =>
     (await pool.query("SELECT * FROM students WHERE email = $1", [cleanEmail(email)])).rows[0] || null;
 
+export const findDemoStudent = async (personaId) =>
+    (await pool.query(
+        `SELECT s.id, s.full_name, s.email, s.role, s.token_version FROM students s
+         JOIN student_profiles p ON p.student_id = s.id WHERE p.persona_id = $1 AND s.role = 'student'`,
+        [personaId]
+    )).rows[0] || null;
+
 export const registerStudent = async ({ name, email, password }) => {
     const fullName = typeof name === "string" ? name.trim().slice(0, 150) : "";
     const address = cleanEmail(email);

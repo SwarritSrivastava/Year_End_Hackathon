@@ -3,7 +3,7 @@
   {
    "persona_id": "demo_data",
    "name": "Aarav Mehta",
-   "email": "aarav.demo@learning-buddy.local",
+   "email": "aarav.demo@manabi.local",
    "title": "Aarav, future data scientist",
    "subtitle": "Knows some Python, new to machine learning",
    "goal_text": "I want to become a data scientist",
@@ -41,7 +41,7 @@
   {
    "persona_id": "demo_software",
    "name": "Kavya Iyer",
-   "email": "kavya.demo@learning-buddy.local",
+   "email": "kavya.demo@manabi.local",
    "title": "Kavya, future developer",
    "subtitle": "Codes every week, wants stronger algorithms",
    "goal_text": "I want a software job",
@@ -74,7 +74,7 @@
   {
    "persona_id": "demo_analyst",
    "name": "Meera Nair",
-   "email": "meera.demo@learning-buddy.local",
+   "email": "meera.demo@manabi.local",
    "title": "Meera, future data analyst",
    "subtitle": "Good with numbers, new to SQL",
    "goal_text": "I want to work with data in a business team",
@@ -106,7 +106,7 @@
   {
    "persona_id": "demo_research",
    "name": "Rohan Das",
-   "email": "rohan.demo@learning-buddy.local",
+   "email": "rohan.demo@manabi.local",
    "title": "Rohan, research and simulation",
    "subtitle": "Strong in calculus, new to numerical methods",
    "goal_text": "I want to do research with simulations",

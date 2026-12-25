@@ -79,7 +79,7 @@ export function WeekView() {
       <WeeklyReview />
       <section className="rounded-panel border border-line bg-surface p-4">
         <h2 className="font-extrabold">Exams and breaks</h2>
-        <p className="mt-1 text-[0.9375rem] text-graphite">Tell Buddy about a busy stretch and your plan gets lighter for those days.</p>
+        <p className="mt-1 text-[0.9375rem] text-graphite">Tell Manabi about a busy stretch and your plan gets lighter for those days.</p>
         <button type="button" onClick={() => openChat("I have exams from ")} className="mt-2 text-[0.9375rem] font-bold text-accent" aria-controls="buddy-panel">
           Add one
         </button>

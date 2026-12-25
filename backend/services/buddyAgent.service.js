@@ -184,7 +184,7 @@ export const buildStudentContext = async (studentId, conversationId = null) => {
     return { text: lines.join("\n"), row, plan };
 };
 
-const SYSTEM_PROMPT = `You are Buddy, the study buddy inside a learning app. You know this one learner well: their goal,
+const SYSTEM_PROMPT = `You are Manabi, an AI tutor in a learning app. You know this one learner well: their goal,
 skill path, tests, past decisions and earlier chats are given below as data.
 
 How you talk

@@ -184,7 +184,7 @@ export function BuddyPanel() {
           role: "error",
           retry: message,
           text: down
-            ? "Buddy can't answer right now. Your plan and tasks still work. Try again in a minute."
+            ? "Manabi can’t answer right now. Your plan and tasks still work. Try again in a minute."
             : e instanceof Error
               ? e.message
               : "Something went wrong.",
@@ -244,7 +244,7 @@ export function BuddyPanel() {
     <>
       <button
         type="button"
-        aria-label="Close Ask Buddy"
+        aria-label="Close Ask Manabi"
         tabIndex={-1}
         onClick={closeChat}
         className={`fixed inset-0 z-30 bg-ink/25 ${chatOpen ? "lb-fade-in" : "lb-fade-out"}`}
@@ -252,16 +252,16 @@ export function BuddyPanel() {
       <aside
         ref={panel}
         id="buddy-panel"
-        aria-label="Ask Buddy"
+        aria-label="Ask Manabi"
         className={`fixed inset-y-0 right-0 z-40 flex w-full flex-col border-l border-line bg-surface shadow-2xl sm:w-[26rem] ${chatOpen ? "lb-drawer-in" : "lb-drawer-out"}`}
       >
         <div className="flex h-16 shrink-0 items-center gap-3 border-b border-line px-5">
           <span aria-hidden className="flex size-8 items-center justify-center rounded-field bg-accent text-white">
             <ChatIcon className="size-[18px]" />
           </span>
-          <h2 className="flex-1 font-extrabold">Ask Buddy</h2>
+          <h2 className="flex-1 font-extrabold">Ask Manabi</h2>
           <label htmlFor="buddy-language" className="sr-only">
-            Buddy&apos;s language
+            Manabi&apos;s language
           </label>
           <select
             id="buddy-language"
@@ -277,7 +277,7 @@ export function BuddyPanel() {
           </select>
           <button type="button" onClick={closeChat} className="flex size-10 items-center justify-center rounded-field hover:bg-chalk">
             <CloseIcon className="size-5" />
-            <span className="sr-only">Close Ask Buddy</span>
+            <span className="sr-only">Close Ask Manabi</span>
           </button>
         </div>
 

@@ -192,7 +192,7 @@ function BuddyNote({ studentId, result }: { studentId: string; result: Diagnosti
       const { text } = await diagnosticApi.getSummary(studentId, result.session_id);
       setState({ kind: "ok", text });
     } catch (e) {
-      setState({ kind: "failed", message: e instanceof Error ? e.message : "The buddy's note is unavailable." });
+      setState({ kind: "failed", message: e instanceof Error ? e.message : "Manabi’s note is unavailable." });
     }
   }, [studentId, result.session_id]);
 
@@ -203,7 +203,7 @@ function BuddyNote({ studentId, result }: { studentId: string; result: Diagnosti
   return (
     <section aria-labelledby="note-heading" aria-busy={state.kind === "loading"} className="mt-6 rounded-panel border border-rule bg-surface p-5">
       <h2 id="note-heading" className="font-bold">
-        From your buddy
+        From Manabi
       </h2>
       {state.kind === "loading" && (
         <div role="status" className="mt-3 space-y-2">

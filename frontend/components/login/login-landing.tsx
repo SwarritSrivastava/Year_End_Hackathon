@@ -171,7 +171,7 @@ export function LoginLanding({ children, signup = false }: { children: React.Rea
                 </span>
               </h1>
               <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-graphite">
-                Pick a goal. Learning Buddy finds your skill gaps, puts the skills in the right order and adapts your plan every week as you learn.
+                Pick a goal. Manabi finds your skill gaps, puts the skills in the right order and adapts your plan every week as you learn.
               </p>
               <div className="relative mt-5 hidden max-w-[37.5rem] lg:block">
                 <div dangerouslySetInnerHTML={{ __html: SCENE_SVG }} />
@@ -194,7 +194,7 @@ export function LoginLanding({ children, signup = false }: { children: React.Rea
 
           <section aria-labelledby="how-heading" className="min-w-0 border-t border-rule pt-12 pb-6 lg:col-start-1 lg:row-start-2 lg:mt-6">
             <h2 id="how-heading" className="text-[1.625rem] font-extrabold tracking-tight">
-              How Learning Buddy works
+              How Manabi works
             </h2>
             <p className="mt-2 max-w-[48ch] text-graphite">From your first test to the day you are ready, every week planned around your goal.</p>
             <ol className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
@@ -222,7 +222,7 @@ export function LoginLanding({ children, signup = false }: { children: React.Rea
         </div>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-rule py-6 text-[0.875rem] text-graphite">
-          <span>© 2026 Learning Buddy</span>
+          <span>© 2026 Manabi</span>
           <Link href={signup ? "/login" : "/signup"} className="font-bold text-ink underline underline-offset-4">
             {signup ? "Sign in" : "Create your plan"}
           </Link>

@@ -35,7 +35,7 @@ export function triggerLabel(t: string) {
     scheduled_test: "After a topic test",
     hours_changed: "Study time changed",
     goal_changed: "Goal changed",
-    life_event: "Lighter stretch (told Buddy)",
+    life_event: "Lighter stretch (told Manabi)",
     life_event_ended: "Back to normal study time",
     admin_edit: "Updated by admin",
     admin_score: "Score recorded by admin",

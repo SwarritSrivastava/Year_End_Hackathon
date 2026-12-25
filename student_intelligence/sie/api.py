@@ -29,7 +29,7 @@ class WhatIfBody(BaseModel):
 
 def create_app(service: PathService | None = None) -> FastAPI:
     svc = service or PathService(store_dir=os.getenv("SIE_STORE_DIR"))
-    app = FastAPI(title="Learning Buddy skill engine", version="1.0.0", redoc_url=None)
+    app = FastAPI(title="Manabi skill engine", version="1.0.0", redoc_url=None)
 
     @app.exception_handler(NotFound)
     async def not_found(_: Request, exc: NotFound):

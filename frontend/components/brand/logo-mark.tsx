@@ -17,7 +17,7 @@ export function Wordmark({ tone = "light" }: { tone?: "light" | "dark" }) {
       <span
         className={`text-lg font-extrabold leading-tight tracking-tight ${tone === "dark" ? "text-night-text" : "text-ink"}`}
       >
-        Learning Buddy
+        Manabi
       </span>
     </span>
   );

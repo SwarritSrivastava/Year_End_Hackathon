@@ -22,7 +22,7 @@ export const embeddingInput = (texts, kind = "document") =>
     (Array.isArray(texts) ? texts : [texts]).map((text) => `${EMBEDDING_PREFIX[kind]}${text}`);
 
 const unavailable = (detail, upstreamStatus = null) => {
-    const error = new Error("The learning buddy is unavailable right now. Please try again in a minute.");
+    const error = new Error("Manabi is unavailable right now. Please try again in a minute.");
     error.statusCode = 503;
     error.upstreamStatus = upstreamStatus;
     error.fallback = "manual";

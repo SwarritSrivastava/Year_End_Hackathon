@@ -42,7 +42,7 @@ export function LiveTutor() {
     if (!deployment || sessionRef.current) return;
     setError(null);
     if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
-      setError("Live tutoring needs microphone access on an HTTPS page. You can still type to Buddy.");
+      setError("Live tutoring needs microphone access on an HTTPS page. You can still type to Manabi.");
       return;
     }
     let session: Session | undefined;
@@ -83,7 +83,7 @@ export function LiveTutor() {
       if (session && sessionRef.current !== session) return;
       if (session) await end(session);
       setError(cause instanceof DOMException && cause.name === "NotAllowedError"
-        ? "Microphone access was denied. You can still type to Buddy."
+        ? "Microphone access was denied. You can still type to Manabi."
         : "The live tutor could not connect. You can still type or record a voice question.");
     }
   }

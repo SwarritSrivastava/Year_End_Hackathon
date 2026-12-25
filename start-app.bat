@@ -1,6 +1,6 @@
 @echo off
 cd /d "%~dp0"
-title Learning Buddy (docker compose)
+title Manabi (docker compose)
 docker --version >nul 2>&1
 if errorlevel 1 (
   echo Docker is not installed or not running. Install / start Docker Desktop, then run this file again.
