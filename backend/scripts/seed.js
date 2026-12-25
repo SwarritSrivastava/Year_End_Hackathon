@@ -28,9 +28,15 @@ const run = async () => {
         console.log("seed: no admin account (set ADMIN_PASSWORD to at least 8 characters to create one)");
         return;
     }
+    const { rows: [existing] } = await pool.query("SELECT role FROM students WHERE email = $1", [email]);
+    if (existing && existing.role !== "admin") {
+        console.log(`seed: no admin account (${email} already belongs to an existing student; choose a different ADMIN_EMAIL)`);
+        return;
+    }
     await pool.query(
         `INSERT INTO students (full_name, email, password_hash, role) VALUES ('Admin', $1, $2, 'admin')
-         ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash, role = 'admin'`,
+         ON CONFLICT (email) DO UPDATE SET password_hash = EXCLUDED.password_hash
+         WHERE students.role = 'admin'`,
         [email, await bcrypt.hash(password, 10)]);
     console.log(`seed: admin account ${email}`);
 };
