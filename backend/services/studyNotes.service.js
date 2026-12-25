@@ -1,0 +1,47 @@
+import pool from "../config/db.js";
+import { cleanLanguage, ENGLISH } from "../utils/languages.util.js";
+import { sarvamRequest } from "../utils/sarvamRequest.js";
+import { readRecording } from "./voice.service.js";
+
+const MAX_NOTE_CHARS = 8000;
+const noteFields = "id, body AS text, language, created_at";
+const queryPool = (...args) => pool.query(...args);
+const invalid = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
+
+export const dictateEnabled = () => process.env.SARVAM_DICTATE_ENABLED === "1" && Boolean(process.env.SARVAM_API_KEY?.trim());
+
+export async function dictateNote(body, fetchImpl = fetch) {
+    const { buffer, mime, extension } = readRecording(body);
+    const language = cleanLanguage(body.language);
+    const form = new FormData();
+    form.append("file", new Blob([buffer], { type: mime }), `note.${extension}`);
+    form.append("model", process.env.SARVAM_DICTATE_MODEL || "dictate-v1-2026-11-05");
+    if (language !== ENGLISH) form.append("language_code", language === "od-IN" ? "or-IN" : language);
+    const result = await sarvamRequest("/v2/dictate", { method: "POST", body: form }, { fetchImpl });
+    const text = [result.text, result.transcript].find((part) => typeof part === "string" && part.trim());
+    if (!text) throw invalid("No words were heard. Try recording again or type a note.", 422);
+    const detected = result.language_code === "or-IN" ? "od-IN" : result.language_code;
+    return {
+        text: text.trim().slice(0, MAX_NOTE_CHARS),
+        language: cleanLanguage(detected || language),
+        degraded: Boolean(result.degraded)
+    };
+}
+
+export async function listNotes(studentId, query = queryPool) {
+    const { rows } = await query(
+        `SELECT ${noteFields} FROM study_notes WHERE student_id = $1 ORDER BY created_at DESC, id DESC LIMIT 50`,
+        [studentId]
+    );
+    return rows;
+}
+
+export async function saveNote(studentId, body, query = queryPool) {
+    const text = typeof body.text === "string" ? body.text.trim() : "";
+    if (!text || text.length > MAX_NOTE_CHARS) throw invalid("Write a note between 1 and 8,000 characters.");
+    const { rows } = await query(
+        `INSERT INTO study_notes (student_id, body, language) VALUES ($1, $2, $3) RETURNING ${noteFields}`,
+        [studentId, text, cleanLanguage(body.language)]
+    );
+    return rows[0];
+}

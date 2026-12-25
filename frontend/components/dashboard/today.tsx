@@ -13,6 +13,7 @@ import { testHref, useScheduledTests, type DayTest } from "@/components/tests/sc
 import { TEST_MAX_ITEMS } from "@/lib/mastery/scheduled-tests";
 import { CheckIcon } from "@/components/ui/icons";
 import { DiagnosticBanner } from "./diagnostic-banner";
+import { StudyNotes } from "./study-notes";
 
 export function TodayScreen() {
   const schedule = useSchedule();
@@ -140,6 +141,7 @@ function TodayView({
 
         <aside className="space-y-4">
           <ComingUp tests={tests.tests.filter((t) => t.date > date && !t.record?.ended_at).slice(0, 2)} />
+          <StudyNotes key={studentId} studentId={studentId} />
         </aside>
       </div>
     </div>

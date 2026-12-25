@@ -9,6 +9,7 @@ const MAX_SECONDS = 28;
 const TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
 
 type State = "idle" | "starting" | "recording" | "sending";
+type Recording = { audio: string; mime: string; language: LanguageCode };
 
 const toBase64 = (blob: Blob) =>
   new Promise<string>((resolve, reject) => {
@@ -32,12 +33,16 @@ export function VoiceInput({
   disabled,
   onText,
   onError,
+  onTranscribe,
+  label = "Ask by voice",
 }: {
   studentId: string;
   language: LanguageCode;
   disabled: boolean;
   onText: (text: string, language: LanguageCode) => void;
   onError: (message: string | null) => void;
+  onTranscribe?: (input: Recording) => Promise<{ text: string; language: string }>;
+  label?: string;
 }) {
   const [state, setState] = useState<State>("idle");
   const [seconds, setSeconds] = useState(0);
@@ -77,7 +82,8 @@ export function VoiceInput({
     setState("sending");
     try {
       const audio = await toBase64(new Blob(chunks, { type: mime }));
-      const heard = await chatApi.transcribe(studentId, { audio, mime, language });
+      const input = { audio, mime, language };
+      const heard = await (onTranscribe ? onTranscribe(input) : chatApi.transcribe(studentId, input));
       if (live.current) onText(heard.text, isLanguage(heard.language) ? heard.language : language);
     } catch (e) {
       if (live.current) onError(micProblem(e));
@@ -126,8 +132,8 @@ export function VoiceInput({
       type="button"
       disabled={waiting || (disabled && !recording)}
       onClick={() => (recording ? recorder.current?.stop() : void start())}
-      aria-label={recording ? "Stop recording" : state === "sending" ? "Writing down what you said" : "Ask by voice"}
-      title={recording ? "Stop recording" : "Ask by voice"}
+      aria-label={recording ? "Stop recording" : state === "sending" ? "Writing down what you said" : label}
+      title={recording ? "Stop recording" : label}
       className={`flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-field border px-3 font-bold disabled:opacity-50 ${
         recording ? "border-danger bg-danger-wash text-danger" : "border-rule hover:border-ink"
       }`}
@@ -140,7 +146,10 @@ export function VoiceInput({
           <span className="text-[0.8125rem] tabular-nums">{MAX_SECONDS - seconds}s</span>
         </>
       ) : (
-        <MicIcon />
+        <>
+          <MicIcon />
+          {onTranscribe && <span>{label}</span>}
+        </>
       )}
     </button>
   );

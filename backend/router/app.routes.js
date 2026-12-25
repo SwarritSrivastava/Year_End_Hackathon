@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
+import studyNotesRoutes from "./studyNotes.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, listenLimit, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { findStudentByEmail, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
@@ -19,6 +20,7 @@ import { llmRubricPoints, withLlmPoints } from "../utils/openAnswerLLM.js";
 import { clearTokenCookie, setTokenCookie, signAccessToken } from "../utils/token.util.js";
 
 const router = express.Router();
+router.use("/me/notes", studyNotesRoutes);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const bad = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 
