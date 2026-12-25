@@ -3,9 +3,16 @@
 import { BrowserAudioInterface, ConversationAgent, InteractionType } from "@sarvam/voice-agents-sdk/browser";
 import { useEffect, useRef, useState } from "react";
 import { request } from "@/lib/api/http";
+import { cancelableTutorAudio } from "@/lib/live-tutor-audio";
 
 type Deployment = { org_id: string; workspace_id: string; app_id: string; version: number };
-type Session = { agent: ConversationAgent; timer?: number };
+type Session = { agent: ConversationAgent; audio: ReturnType<typeof cancelableTutorAudio>; timer?: number };
+
+function stopSession(session: Session) {
+  window.clearTimeout(session.timer);
+  void session.audio.stop();
+  void session.agent.stop().catch(() => {});
+}
 
 export function LiveTutor() {
   const [deployment, setDeployment] = useState<Deployment | null>(null);
@@ -23,19 +30,21 @@ export function LiveTutor() {
       active = false;
       const session = sessionRef.current;
       sessionRef.current = null;
-      if (session) {
-        window.clearTimeout(session.timer);
-        void session.agent.stop().catch(() => {});
-      }
+      if (session) stopSession(session);
     };
   }, []);
 
-  async function end(session: Session) {
+  function end(session: Session) {
     if (sessionRef.current !== session) return;
     sessionRef.current = null;
-    window.clearTimeout(session.timer);
     setState("idle");
-    await session.agent.stop().catch(() => {});
+    stopSession(session);
+  }
+
+  function reportError(cause?: unknown) {
+    setError(cause instanceof DOMException && cause.name === "NotAllowedError"
+      ? "Microphone access was denied. You can still type to Manabi."
+      : "The live tutor could not connect. You can still type or record a voice question.");
   }
 
   async function start() {
@@ -47,6 +56,17 @@ export function LiveTutor() {
     }
     let session: Session | undefined;
     try {
+      const audio = cancelableTutorAudio(new BrowserAudioInterface(16000), () => {
+        if (!session || sessionRef.current !== session) return;
+        const current = session;
+        window.clearTimeout(current.timer);
+        setState("connected");
+        current.timer = window.setTimeout(() => end(current), 180_000);
+      }, (cause) => {
+        if (!session || sessionRef.current !== session) return;
+        end(session);
+        reportError(cause);
+      });
       const agent = new ConversationAgent({
         apiKey: "",
         baseUrl: `${base.replace(/\/$/, "")}/me/live-tutor/`,
@@ -58,33 +78,30 @@ export function LiveTutor() {
           input_sample_rate: 16000,
           output_sample_rate: 16000,
         },
-        audioInterface: new BrowserAudioInterface(16000),
+        audioInterface: audio,
         endCallback: async () => {
-          if (!session || sessionRef.current !== session) return;
-          window.clearTimeout(session.timer);
-          sessionRef.current = null;
-          setState("idle");
+          if (session) end(session);
         },
       });
-      session = { agent };
-      sessionRef.current = session;
+      const current = { agent, audio, timer: window.setTimeout(() => {
+        if (sessionRef.current !== current) return;
+        end(current);
+        reportError();
+      }, 30_000) };
+      session = current;
+      sessionRef.current = current;
       setState("connecting");
       await agent.start();
-      if (sessionRef.current !== session) {
-        await agent.stop();
+      if (sessionRef.current !== current) {
+        stopSession(current);
         return;
       }
-      if (!(await agent.waitForConnect(10))) throw new Error("Could not connect");
-      if (sessionRef.current !== session) return;
-      setState("connected");
-      const current = session;
-      session.timer = window.setTimeout(() => void end(current), 180_000);
+      await agent.waitForDisconnect();
+      end(current);
     } catch (cause) {
       if (session && sessionRef.current !== session) return;
-      if (session) await end(session);
-      setError(cause instanceof DOMException && cause.name === "NotAllowedError"
-        ? "Microphone access was denied. You can still type to Manabi."
-        : "The live tutor could not connect. You can still type or record a voice question.");
+      if (session) end(session);
+      reportError(cause);
     }
   }
 
@@ -94,7 +111,7 @@ export function LiveTutor() {
       <div className="flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => {
           const session = sessionRef.current;
-          if (session) void end(session);
+          if (session) end(session);
           else void start();
         }} className="min-h-9 rounded-field border border-rule px-3 font-bold hover:border-ink">
           {state === "idle" ? "Start live tutor" : state === "connecting" ? "Cancel connection" : "End live tutoring"}
