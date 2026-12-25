@@ -82,6 +82,7 @@ export function StudyNoteImport({ language, onDraft }: {
         </p>
       )}
       {item?.status === "unknown" && <p role="status">The submission could not be confirmed. The app won’t send it again automatically.</p>}
+      {item?.status === "submit_failed" && <p role="status">The PDF service couldn’t accept it this time. You can import it again.</p>}
       {(item?.status === "failed" || item?.status === "rejected") && <p role="status">This PDF could not be imported. You can choose another file or type a note.</p>}
       {error && <p role="alert" className="text-danger">{error}</p>}
     </div>

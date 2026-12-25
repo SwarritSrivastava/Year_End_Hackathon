@@ -31,10 +31,10 @@
     "express-rate-limit": "^8.7.5",
     "jsonwebtoken": "^9.0.3",
     "node-pg-migrate": "^9.0.0",
-    "pdf-lib": "1.17.1",
     "pg": "^8.23.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "pdf-lib": "^1.17.1"
   }
 }
