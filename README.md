@@ -14,7 +14,7 @@ voice tutor that understands their language with an adaptive plan that changes a
 
 | Item | Where to find it |
 |---|---|
-| Public GitHub repository | [Manabi integration branch](https://github.com/SwarritSrivastava/Year_End_Hackathon/tree/feat/sarvam-product-integration) |
+| Public GitHub repository | [Manabi source](https://github.com/SwarritSrivastava/Year_End_Hackathon) |
 | Working app | [Local setup](#run-it); public live link pending |
 | Demo video | Public recording pending; use the [reviewer walkthrough](#reviewer-walkthrough) to try the app |
 | Sarvam products | [Product checklist, app entry points and code](#how-it-uses-sarvam) |
@@ -77,7 +77,7 @@ English; the languages available in the optional live voice mode depend on the S
 **Live verification:** Nine products have been exercised against Sarvam's APIs, including completed Hindi and Tamil Content Studio
 audio and caption exports. The recorded tutor was checked with a speech/translation round trip in all ten Indian languages.
 The live tutor still needs a committed Samvaad deployment. Weekly review needs a deployed Managed Agent and confirmation
-that Managed Agents qualifies for the Cowork track.
+that Managed Agents qualifies for the Cowork product checkbox.
 
 See the [hackathon resources](https://www.sarvam.ai/year-end-hackathon#resources) for Sarvam's quickstart and SDK links.
 
@@ -103,7 +103,7 @@ when voice fails, and lesson search switches to keywords. Plans, practice and pr
 You need Docker with Compose v2 and a [Sarvam API key](https://dashboard.sarvam.ai).
 
 ```bash
-git clone --branch feat/sarvam-product-integration https://github.com/SwarritSrivastava/Year_End_Hackathon.git
+git clone https://github.com/SwarritSrivastava/Year_End_Hackathon.git
 cd Year_End_Hackathon
 cp .env.example .env      # then set SARVAM_API_KEY in .env
 docker compose up
@@ -138,6 +138,10 @@ sample accounts are shared. Keep credentials in the ignored `.env` file.
 | `SARVAM_DUBBING_ENABLED` | Set `ADMIN_PASSWORD`. In Admin → Recordings, upload an original, single-speaker English PCM WAV (mono, 16-bit, 1–20 seconds). Check status, preview the audio and captions, then publish. |
 | `SARVAM_LIVE_TUTOR_ENABLED` | Create and commit a read-only [Samvaad web agent](https://docs.sarvam.ai/voice-agents/deploy/deploy-with-code) using the Abstraction and program structure lesson. Set `SARVAM_VOICE_API_KEY`, `SARVAM_VOICE_ORG_ID`, `SARVAM_VOICE_WORKSPACE_ID`, `SARVAM_VOICE_APP_ID`, and `SARVAM_VOICE_APP_VERSION`. Cap sessions at three minutes in the deployment, and leave write tools disconnected. |
 | `SARVAM_WEEKLY_REVIEW_ENABLED` | Set `SARVAM_WEEKLY_REVIEW_AGENT_ID` to a deployed [Managed Agent](https://docs.sarvam.ai/managed-agents/quickstart) with no connectors or write tools. Instruct it to use only the supplied summary and return JSON with a `summary` string and exactly three strings in `next_steps`. |
+
+If Content Studio rejects a job before creating it, upload again from Admin → Recordings. If the job exists but
+was never started, choose **Resume existing dub** to use the same job. If the upload is missing, check the job
+in Content Studio before retrying.
 
 For the standalone SDK check in the folder with your `.env`:
 
