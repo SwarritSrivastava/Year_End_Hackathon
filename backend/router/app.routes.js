@@ -17,7 +17,7 @@ import {
     addEvents, applyNewAnswers, engine, latestPlan, requireProfile, saveProfile, setGoal, setHours, syncStudent, toEvent
 } from "../services/student.service.js";
 import { listenToStudent, speakToStudent } from "../services/voice.service.js";
-import { practiceFeedback, prismEnabled } from "../services/prismFeedback.service.js";
+import { practiceFeedback, practiceFeedbackInput, prismEnabled } from "../services/prismFeedback.service.js";
 import { MAX_TEXT, revealFields } from "../utils/answerGrading.js";
 import { matchGoals } from "../utils/goalMatch.js";
 import { generateChatResponse } from "../utils/llm.util.js";
@@ -207,19 +207,14 @@ router.post("/questions/:qid/grade", requireAuth, wrap(async (req, res) => {
 }));
 
 const prismLimit = perStudent(12, "You've reached the hourly explanation feedback limit.");
-router.post("/questions/:qid/practice-feedback", requireAuth, (req, res, next) => {
+router.post("/questions/:qid/practice-feedback", requireAuth, (_req, res, next) => {
     if (!prismEnabled()) return res.status(503).json({ success: false, message: "Extra practice feedback is off." });
-    let question;
-    try { question = findQuestion(req.params.qid); } catch (error) { return next(error); }
-    if (question.pool !== "practice" || question.format !== "short_answer") {
-        return res.status(404).json({ success: false, message: "Feedback is only available for short-answer practice." });
-    }
-    if (typeof req.body?.attempt_id !== "string" || !/^[A-Za-z0-9_-]{1,200}$/.test(req.body.attempt_id)) {
-        return res.status(400).json({ success: false, message: "Submit this answer again, then ask for feedback." });
-    }
     next();
-}, prismLimit, dailySarvamLimit, wrap(async (req, res) => {
-    res.json(await practiceFeedback(req.user.id, req.params.qid, req.body.attempt_id));
+}, prismLimit, wrap(async (req, res, next) => {
+    res.locals.practiceFeedback = await practiceFeedbackInput(req.user.id, req.params.qid, req.body?.attempt_id);
+    next();
+}), dailySarvamLimit, wrap(async (_req, res) => {
+    res.json(await practiceFeedback(res.locals.practiceFeedback));
 }));
 
 const verifyEvents = async (studentId, events) => {

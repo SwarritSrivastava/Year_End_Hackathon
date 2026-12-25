@@ -9,7 +9,7 @@ const queryPool = (...args) => pool.query(...args);
 export const prismEnabled = () =>
     process.env.SARVAM_PRISM_ENABLED === "1" && Boolean(process.env.SARVAM_API_KEY?.trim());
 
-export async function practiceFeedback(studentId, questionId, attemptId, query = queryPool, call = sarvamRequest) {
+export async function practiceFeedbackInput(studentId, questionId, attemptId, query = queryPool) {
     const question = findQuestion(questionId);
     if (question.pool !== "practice" || question.format !== "short_answer") {
         throw invalid("Feedback is only available for short-answer practice.", 404);
@@ -25,13 +25,17 @@ export async function practiceFeedback(studentId, questionId, attemptId, query =
     if (submitted?.source !== "exercise" || !submitted.response?.trim()) {
         throw invalid("Submit a written practice answer before asking for feedback.", 409);
     }
+    return { question, answer: submitted.response.slice(0, MAX_TEXT) };
+}
+
+export async function practiceFeedback({ question, answer }, call = sarvamRequest) {
     const points = question.rubric.points.map((point) => point.text);
     const result = await call("/v2/systemone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             model: "sarvam-prism",
-            state: { question: question.stem, answer: submitted.response.slice(0, MAX_TEXT) },
+            state: { question: question.stem, answer },
             questions: Object.fromEntries(points.map((point, index) => [
                 `rubric_${index}`, { type: "noul", instructions: `Does the learner's answer correctly explain this point? ${point}` }
             ]))

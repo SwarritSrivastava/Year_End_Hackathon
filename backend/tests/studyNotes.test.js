@@ -16,7 +16,7 @@ test("dictate writes an editable note rather than using the voice-question trans
         else process.env.SARVAM_API_KEY = previousKey;
     });
 
-    const result = await notes.dictateNote(recording, async (url, options) => {
+    const result = await notes.dictateNote(notes.noteRecording(recording), async (url, options) => {
         assert.equal(new URL(url).pathname, "/v2/dictate");
         assert.equal(new Headers(options.headers).get("api-subscription-key"), "test-key");
         assert.equal(options.body.get("language_code"), "or-IN");
@@ -33,14 +33,14 @@ test("a degraded dictation keeps the raw transcript available for editing", asyn
         if (oldKey === undefined) delete process.env.SARVAM_API_KEY;
         else process.env.SARVAM_API_KEY = oldKey;
     });
-    const result = await notes.dictateNote(recording, async () =>
+    const result = await notes.dictateNote(notes.noteRecording(recording), async () =>
         Response.json({ text: "", transcript: "Raw notes", language_code: "or-IN", degraded: "llm_timeout" }));
     assert.deepEqual(result, { text: "Raw notes", language: "od-IN", degraded: true });
 });
 
 test("bad recordings and blank notes are rejected before a provider or database call", async () => {
     const unexpected = async () => assert.fail("unexpected external call");
-    await assert.rejects(() => notes.dictateNote({ ...recording, audio: "???" }, unexpected), { statusCode: 400 });
+    assert.throws(() => notes.noteRecording({ ...recording, audio: "???" }), { statusCode: 400 });
     await assert.rejects(() => notes.saveNote("owner", { text: "   " }, unexpected), { statusCode: 400 });
 });
 
@@ -68,10 +68,11 @@ test("note pages return fifty notes with a cursor only when more remain", async 
 });
 
 test("note translation keeps the original intact and preserves inline code", async () => {
-    const result = await notes.translateNote("owner", "note-id", "hi-IN", async (sql, values) => {
+    const note = await notes.noteForTranslation("owner", "note-id", "hi-IN", async (sql, values) => {
         assert.match(sql, /^SELECT .*WHERE student_id = \$1 AND id::text = \$2/);
         assert.deepEqual(values, ["owner", "note-id"]);
         return { rows: [{ text: "Search with `mid`.", language: "en-IN" }] };
-    }, async () => "[1] से खोजें।");
+    });
+    const result = await notes.translateNote(note, "hi-IN", async () => "[1] से खोजें।");
     assert.deepEqual(result, { text: "`mid` से खोजें।", language: "hi-IN" });
 });

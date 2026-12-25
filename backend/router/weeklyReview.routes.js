@@ -13,8 +13,11 @@ router.post("/", requireAuth, (_req, res, next) => {
     if (!agent) return res.status(503).json({ message: "Weekly review drafting is off." });
     res.locals.reviewAgent = agent;
     next();
-}, limit, dailySarvamLimit, async (req, res) => {
-    res.json(await draftWeeklyReview(res.locals.reviewAgent, await weeklyReviewContext(req.user.id)));
+}, limit, async (req, res, next) => {
+    res.locals.reviewContext = await weeklyReviewContext(req.user.id);
+    next();
+}, dailySarvamLimit, async (_req, res) => {
+    res.json(await draftWeeklyReview(res.locals.reviewAgent, res.locals.reviewContext));
 });
 
 export default router;

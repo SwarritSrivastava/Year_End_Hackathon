@@ -1,7 +1,7 @@
 import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
-import { dictateEnabled, dictateNote, listNotesPage, saveNote, translateNote } from "../services/studyNotes.service.js";
+import { dictateEnabled, dictateNote, listNotesPage, noteForTranslation, noteRecording, saveNote, translateNote } from "../services/studyNotes.service.js";
 import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport, validateDocument } from "../services/documentImport.service.js";
 import { reviewQuestionsEnabled } from "../services/reviewQuestions.service.js";
 
@@ -39,11 +39,14 @@ router.post("/", async (req, res) => {
     res.status(201).json(await saveNote(req.user.id, req.body || {}));
 });
 
-router.post("/dictate", (req, res, next) => {
+router.post("/dictate", (_req, res, next) => {
     if (!dictateEnabled()) return res.status(503).json({ message: "Note dictation is off. You can still type." });
     next();
-}, dictateLimit, dailySarvamLimit, async (req, res) => {
-    res.json(await dictateNote(req.body || {}));
+}, dictateLimit, (req, res, next) => {
+    res.locals.recording = noteRecording(req.body || {});
+    next();
+}, dailySarvamLimit, async (_req, res) => {
+    res.json(await dictateNote(res.locals.recording));
 });
 
 router.use("/imports", (_req, res, next) => {
@@ -66,8 +69,16 @@ router.get("/imports/:id", importStatusLimit, async (req, res) => {
     res.json(await readDocumentImport(req.user.id, req.params.id));
 });
 
-router.post("/:id/translate", translateLimit, dailySarvamLimit, async (req, res) => {
-    res.json(await translateNote(req.user.id, req.params.id, req.body?.language));
+router.post("/:id/translate", translateLimit, async (req, res, next) => {
+    const target = req.body?.language;
+    const note = await noteForTranslation(req.user.id, req.params.id, target);
+    if (note.language === target) return res.json({ text: note.text, language: target });
+    if (!process.env.SARVAM_API_KEY?.trim()) return res.status(503).json({ message: "Note translation is unavailable." });
+    res.locals.translation = { note, target };
+    next();
+}, dailySarvamLimit, async (_req, res) => {
+    const { note, target } = res.locals.translation;
+    res.json(await translateNote(note, target));
 });
 
 export default router;

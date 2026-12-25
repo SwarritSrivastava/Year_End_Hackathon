@@ -11,9 +11,9 @@ const invalid = (message, statusCode = 400) => Object.assign(new Error(message),
 
 export const dictateEnabled = () => process.env.SARVAM_DICTATE_ENABLED === "1" && Boolean(process.env.SARVAM_API_KEY?.trim());
 
-export async function dictateNote(body, fetchImpl = fetch) {
-    const { buffer, mime, extension } = readRecording(body);
-    const language = cleanLanguage(body.language);
+export const noteRecording = (body) => ({ ...readRecording(body), language: cleanLanguage(body.language) });
+
+export async function dictateNote({ buffer, mime, extension, language }, fetchImpl = fetch) {
     const form = new FormData();
     form.append("file", new Blob([buffer], { type: mime }), `note.${extension}`);
     form.append("model", process.env.SARVAM_DICTATE_MODEL || "dictate-v1-2026-11-05");
@@ -56,15 +56,18 @@ export async function saveNote(studentId, body, query = queryPool) {
     return rows[0];
 }
 
-export async function translateNote(studentId, id, target, query = queryPool, translate) {
+export async function noteForTranslation(studentId, id, target, query = queryPool) {
     if (typeof target !== "string" || !Object.hasOwn(LANGUAGES, target)) throw invalid("Pick a translation language.");
     const { rows: [note] } = await query(
         `SELECT ${noteFields} FROM study_notes WHERE student_id = $1 AND id::text = $2`, [studentId, id]
     );
     if (!note) throw invalid("Note not found.", 404);
-    if (note.language === target) return { text: note.text, language: target };
-    if (note.text.length > 2000 || note.text.split("\n").filter((line) => line.trim()).length > 12) {
+    if (note.language !== target && (note.text.length > 2000 || note.text.split("\n").filter((line) => line.trim()).length > 12)) {
         throw invalid("For translation, use a note with up to 2,000 characters on 12 non-empty lines.");
     }
+    return note;
+}
+
+export async function translateNote(note, target, translate) {
     return { text: await translateText(note.text, note.language, target, translate), language: target };
 }
