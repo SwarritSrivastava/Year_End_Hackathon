@@ -6,7 +6,39 @@ Pick a goal, such as data scientist or software developer. Manabi tests what you
 skills in the right order, and plans your study day by day. You can ask questions by voice in 11 languages, including
 Hindi, Tamil and Bengali, and hear the answer spoken back.
 
-Built for Sarvam AI's Year-End Hackathon, "Learn a New Skill" track.
+Built for Sarvam AI's [Year-End Hackathon](https://www.sarvam.ai/year-end-hackathon), **Learn a New Skill** track.
+Manabi helps beginners who know what they want to learn but don't know where to start. It combines a
+voice tutor that understands their language with an adaptive plan that changes as they demonstrate skills.
+
+## Hackathon submission
+
+| Item | Where to find it |
+|---|---|
+| Public GitHub repository | [Manabi integration branch](https://github.com/SwarritSrivastava/Year_End_Hackathon/tree/feat/sarvam-product-integration) |
+| Working app | [Local setup](#run-it); public live link pending |
+| Demo video | Public recording pending; use the [reviewer walkthrough](#reviewer-walkthrough) to try the app |
+| Sarvam products | [Product checklist, app entry points and code](#how-it-uses-sarvam) |
+| Indian languages | [Ten supported languages](#what-it-does) |
+| Reproducible setup | [Docker, credentials and optional integrations](#run-it) |
+
+Sarvam's [leaderboard](https://www.sarvam.ai/year-end-hackathon#leaderboard) also counts progress updates, real commit
+days, approved public build posts and product feedback. Build updates use the registered email, public GitHub URL,
+and the products actually used; add the live and demo URLs when available. Share build posts with `@SarvamAI`,
+`@SarvamForDevs` and `#SarvamYearEndHackathon`. Submit product feedback through the
+[official form](https://tally.so/r/EqK2bo). The leaderboard counts for 10% of the final score; judges review the full
+submission for the other 90%. See [Sarvam's scoring criteria](https://www.sarvam.ai/year-end-hackathon#points)
+and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
+
+### Reviewer walkthrough
+
+1. Create an account, pick **Software Developer**, and complete the starting assessment to get a study plan.
+2. Open **Ask Manabi**, pick Hindi or Tamil, and record a question about abstraction. Check the transcript,
+   send it, then select **Listen** to hear the reply in that language. You can switch to any of the other listed languages.
+3. Open a recommended lesson and answer a Practice question. Check your feedback and progress. Manabi uses unseen
+   questions to check mastery, and asks before applying a suggested schedule change.
+4. With the optional features enabled, open **Today → Study notes**. Dictate a note or import a short PDF,
+   review and save the text, then translate it or generate self-study questions. In a short-answer Practice item,
+   you can request Prism feedback after submitting. A published dubbed lesson has Hindi and Tamil audio and captions.
 
 ## What it does
 
@@ -22,23 +54,32 @@ linear algebra, databases, optimisation and numerical methods.
 The AI can only *suggest* a plan change, such as fewer hours in exam week. The student confirms it, and fixed rules
 rebuild the path.
 
-**Languages:** English, Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi and Odia.
+**Tutoring languages:** Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi and Odia,
+plus English. Ask Manabi accepts typed and recorded questions and can read replies in all 11. The navigation is in
+English; the languages available in the optional live voice mode depend on the Samvaad deployment.
 
 ## How it uses Sarvam
 
 | Hackathon product | Where to try it | Integration |
 |---|---|---|
-| **Sarvam 105B** | Ask Manabi a question or ask it to suggest a plan change | [`buddyAgent.service.js`](backend/services/buddyAgent.service.js) |
-| **Token Factory** | Open a lesson or saved note and generate three self-study questions with Gemma 4; lesson search also uses EmbeddingGemma 2 | [`reviewQuestions.service.js`](backend/services/reviewQuestions.service.js), [`lessonSearch.service.js`](backend/services/lessonSearch.service.js) |
-| **Sarvam Prism** | Submit a short answer in Practice, then choose **Feedback on my explanation** | [`prismFeedback.service.js`](backend/services/prismFeedback.service.js) |
-| **Saaras** | Record a question in Ask Manabi and review the transcript | [`sarvam.util.js`](backend/utils/sarvam.util.js) |
-| **Bulbul** | Select **Listen** on an Ask Manabi answer or a saved note | [`voice.service.js`](backend/services/voice.service.js) |
-| **Dictate** | On Today, select **Record a study note**, edit the draft, then save | [`studyNotes.service.js`](backend/services/studyNotes.service.js) |
-| **Mayura / Sarvam Translate** | Change the conversation language or choose **Translate note** on a saved note | [`translation.service.js`](backend/services/translation.service.js) |
-| **Document AI** | On Today, import a PDF up to 1 MB and 8 pages, then review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
-| **Voice Agents** | In Ask Manabi, choose **Start live tutor** after provisioning the voice agent | [`liveTutor.service.js`](backend/services/liveTutor.service.js) |
-| **Content Studio** | In Admin → Recordings, dub and review a clip. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
-| **Cowork** | Plan → Week → **Draft my weekly review** uses the documented Managed Agents API. Confirm with Sarvam that this API qualifies as Cowork before submitting it under that name. | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
+| [**Sarvam 105B**](https://docs.sarvam.ai/api/token-factory) | Ask Manabi a question or ask it to suggest a plan change | [`buddyAgent.service.js`](backend/services/buddyAgent.service.js) |
+| [**Token Factory**](https://docs.sarvam.ai/api/token-factory/models) | Open a lesson or saved note and generate three self-study questions with Gemma 4; lesson search also uses EmbeddingGemma 2 | [`reviewQuestions.service.js`](backend/services/reviewQuestions.service.js), [`lessonSearch.service.js`](backend/services/lessonSearch.service.js) |
+| [**Sarvam Prism**](https://docs.sarvam.ai/api/token-factory/decisions-api) | Submit a short answer in Practice, then choose **Feedback on my explanation** | [`prismFeedback.service.js`](backend/services/prismFeedback.service.js) |
+| [**Saaras**](https://docs.sarvam.ai/api/api-guides-tutorials/speech-to-text/overview) | Record a question in Ask Manabi and review the transcript | [`sarvam.util.js`](backend/utils/sarvam.util.js) |
+| [**Bulbul**](https://docs.sarvam.ai/api/api-guides-tutorials/text-to-speech/overview) | Select **Listen** on an Ask Manabi answer or a saved note | [`voice.service.js`](backend/services/voice.service.js) |
+| [**Dictate**](https://docs.sarvam.ai/api/api-guides-tutorials/dictate/overview) | On Today, select **Record a study note**, edit the draft, then save | [`studyNotes.service.js`](backend/services/studyNotes.service.js) |
+| [**Mayura / Sarvam Translate**](https://docs.sarvam.ai/api/api-guides-tutorials/text-processing/overview) | Change the conversation language or choose **Translate note** on a saved note | [`translation.service.js`](backend/services/translation.service.js) |
+| [**Document AI**](https://docs.sarvam.ai/doc-ai/parse/overview) | On Today, import a PDF up to 1 MB and 8 pages, then review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
+| [**Voice Agents**](https://docs.sarvam.ai/voice-agents/quickstart) | In Ask Manabi, choose **Start live tutor** after provisioning the voice agent | [`liveTutor.service.js`](backend/services/liveTutor.service.js) |
+| [**Content Studio**](https://docs.sarvam.ai/creative/api/dubbing/overview) | In Admin → Recordings, dub and review a clip. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
+| **Cowork** (pending confirmation) | Plan → Week → **Draft my weekly review** uses the [Managed Agents API](https://docs.sarvam.ai/managed-agents/quickstart). | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
+
+**Live verification:** Nine products have been exercised against Sarvam's APIs, including completed Hindi and Tamil Content Studio
+audio and caption exports. The recorded tutor was checked with a speech/translation round trip in all ten Indian languages.
+The live tutor still needs a committed Samvaad deployment. Weekly review needs a deployed Managed Agent and confirmation
+that Managed Agents qualifies for the Cowork track.
+
+See the [hackathon resources](https://www.sarvam.ai/year-end-hackathon#resources) for Sarvam's quickstart and SDK links.
 
 What happens when a student asks a question by voice:
 
@@ -62,7 +103,7 @@ when voice fails, and lesson search switches to keywords. Plans, practice and pr
 You need Docker with Compose v2 and a [Sarvam API key](https://dashboard.sarvam.ai).
 
 ```bash
-git clone https://github.com/SwarritSrivastava/Year_End_Hackathon.git
+git clone --branch feat/sarvam-product-integration https://github.com/SwarritSrivastava/Year_End_Hackathon.git
 cd Year_End_Hackathon
 cp .env.example .env      # then set SARVAM_API_KEY in .env
 docker compose up
@@ -86,7 +127,7 @@ Browsers allow the microphone only on `localhost` or over https.
 
 Set each desired flag to `1` in `.env` and run `docker compose up -d backend` to apply the settings. The existing chat, lesson search, voice and translation
 paths use `SARVAM_API_KEY`. The new switches are off by default. Study notes and PDF imports require your own account;
-sample accounts are shared.
+sample accounts are shared. Keep credentials in the ignored `.env` file.
 
 | Flag | Setup |
 |---|---|
@@ -101,9 +142,7 @@ sample accounts are shared.
 For the standalone SDK check in the folder with your `.env`:
 
 ```bash
-uv venv .venv
-uv pip install --python .venv/bin/python sarvamai
-uv run --no-project --env-file .env .venv/bin/python scripts/sarvam_hello.py
+uv run --no-project --with sarvamai --env-file .env python scripts/sarvam_hello.py
 ```
 
 <details>
@@ -114,7 +153,7 @@ uv run --no-project --env-file .env .venv/bin/python scripts/sarvam_hello.py
 | `SARVAM_API_KEY` | none | Needed for all AI features |
 | `SARVAM_CHAT_MODEL` | `sarvam-105b` | Chat model |
 | `SARVAM_EMBEDDING_MODEL` | `embeddinggemma-2` | Lesson search model |
-| `SARVAM_DAILY_LIMIT` | `500` | Chat and voice requests a day for the whole app |
+| `SARVAM_DAILY_LIMIT` | `500` | Shared daily request limit for chat, voice and optional Sarvam features |
 | `LLM_REASONING_EFFORT` | `low` | `none`, `low`, `medium` or `high` |
 | `ADMIN_EMAIL` | `admin@manabi.local` | Admin account; keep your existing value on upgrades |
 | `ADMIN_PASSWORD` | none | Set at least 8 characters to create the admin account |
@@ -145,11 +184,12 @@ Each student can send 40 chats, 30 voice questions and 20 listen requests an hou
 
 ## Tests
 
-Run each line from the project root:
+Run each line from the project root. The backend PDF tests need `pdfinfo` from Poppler (`poppler-utils`),
+which is installed in the backend container.
 
 ```bash
 (cd backend && npm ci && npm test)
-(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs)
+(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs && node --test scripts/check-live-tutor-audio.mjs)
 (cd student_intelligence && uv run --no-project --with-requirements requirements.txt --with pytest pytest)
 ```
 
