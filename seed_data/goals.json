@@ -1,0 +1,158 @@
+{
+ "version": "2026-12-25",
+ "note": "Required levels are set by the team and have not been checked against job data.",
+ "goals": [
+  {
+   "goal_id": "data_scientist",
+   "name": "Data Scientist / ML Engineer",
+   "description": "Build models that turn data into predictions and decisions.",
+   "what_the_work_is": "Clean messy data, write Python and SQL, train and test models, and explain the results.",
+   "typical_roles": [
+    "Data scientist",
+    "ML engineer",
+    "AI engineer"
+   ],
+   "requirements": [
+    {
+     "skill_id": "programming",
+     "required_level": 0.75,
+     "importance": 1
+    },
+    {
+     "skill_id": "data_science_ml",
+     "required_level": 0.75,
+     "importance": 1
+    },
+    {
+     "skill_id": "probability_statistics",
+     "required_level": 0.7,
+     "importance": 1
+    },
+    {
+     "skill_id": "dsa",
+     "required_level": 0.6,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "linear_algebra_odes",
+     "required_level": 0.55,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "databases_systems",
+     "required_level": 0.45,
+     "importance": 0.6
+    },
+    {
+     "skill_id": "optimization",
+     "required_level": 0.4,
+     "importance": 0.5
+    }
+   ]
+  },
+  {
+   "goal_id": "software_developer",
+   "name": "Software Developer",
+   "description": "Design, write and maintain programs that people rely on.",
+   "what_the_work_is": "Turn a problem into working code, choose the right data structures, store data well and fix bugs.",
+   "typical_roles": [
+    "Software developer",
+    "Backend developer",
+    "App developer"
+   ],
+   "requirements": [
+    {
+     "skill_id": "programming",
+     "required_level": 0.8,
+     "importance": 1
+    },
+    {
+     "skill_id": "dsa",
+     "required_level": 0.75,
+     "importance": 1
+    },
+    {
+     "skill_id": "databases_systems",
+     "required_level": 0.65,
+     "importance": 0.9
+    }
+   ]
+  },
+  {
+   "goal_id": "data_analyst",
+   "name": "Data Analyst",
+   "description": "Answer questions with data and show what the numbers mean.",
+   "what_the_work_is": "Query databases, summarise data, check whether a difference is real, and present it clearly.",
+   "typical_roles": [
+    "Data analyst",
+    "Business analyst",
+    "Product analyst"
+   ],
+   "requirements": [
+    {
+     "skill_id": "probability_statistics",
+     "required_level": 0.7,
+     "importance": 1
+    },
+    {
+     "skill_id": "databases_systems",
+     "required_level": 0.65,
+     "importance": 1
+    },
+    {
+     "skill_id": "programming",
+     "required_level": 0.55,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "data_science_ml",
+     "required_level": 0.45,
+     "importance": 0.6
+    }
+   ]
+  },
+  {
+   "goal_id": "scientific_computing",
+   "name": "Scientific Computing and Research",
+   "description": "Use mathematics and code to model how things behave.",
+   "what_the_work_is": "Write equations for a problem, solve them numerically, check the error and explain the result.",
+   "typical_roles": [
+    "Research assistant",
+    "Simulation engineer",
+    "Quantitative analyst"
+   ],
+   "requirements": [
+    {
+     "skill_id": "math_calculus",
+     "required_level": 0.7,
+     "importance": 1
+    },
+    {
+     "skill_id": "numerical_methods",
+     "required_level": 0.65,
+     "importance": 1
+    },
+    {
+     "skill_id": "linear_algebra_odes",
+     "required_level": 0.65,
+     "importance": 0.9
+    },
+    {
+     "skill_id": "programming",
+     "required_level": 0.6,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "optimization",
+     "required_level": 0.5,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "probability_statistics",
+     "required_level": 0.5,
+     "importance": 0.6
+    }
+   ]
+  }
+ ]
+}
