@@ -173,6 +173,7 @@ export function LoginLanding({ children, signup = false }: { children: React.Rea
               <p className="mt-4 max-w-[46ch] text-[1.0625rem] text-graphite">
                 Pick a goal. Manabi finds your skill gaps, puts the skills in the right order and adapts your plan every week as you learn.
               </p>
+              <p className="mt-2 text-sm font-bold text-graphite">Ask by text or voice in 10 Indian languages and English.</p>
               <div className="relative mt-5 hidden max-w-[37.5rem] lg:block">
                 <div dangerouslySetInnerHTML={{ __html: SCENE_SVG }} />
                 <div

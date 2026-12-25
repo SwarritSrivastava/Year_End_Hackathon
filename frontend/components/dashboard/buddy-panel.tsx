@@ -14,7 +14,7 @@ import { LANGUAGES, htmlLang, isLanguage, loadLanguage, saveLanguage, type Langu
 
 type ProposalState = "open" | "running" | "done" | "dismissed";
 type Msg =
-  | { role: "you"; text: string }
+  | { role: "you"; text: string; language?: LanguageCode }
   | {
       role: "buddy";
       text: string;
@@ -154,7 +154,7 @@ export function BuddyPanel() {
   async function send(q: string) {
     const message = q.trim();
     if (!message || busy) return;
-    setMsgs((m) => [...m.filter((x) => x.role !== "error"), { role: "you", text: message }]);
+    setMsgs((m) => [...m.filter((x) => x.role !== "error"), { role: "you", text: message, language }]);
     setText("");
     setBusy(true);
     setSlow(false);
@@ -327,7 +327,8 @@ export function BuddyPanel() {
           )}
           {msgs.map((m, i) =>
             m.role === "you" ? (
-              <p key={i} className="ml-10 rounded-panel bg-ink px-4 py-2.5 text-[0.9375rem] text-white">
+              <p key={i} dir="auto" lang={m.language ? htmlLang(m.language) : undefined}
+                className="ml-10 rounded-panel bg-ink px-4 py-2.5 text-[0.9375rem] text-white">
                 {m.text}
               </p>
             ) : m.role === "buddy" ? (
@@ -459,6 +460,8 @@ export function BuddyPanel() {
           </label>
           <textarea
             id="buddy-q"
+            lang={htmlLang(language)}
+            dir="auto"
             ref={input}
             rows={1}
             maxLength={2000}

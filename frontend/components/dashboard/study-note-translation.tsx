@@ -30,7 +30,7 @@ export function StudyNoteTranslation({ note }: { note: StudyNote }) {
           if (isLanguage(event.target.value)) setTarget(event.target.value);
         }} className="min-h-9 rounded-field border border-rule bg-surface px-2">
           {LANGUAGES.filter(({ code }) => code !== note.language).map(({ code, label }) =>
-            <option key={code} value={code}>{label}</option>)}
+            <option key={code} value={code} lang={htmlLang(code)}>{label}</option>)}
         </select>
         <button type="button" disabled={busy} onClick={() => void translate()}
           className="min-h-9 rounded-field border border-rule px-2.5 font-bold hover:border-ink disabled:opacity-50">
