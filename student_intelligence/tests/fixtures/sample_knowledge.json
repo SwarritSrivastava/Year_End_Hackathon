@@ -1,0 +1,249 @@
+{
+ "version": "sample-0.1",
+ "default_bkt": {
+  "p_init": 0.2,
+  "p_learn": 0.15,
+  "p_guess": 0.2,
+  "p_slip": 0.1,
+  "p_forget": 0.0
+ },
+ "skills": [
+  {
+   "skill_id": "SK_CALCULUS",
+   "name": "Calculus",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_PROG_FUND",
+   "name": "Programming Fundamentals",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_PYTHON",
+   "name": "Python Programming",
+   "prerequisites": [
+    "SK_PROG_FUND"
+   ]
+  },
+  {
+   "skill_id": "SK_OOP",
+   "name": "Object-Oriented Programming",
+   "prerequisites": [
+    "SK_PROG_FUND"
+   ]
+  },
+  {
+   "skill_id": "SK_DISCRETE_MATH",
+   "name": "Discrete Mathematics",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_DSA",
+   "name": "Data Structures & Algorithms",
+   "prerequisites": [
+    "SK_PROG_FUND",
+    "SK_DISCRETE_MATH"
+   ]
+  },
+  {
+   "skill_id": "SK_DBMS",
+   "name": "Database Management Systems",
+   "prerequisites": [
+    "SK_PROG_FUND"
+   ]
+  },
+  {
+   "skill_id": "SK_SQL",
+   "name": "SQL",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_OS",
+   "name": "Operating Systems",
+   "prerequisites": [
+    "SK_PROG_FUND",
+    "SK_DSA"
+   ]
+  },
+  {
+   "skill_id": "SK_NETWORKS",
+   "name": "Computer Networks",
+   "prerequisites": [
+    "SK_PROG_FUND"
+   ]
+  },
+  {
+   "skill_id": "SK_LINEAR_ALGEBRA",
+   "name": "Linear Algebra",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_PROBABILITY",
+   "name": "Probability",
+   "prerequisites": [
+    "SK_CALCULUS"
+   ]
+  },
+  {
+   "skill_id": "SK_STATISTICS",
+   "name": "Statistics",
+   "prerequisites": [
+    "SK_PROBABILITY"
+   ]
+  },
+  {
+   "skill_id": "SK_ML",
+   "name": "Machine Learning",
+   "prerequisites": [
+    "SK_LINEAR_ALGEBRA",
+    "SK_STATISTICS",
+    "SK_PYTHON"
+   ]
+  },
+  {
+   "skill_id": "SK_DATA_ANALYSIS",
+   "name": "Data Analysis",
+   "prerequisites": [
+    "SK_PYTHON",
+    "SK_STATISTICS",
+    "SK_SQL"
+   ]
+  },
+  {
+   "skill_id": "SK_PAPER_READING",
+   "name": "Reading Research Papers",
+   "prerequisites": []
+  },
+  {
+   "skill_id": "SK_TECH_WRITING",
+   "name": "Technical Writing",
+   "prerequisites": [
+    "SK_PAPER_READING"
+   ]
+  }
+ ],
+ "goals": [
+  {
+   "goal_id": "software_engineer",
+   "name": "Software Engineering role",
+   "requirements": [
+    {
+     "skill_id": "SK_PROG_FUND",
+     "required_level": 0.7,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_DSA",
+     "required_level": 0.8,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_DBMS",
+     "required_level": 0.7,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "SK_OS",
+     "required_level": 0.6,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "SK_OOP",
+     "required_level": 0.7,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "SK_NETWORKS",
+     "required_level": 0.5,
+     "importance": 0.5
+    }
+   ]
+  },
+  {
+   "goal_id": "data_scientist",
+   "name": "Data Science / Analytics role",
+   "requirements": [
+    {
+     "skill_id": "SK_PYTHON",
+     "required_level": 0.75,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_STATISTICS",
+     "required_level": 0.75,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_PROBABILITY",
+     "required_level": 0.7,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "SK_LINEAR_ALGEBRA",
+     "required_level": 0.65,
+     "importance": 0.8
+    },
+    {
+     "skill_id": "SK_SQL",
+     "required_level": 0.7,
+     "importance": 0.9
+    },
+    {
+     "skill_id": "SK_ML",
+     "required_level": 0.7,
+     "importance": 0.9
+    },
+    {
+     "skill_id": "SK_DATA_ANALYSIS",
+     "required_level": 0.75,
+     "importance": 1.0
+    }
+   ]
+  },
+  {
+   "goal_id": "higher_studies_research",
+   "name": "Higher studies / research",
+   "requirements": [
+    {
+     "skill_id": "SK_PAPER_READING",
+     "required_level": 0.7,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_TECH_WRITING",
+     "required_level": 0.7,
+     "importance": 1.0
+    },
+    {
+     "skill_id": "SK_LINEAR_ALGEBRA",
+     "required_level": 0.6,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "SK_PROBABILITY",
+     "required_level": 0.6,
+     "importance": 0.7
+    },
+    {
+     "skill_id": "SK_PROG_FUND",
+     "required_level": 0.6,
+     "importance": 0.6
+    }
+   ]
+  }
+ ],
+ "equivalences": [
+  {
+   "from_skill": "SK_DBMS",
+   "to_skill": "SK_SQL",
+   "transfer": 0.8,
+   "note": "DBMS assessments include relational queries"
+  },
+  {
+   "from_skill": "SK_PROG_FUND",
+   "to_skill": "SK_PYTHON",
+   "transfer": 0.6,
+   "note": "language-agnostic fundamentals partially transfer"
+  }
+ ]
+}
