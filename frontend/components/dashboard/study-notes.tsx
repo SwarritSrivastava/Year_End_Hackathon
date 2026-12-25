@@ -7,6 +7,7 @@ import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
 import { StudyNoteImport } from "./study-note-import";
 import { ReviewQuestions } from "./review-questions";
+import { StudyNoteTranslation } from "./study-note-translation";
 
 export function StudyNotes({ studentId }: { studentId: string }) {
   const [notes, setNotes] = useState<StudyNote[] | null>(null);
@@ -98,6 +99,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
             <li key={note.id} className="py-3 text-sm">
               <p dir="auto" className="break-words whitespace-pre-wrap">{note.text}</p>
               <ListenButton studentId={studentId} text={note.text} language={note.language} />
+              <StudyNoteTranslation note={note} />
               <ReviewQuestions kind="note" id={note.id} enabled={canGenerate} />
             </li>
           ))}

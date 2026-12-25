@@ -1,7 +1,7 @@
 import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
-import { dictateEnabled, dictateNote, listNotes, saveNote } from "../services/studyNotes.service.js";
+import { dictateEnabled, dictateNote, listNotes, saveNote, translateNote } from "../services/studyNotes.service.js";
 import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport } from "../services/documentImport.service.js";
 import { reviewQuestionsEnabled } from "../services/reviewQuestions.service.js";
 
@@ -9,6 +9,7 @@ const router = express.Router();
 const dictateLimit = perStudent(12, "You've recorded several notes this hour. You can still type a note.");
 const importLimit = perStudent(4, "You've reached the hourly PDF import limit.");
 const importStatusLimit = perStudent(150, "Check your PDF status again in a few minutes.");
+const translateLimit = perStudent(8, "You've reached the hourly note translation limit.");
 
 router.get("/", requireAuth, async (req, res) => {
     res.json({
@@ -43,6 +44,10 @@ router.post("/imports", importLimit, dailySarvamLimit, async (req, res) => {
 
 router.get("/imports/:id", importStatusLimit, async (req, res) => {
     res.json(await readDocumentImport(req.user.id, req.params.id));
+});
+
+router.post("/:id/translate", requireAuth, translateLimit, dailySarvamLimit, async (req, res) => {
+    res.json(await translateNote(req.user.id, req.params.id, req.body?.language));
 });
 
 export default router;

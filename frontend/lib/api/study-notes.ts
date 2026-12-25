@@ -24,4 +24,6 @@ export const studyNotesApi = {
   latestImport: () => request<DocumentImport | null>("/me/notes/imports"),
   importPdf: (pdf: string, language: LanguageCode) => post<DocumentImport>("/me/notes/imports", { pdf, language }),
   importStatus: (id: string) => request<DocumentImport>(`/me/notes/imports/${encodeURIComponent(id)}`),
+  translate: (id: string, language: LanguageCode) =>
+    post<{ text: string; language: LanguageCode }>(`/me/notes/${encodeURIComponent(id)}/translate`, { language }),
 };

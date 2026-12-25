@@ -1,6 +1,7 @@
 import pool from "../config/db.js";
-import { cleanLanguage, ENGLISH } from "../utils/languages.util.js";
+import { cleanLanguage, ENGLISH, LANGUAGES } from "../utils/languages.util.js";
 import { sarvamRequest } from "../utils/sarvamRequest.js";
+import { translateText } from "./translation.service.js";
 import { readRecording } from "./voice.service.js";
 
 const MAX_NOTE_CHARS = 8000;
@@ -44,4 +45,17 @@ export async function saveNote(studentId, body, query = queryPool) {
         [studentId, text, cleanLanguage(body.language)]
     );
     return rows[0];
+}
+
+export async function translateNote(studentId, id, target, query = queryPool, translate) {
+    if (typeof target !== "string" || !Object.hasOwn(LANGUAGES, target)) throw invalid("Pick a translation language.");
+    const { rows: [note] } = await query(
+        `SELECT ${noteFields} FROM study_notes WHERE student_id = $1 AND id::text = $2`, [studentId, id]
+    );
+    if (!note) throw invalid("Note not found.", 404);
+    if (note.language === target) return { text: note.text, language: target };
+    if (note.text.length > 2000 || note.text.split("\n").filter((line) => line.trim()).length > 12) {
+        throw invalid("For translation, use a note with up to 2,000 characters on 12 non-empty lines.");
+    }
+    return { text: await translateText(note.text, note.language, target, translate), language: target };
 }

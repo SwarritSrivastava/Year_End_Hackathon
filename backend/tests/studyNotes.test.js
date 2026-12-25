@@ -53,3 +53,12 @@ test("save uses the authenticated owner and ignores a supplied student id", asyn
         });
     assert.equal(result.id, "note");
 });
+
+test("note translation keeps the original intact and preserves inline code", async () => {
+    const result = await notes.translateNote("owner", "note-id", "hi-IN", async (sql, values) => {
+        assert.match(sql, /^SELECT .*WHERE student_id = \$1 AND id::text = \$2/);
+        assert.deepEqual(values, ["owner", "note-id"]);
+        return { rows: [{ text: "Search with `mid`.", language: "en-IN" }] };
+    }, async () => "[1] से खोजें।");
+    assert.deepEqual(result, { text: "`mid` से खोजें।", language: "hi-IN" });
+});
