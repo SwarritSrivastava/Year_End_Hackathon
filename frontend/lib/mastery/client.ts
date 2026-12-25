@@ -45,6 +45,7 @@ export type Grade = {
   blanks_ok?: boolean[];
   rubric?: { text: string; met: boolean }[];
   graded_by?: string;
+  prism_feedback?: boolean;
   time_sec?: number;
   reopened?: boolean;
 };

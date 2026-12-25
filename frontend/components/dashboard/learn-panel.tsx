@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadLearn, pickTopic, type LearnTask, type LearnTopic } from "@/lib/content/learn";
 import { useDashboard } from "./context";
+import { ReviewQuestions } from "./review-questions";
 
 type Mark = "got" | "not";
 
@@ -67,7 +68,7 @@ export function LearnPanel({
       </button>
       {open && (
         <div className="mt-3 space-y-5 rounded-field border border-rule bg-surface p-4">
-          {topic && <TopicBody topic={topic} />}
+          {topic && <TopicBody key={topic.topic_id} topic={topic} />}
           {tasks.map((t) => (
             <TaskBody key={t.id} task={t} />
           ))}
@@ -140,6 +141,7 @@ function TopicBody({ topic }: { topic: LearnTopic }) {
             <QuestionRow key={q.id} n={i + 1} q={q} mark={marks[q.id]} onMark={(m) => set(q.id, m)} />
           ))}
         </ol>
+        <ReviewQuestions kind="lesson" id={topic.topic_id} />
       </div>
     </div>
   );

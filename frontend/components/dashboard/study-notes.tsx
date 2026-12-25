@@ -6,11 +6,13 @@ import { LANGUAGES, isLanguage, type LanguageCode } from "@/lib/languages";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
 import { StudyNoteImport } from "./study-note-import";
+import { ReviewQuestions } from "./review-questions";
 
 export function StudyNotes({ studentId }: { studentId: string }) {
   const [notes, setNotes] = useState<StudyNote[] | null>(null);
   const [canDictate, setCanDictate] = useState(false);
   const [canImport, setCanImport] = useState(false);
+  const [canGenerate, setCanGenerate] = useState(false);
   const [draft, setDraft] = useState("");
   const [language, setLanguage] = useState<LanguageCode>("en-IN");
   const [saving, setSaving] = useState(false);
@@ -19,11 +21,12 @@ export function StudyNotes({ studentId }: { studentId: string }) {
 
   useEffect(() => {
     let active = true;
-    void studyNotesApi.list().then(({ notes, dictate, document_import }) => {
+    void studyNotesApi.list().then(({ notes, dictate, document_import, review_questions }) => {
       if (!active) return;
       setNotes(notes);
       setCanDictate(dictate);
       setCanImport(document_import);
+      setCanGenerate(review_questions);
     }, () => {
       if (active) setError("Saved notes couldn’t be loaded. Your draft can still be edited.");
     });
@@ -95,6 +98,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
             <li key={note.id} className="py-3 text-sm">
               <p dir="auto" className="break-words whitespace-pre-wrap">{note.text}</p>
               <ListenButton studentId={studentId} text={note.text} language={note.language} />
+              <ReviewQuestions kind="note" id={note.id} enabled={canGenerate} />
             </li>
           ))}
         </ul>

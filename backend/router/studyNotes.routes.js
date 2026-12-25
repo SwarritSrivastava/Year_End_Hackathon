@@ -3,6 +3,7 @@ import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
 import { dictateEnabled, dictateNote, listNotes, saveNote } from "../services/studyNotes.service.js";
 import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport } from "../services/documentImport.service.js";
+import { reviewQuestionsEnabled } from "../services/reviewQuestions.service.js";
 
 const router = express.Router();
 const dictateLimit = perStudent(12, "You've recorded several notes this hour. You can still type a note.");
@@ -10,7 +11,10 @@ const importLimit = perStudent(4, "You've reached the hourly PDF import limit.")
 const importStatusLimit = perStudent(150, "Check your PDF status again in a few minutes.");
 
 router.get("/", requireAuth, async (req, res) => {
-    res.json({ notes: await listNotes(req.user.id), dictate: dictateEnabled(), document_import: documentImportEnabled() });
+    res.json({
+        notes: await listNotes(req.user.id), dictate: dictateEnabled(),
+        document_import: documentImportEnabled(), review_questions: reviewQuestionsEnabled()
+    });
 });
 
 router.post("/", requireAuth, async (req, res) => {

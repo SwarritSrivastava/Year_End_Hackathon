@@ -1,0 +1,42 @@
+import pool from "../config/db.js";
+import { MAX_TEXT } from "../utils/answerGrading.js";
+import { sarvamRequest } from "../utils/sarvamRequest.js";
+import { findQuestion } from "./content.service.js";
+
+const invalid = (message, statusCode) => Object.assign(new Error(message), { statusCode });
+const queryPool = (...args) => pool.query(...args);
+
+export const prismEnabled = () =>
+    process.env.SARVAM_PRISM_ENABLED === "1" && Boolean(process.env.SARVAM_API_KEY?.trim());
+
+export async function practiceFeedback(studentId, questionId, query = queryPool, call = sarvamRequest) {
+    const question = findQuestion(questionId);
+    if (question.pool !== "practice" || question.format !== "short_answer") {
+        throw invalid("Feedback is only available for short-answer practice.", 404);
+    }
+    const { rows: [submitted] } = await query(
+        `SELECT source, event->'engine'->>'response' AS response FROM student_events
+         WHERE student_id = $1 AND event->>'question_id' = $2 ORDER BY id DESC LIMIT 1`,
+        [studentId, questionId]
+    );
+    if (submitted?.source !== "exercise" || !submitted.response?.trim()) {
+        throw invalid("Submit a written practice answer before asking for feedback.", 409);
+    }
+    const points = question.rubric.points.map((point) => point.text);
+    const result = await call("/v2/systemone", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            model: "sarvam-prism",
+            state: { question: question.stem, answer: submitted.response.slice(0, MAX_TEXT) },
+            questions: Object.fromEntries(points.map((point, index) => [
+                `rubric_${index}`, { type: "noul", instructions: `Does the learner's answer correctly explain this point? ${point}` }
+            ]))
+        })
+    });
+    const probabilities = points.map((_point, index) => result?.answers?.[`rubric_${index}`]?.noul);
+    if (!probabilities.every((p) => Number.isFinite(p) && p >= 0 && p <= 1)) {
+        throw invalid("Extra feedback was unavailable. Your regular feedback is still here.", 502);
+    }
+    return { revisit: points.filter((_point, index) => probabilities[index] < 0.35) };
+}

@@ -12,6 +12,7 @@ import { EstimateBar, KcBars, MasteryDecisionCard, MisconceptionCards, StatusChi
 import { ErrorNote, Loading } from "@/components/ui/states";
 import { useDashboard, useScreenContext } from "./context";
 import { DiffView, PageHeader, PageSkeleton } from "./page-bits";
+import { PrismFeedback } from "./prism-feedback";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 const pct = (x: number) => `${Math.min(99, Math.round(x * 100))}%`;
@@ -384,6 +385,7 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
         </p>
       )}
       {g.feedback && <p className="mt-2">{g.feedback}</p>}
+      {g.prism_feedback && <PrismFeedback questionId={q.question_id} />}
       {!g.correct && g.explanation && g.feedback !== g.explanation && <p className="mt-2 text-graphite">Worked through: {g.explanation}</p>}
       {moved.length > 0 && (
         <p className="mt-3 text-[0.9375rem] text-graphite">

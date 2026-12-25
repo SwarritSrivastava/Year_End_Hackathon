@@ -2,8 +2,9 @@ import express from "express";
 import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
 import studyNotesRoutes from "./studyNotes.routes.js";
+import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
-import { chatLimit, dailySarvamLimit, listenLimit, speakLimit } from "../middleware/sarvamLimits.middleware.js";
+import { chatLimit, dailySarvamLimit, listenLimit, perStudent, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { findStudentByEmail, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
 import { buddyAct, buddyChat, buddyMemorySummary, expireLifeEvent } from "../services/buddyAgent.service.js";
 import {
@@ -13,6 +14,7 @@ import {
     addEvents, applyNewAnswers, engine, latestPlan, requireProfile, saveProfile, setGoal, setHours, syncStudent, toEvent
 } from "../services/student.service.js";
 import { listenToStudent, speakToStudent } from "../services/voice.service.js";
+import { practiceFeedback, prismEnabled } from "../services/prismFeedback.service.js";
 import { MAX_TEXT, revealFields } from "../utils/answerGrading.js";
 import { matchGoals } from "../utils/goalMatch.js";
 import { generateChatResponse } from "../utils/llm.util.js";
@@ -21,6 +23,7 @@ import { clearTokenCookie, setTokenCookie, signAccessToken } from "../utils/toke
 
 const router = express.Router();
 router.use("/me/notes", studyNotesRoutes);
+router.use("/me/review-questions", reviewQuestionsRoutes);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const bad = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 
@@ -192,7 +195,15 @@ router.post("/questions/:qid/grade", requireAuth, wrap(async (req, res) => {
     const choiceItem = g.q.format === "mcq" || g.q.format === "two_tier";
     res.json({ correct: g.correct, misconception: g.misconception, score: g.score, time_sec: t.time, reopened: t.reopened,
         ...(src === "exercise" ? { ...(choiceItem ? { answer: g.q.answer, reason_answer: g.q.reason_answer } : revealFields(g.q, g)),
+            ...(g.q.format === "short_answer" && typeof response === "string" && response.trim() && prismEnabled()
+                ? { prism_feedback: true } : {}),
             feedback: g.feedback, explanation: g.q.explanation } : {}) });
+}));
+
+const prismLimit = perStudent(12, "You've reached the hourly explanation feedback limit.");
+router.post("/questions/:qid/practice-feedback", requireAuth, prismLimit, dailySarvamLimit, wrap(async (req, res) => {
+    if (!prismEnabled()) throw bad("Extra practice feedback is off.", 503);
+    res.json(await practiceFeedback(req.user.id, req.params.qid));
 }));
 
 const verifyEvents = async (studentId, events) => {
