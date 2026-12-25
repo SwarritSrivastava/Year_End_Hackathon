@@ -39,6 +39,8 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 4. With the optional features enabled, open **Today → Study notes**. Dictate a note or import a short PDF,
    review and save the text, then translate it or generate self-study questions. In a short-answer Practice item,
    you can request Prism feedback after submitting. A published dubbed lesson has Hindi and Tamil audio and captions.
+5. With the agent features enabled, choose **Ask Manabi → Start live tutor** and ask about abstraction. Then open
+   **Plan → Week → Draft my weekly review** to see a summary and three suggestions without changing your plan.
 
 ## What it does
 
@@ -60,7 +62,7 @@ English; the languages available in the optional live voice mode depend on the S
 
 ## How it uses Sarvam
 
-| Hackathon product | Where to try it | Integration |
+| Sarvam product | Where to try it | Integration |
 |---|---|---|
 | [**Sarvam 105B**](https://docs.sarvam.ai/api/token-factory) | Ask Manabi a question or ask it to suggest a plan change | [`buddyAgent.service.js`](backend/services/buddyAgent.service.js) |
 | [**Token Factory**](https://docs.sarvam.ai/api/token-factory/models) | Open a lesson or saved note and generate three self-study questions with Gemma 4; lesson search also uses EmbeddingGemma 2 | [`reviewQuestions.service.js`](backend/services/reviewQuestions.service.js), [`lessonSearch.service.js`](backend/services/lessonSearch.service.js) |
@@ -72,12 +74,12 @@ English; the languages available in the optional live voice mode depend on the S
 | [**Document AI**](https://docs.sarvam.ai/doc-ai/parse/overview) | On Today, import a PDF up to 1 MB and 8 pages, then review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
 | [**Voice Agents**](https://docs.sarvam.ai/voice-agents/quickstart) | In Ask Manabi, choose **Start live tutor** after provisioning the voice agent | [`liveTutor.service.js`](backend/services/liveTutor.service.js) |
 | [**Content Studio**](https://docs.sarvam.ai/creative/api/dubbing/overview) | In Admin → Recordings, dub and review a clip. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
-| **Cowork** (pending confirmation) | Plan → Week → **Draft my weekly review** uses the [Managed Agents API](https://docs.sarvam.ai/managed-agents/quickstart). | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
+| [**Managed Agents**](https://docs.sarvam.ai/managed-agents/quickstart) | Plan → Week → **Draft my weekly review** turns your current plan and seven days of practice results into a read-only draft. | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
 
-**Live verification:** Nine products have been exercised against Sarvam's APIs, including completed Hindi and Tamil Content Studio
-audio and caption exports. The recorded tutor was checked with a speech/translation round trip in all ten Indian languages.
-The live tutor still needs a committed Samvaad deployment. Weekly review needs a deployed Managed Agent and confirmation
-that Managed Agents qualifies for the Cowork product checkbox.
+**Live verification:** All eleven integrations in the table have been exercised against Sarvam's APIs. The recorded tutor
+was checked with a speech and translation round trip in all ten Indian languages, and Content Studio produced playable
+Hindi and Tamil audio and captions. The Samvaad live tutor recognized a spoken question about abstraction and streamed
+an audio reply. The deployed Managed Agent returned a valid summary and three next steps from sample study data.
 
 See the [hackathon resources](https://www.sarvam.ai/year-end-hackathon#resources) for Sarvam's quickstart and SDK links.
 
