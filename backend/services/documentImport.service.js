@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { PDFDocument } from "pdf-lib";
 import pool from "../config/db.js";
 import { cleanLanguage } from "../utils/languages.util.js";
 import { sarvamRequest } from "../utils/sarvamRequest.js";
@@ -29,6 +30,15 @@ export async function importDocument(studentId, body, query = queryPool, call = 
     const file = Buffer.from(body.pdf, "base64");
     if (file.length > MAX_PDF_BYTES) throw invalid("Choose a PDF under 1 MB.", 413);
     if (file.subarray(0, 5).toString() !== "%PDF-") throw invalid("The file is not a PDF.");
+    let pageCount;
+    try {
+        const pdf = await PDFDocument.load(file, { updateMetadata: false, throwOnInvalidObject: true });
+        pageCount = pdf.getPageCount();
+    } catch {
+        throw invalid("Choose a valid PDF without password protection.");
+    }
+    if (pageCount < 1) throw invalid("The PDF must contain at least one page.");
+    if (pageCount > 8) throw invalid("Choose a PDF with at most 8 pages.", 413);
     const language = cleanLanguage(body.language);
     const fingerprint = createHash("sha256").update(language).update(file).digest("hex");
     const { rows: [reserved] } = await query(

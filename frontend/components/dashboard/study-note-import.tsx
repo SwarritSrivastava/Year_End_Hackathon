@@ -60,7 +60,7 @@ export function StudyNoteImport({ language, onDraft }: {
   return (
     <div className="mt-3 space-y-2 text-sm">
       <label className="block font-bold">
-        {uploading ? "Uploading PDF…" : "Import a PDF (up to 1 MB)"}
+        {uploading ? "Uploading PDF…" : "Import a PDF (up to 1 MB and 8 pages)"}
         <input type="file" accept=".pdf,application/pdf" disabled={uploading || loading || (!!item && pending(item))}
           className="mt-1 block w-full cursor-pointer text-sm file:mr-2 file:rounded-field file:border file:border-rule file:px-2 file:py-1"
           onChange={(event) => {

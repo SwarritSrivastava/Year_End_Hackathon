@@ -35,7 +35,7 @@ rebuild the path.
 | **Bulbul** | Select **Listen** on an Ask Manabi answer or a saved note | [`voice.service.js`](backend/services/voice.service.js) |
 | **Dictate** | On Today, select **Record a study note**, edit the draft, then save | [`studyNotes.service.js`](backend/services/studyNotes.service.js) |
 | **Mayura / Sarvam Translate** | Change the conversation language or choose **Translate note** on a saved note | [`translation.service.js`](backend/services/translation.service.js) |
-| **Document AI** | On Today, import a PDF up to 1 MB and review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
+| **Document AI** | On Today, import a PDF up to 1 MB and 8 pages, then review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
 | **Voice Agents** | In Ask Manabi, choose **Start live tutor** after provisioning the voice agent | [`liveTutor.service.js`](backend/services/liveTutor.service.js) |
 | **Content Studio** | In Admin → Recordings, dub and review a clip. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
 | **Cowork** | Plan → Week → **Draft my weekly review** uses the documented Managed Agents API. Confirm with Sarvam that this API qualifies as Cowork before submitting it under that name. | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
