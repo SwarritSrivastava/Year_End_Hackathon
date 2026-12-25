@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { dubbingExports, validateLessonAudio } from "../services/lessonDubbing.service.js";
+import { dubbingExports, resumeLessonDub, startLessonDub, validateLessonAudio } from "../services/lessonDubbing.service.js";
 
 test("dubbing export selection excludes stale, unfinished and unrelated assets", () => {
     const entry = { target_language: "hi-IN", export_type: "audio", status: "completed", download_url: "https://storage.example/audio.wav" };
@@ -29,4 +29,33 @@ test("invalid and too-short lesson audio cannot be sent to Content Studio", () =
     bytes.write("data", 36);
     bytes.writeUInt32LE(2, 40);
     assert.throws(() => validateLessonAudio(bytes.toString("base64")), { statusCode: 400 });
+});
+
+test("a rejected job creation is retryable without releasing an ambiguous submission", async () => {
+    for (const [upstreamStatus, expected] of [[429, "submit_failed"], [null, "unknown"]]) {
+        let status;
+        const query = async (sql, params) => {
+            if (sql.includes("INSERT")) return { rows: [{ topic_id: params[0] }] };
+            status = params[1];
+            return { rows: [] };
+        };
+        await assert.rejects(startLessonDub(Buffer.alloc(0), query, async () => {
+            throw Object.assign(new Error("upstream unavailable"), { upstreamStatus });
+        }), { statusCode: 503 });
+        assert.equal(status, expected);
+    }
+});
+
+test("resuming a dub only starts the existing job when the provider says it has not started", async () => {
+    for (const remote of ["not_started", "queued"]) {
+        const requested = [];
+        const result = await resumeLessonDub(async () => ({ rows: [{ provider_job_id: "existing-job" }] }), async (path) => {
+            requested.push(path);
+            return { data: { status: remote } };
+        });
+        const expected = ["/dubbing/jobs/existing-job/live-status"];
+        if (remote === "not_started") expected.push("/dubbing/jobs/existing-job/start");
+        assert.deepEqual(requested, expected);
+        assert.equal(result.status, "processing");
+    }
 });

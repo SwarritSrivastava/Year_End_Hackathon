@@ -14,8 +14,9 @@ export function LessonDubTab() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const state = updated ?? current.data;
+  const canUpload = state?.status === "not_started" || state?.status === "submit_failed";
 
-  async function run(action: "start" | "check" | "publish") {
+  async function run(action: "start" | "resume" | "check" | "publish") {
     setBusy(true);
     setError(null);
     try {
@@ -25,6 +26,7 @@ export function LessonDubTab() {
         await lessonDubApi.start(audio);
         setClip(null);
       }
+      if (action === "resume") await lessonDubApi.resume();
       setUpdated(await (action === "publish" ? lessonDubApi.publish() : lessonDubApi.status()));
     } catch (error) {
       setError(error instanceof Error ? error.message : "The recording could not be processed.");
@@ -42,7 +44,7 @@ export function LessonDubTab() {
       {state && !state.enabled && <p>Lesson dubbing is off.</p>}
       {state?.enabled && <>
         <p role="status">Status: {state.published ? "published" : state.status.replaceAll("_", " ")}</p>
-        {state.status === "not_started" && (
+        {canUpload && (
           <label className="block text-sm font-bold">
             Original English WAV (mono PCM, 1–20 seconds)
             <input type="file" accept=".wav,audio/wav" disabled={busy} className="mt-2 block w-full"
@@ -51,8 +53,10 @@ export function LessonDubTab() {
         )}
         {state.languages.length > 0 && <DubAudio topic={state.topic} languages={state.languages} preview />}
         <div className="flex flex-wrap gap-2">
-          {state.status === "not_started" && <button type="button" className={btnPrimary} disabled={!clip || busy}
+          {canUpload && <button type="button" className={btnPrimary} disabled={!clip || busy}
             onClick={() => void run("start")}>Start dub</button>}
+          {state.status === "resume_available" && <button type="button" className={btnPrimary} disabled={busy}
+            onClick={() => void run("resume")}>Resume existing dub</button>}
           {state.status === "ready" && !state.published && <button type="button" className={btnPrimary} disabled={busy}
             onClick={() => void run("publish")}>Publish recordings</button>}
         </div>

@@ -2,7 +2,7 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import pool from "../config/db.js";
 import { cleanLanguage } from "../utils/languages.util.js";
-import { sarvamRequest } from "../utils/sarvamRequest.js";
+import { sarvamRequest, submissionRejected } from "../utils/sarvamRequest.js";
 
 const fields = "id, status, language, body AS text, created_at, submitted_at";
 const root = "/doc-ai/v1/job";
@@ -84,9 +84,8 @@ async function submitReserved(studentId, row, file, language, query, call) {
     try {
         job = await call(`${root}/parse`, { method: "POST", body: form });
     } catch (error) {
-        const definitive = [400, 401, 402, 403, 413, 422, 429].includes(error.upstreamStatus);
         await query("UPDATE study_document_imports SET status = $3 WHERE student_id = $1 AND id = $2 AND status IN ('submitting', 'unknown')",
-            [studentId, row.id, definitive ? "submit_failed" : "unknown"]);
+            [studentId, row.id, submissionRejected(error) ? "submit_failed" : "unknown"]);
         throw error;
     }
     if (typeof job?.job_id !== "string" || !job.job_id) {

@@ -1,4 +1,5 @@
 export const sarvamApiUrl = () => (process.env.SARVAM_PRODUCT_API_BASE || "https://api.sarvam.ai").replace(/\/+$/, "");
+export const submissionRejected = (error) => [400, 401, 402, 403, 413, 422, 429].includes(error.upstreamStatus);
 
 export async function sarvamRequest(path, init = {}, {
     baseUrl = sarvamApiUrl(), fetchImpl = fetch, timeout = 30000, bearer = false, rawResponse = false

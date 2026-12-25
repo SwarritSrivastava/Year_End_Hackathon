@@ -2,7 +2,8 @@ import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
 import {
-    DUB_TOPIC, dubbingEnabled, lessonDubAsset, lessonDubStatus, publishLessonDub, publishedLessonLanguages, startLessonDub
+    DUB_TOPIC, dubbingEnabled, ensureLessonDubCanStart, lessonDubAsset, lessonDubStatus, publishLessonDub,
+    publishedLessonLanguages, resumeLessonDub, startLessonDub, validateLessonAudio
 } from "../services/lessonDubbing.service.js";
 
 export const studentDubbingRoutes = express.Router();
@@ -22,9 +23,21 @@ adminDubbingRoutes.get("/", viewLimit, async (_req, res) => {
     res.json({ topic: DUB_TOPIC, ...await lessonDubStatus() });
 });
 
-adminDubbingRoutes.post("/", startLimit, dailySarvamLimit, async (req, res) => {
+const requireDubbing = (_req, res, next) => {
     if (!dubbingEnabled()) return res.status(503).json({ message: "Lesson dubbing is off." });
-    res.status(202).json(await startLessonDub(req.body?.audio));
+    next();
+};
+
+adminDubbingRoutes.post("/", requireDubbing, startLimit, async (req, res, next) => {
+    res.locals.audio = validateLessonAudio(req.body?.audio);
+    await ensureLessonDubCanStart();
+    next();
+}, dailySarvamLimit, async (_req, res) => {
+    res.status(202).json(await startLessonDub(res.locals.audio));
+});
+
+adminDubbingRoutes.post("/resume", requireDubbing, startLimit, async (_req, res) => {
+    res.status(202).json(await resumeLessonDub());
 });
 
 adminDubbingRoutes.get("/:language/:format", viewLimit, async (req, res) => {
