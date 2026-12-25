@@ -1,0 +1,2593 @@
+{
+ "bank_version": "2026-12-25",
+ "runs": [
+  {
+   "name": "strong",
+   "priors": {
+    "programming": {
+     "mu0": 0.4,
+     "sigma0": 0.9,
+     "sources": []
+    },
+    "probability_statistics": {
+     "mu0": 0.4,
+     "sigma0": 0.9,
+     "sources": []
+    },
+    "data_science_ml": {
+     "mu0": 0.4,
+     "sigma0": 0.9,
+     "sources": []
+    },
+    "dsa": {
+     "mu0": 0.4,
+     "sigma0": 0.9,
+     "sources": []
+    },
+    "untested_skill": {
+     "mu0": 0.4,
+     "sigma0": 0.9,
+     "sources": []
+    }
+   },
+   "goal": [
+    {
+     "skill_id": "programming",
+     "name": "Programming",
+     "required_level": 0.75
+    },
+    {
+     "skill_id": "probability_statistics",
+     "name": "Probability and statistics",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "data_science_ml",
+     "name": "Data science and machine learning",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "dsa",
+     "name": "Data structures and algorithms",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "untested_skill",
+     "name": "Untested skill",
+     "required_level": 0.5
+    }
+   ],
+   "events": [
+    {
+     "type": "diagnostic_start",
+     "session_id": "d1",
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_F1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:01:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_H1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:02:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_H2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:03:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 204,
+     "at": "2026-12-04T10:04:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_M1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 17,
+     "at": "2026-12-04T10:05:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 36,
+     "at": "2026-12-04T10:06:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_H2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 50,
+     "at": "2026-12-04T10:07:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_E1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 141,
+     "at": "2026-12-04T10:08:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_ML_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 202,
+     "at": "2026-12-04T10:09:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_ML_F2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 15,
+     "at": "2026-12-04T10:10:00Z"
+    },
+    {
+     "type": "diagnostic_end",
+     "reason": "time_budget"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": true,
+     "time_sec": 34,
+     "at": "2026-12-04T10:11:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 55,
+     "at": "2026-12-04T10:12:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 146,
+     "at": "2026-12-04T10:13:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 200,
+     "at": "2026-12-04T10:14:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 13,
+     "at": "2026-12-04T10:15:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 32,
+     "at": "2026-12-04T10:16:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 53,
+     "at": "2026-12-04T10:17:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_R1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 144,
+     "at": "2026-12-04T10:18:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 205,
+     "at": "2026-12-04T10:19:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 18,
+     "at": "2026-12-04T10:20:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SE-SD",
+     "confidence": "guess",
+     "hint": true,
+     "time_sec": 30,
+     "at": "2026-12-04T10:21:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 51,
+     "at": "2026-12-04T10:22:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P2",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 142,
+     "at": "2026-12-04T10:23:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 203,
+     "at": "2026-12-04T10:24:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 16,
+     "at": "2026-12-04T10:25:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 35,
+     "at": "2026-12-04T10:26:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": true,
+     "time_sec": 56,
+     "at": "2026-12-04T10:27:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 140,
+     "at": "2026-12-04T10:28:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": true,
+     "time_sec": 201,
+     "at": "2026-12-04T10:29:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_R1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 14,
+     "at": "2026-12-04T10:30:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": true,
+     "time_sec": 33,
+     "at": "2026-12-04T10:31:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 54,
+     "at": "2026-12-04T10:32:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 145,
+     "at": "2026-12-04T10:33:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 206,
+     "at": "2026-12-04T10:34:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:35:00Z"
+    },
+    {
+     "type": "check_start",
+     "session_id": "c1",
+     "skill_id": "probability_statistics",
+     "round": 1
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X6",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:36:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X2",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:37:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_FX1",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:38:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X9",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 204,
+     "at": "2026-12-04T10:39:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X4",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 17,
+     "at": "2026-12-05T10:40:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X5",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 36,
+     "at": "2026-12-05T10:41:00Z"
+    },
+    {
+     "type": "check_end"
+    }
+   ],
+   "steps": [
+    {
+     "after": 1,
+     "kind": "diagnostic",
+     "next": "Q_PY_D7"
+    },
+    {
+     "after": 2,
+     "kind": "diagnostic",
+     "next": "Q_PY_F1"
+    },
+    {
+     "after": 3,
+     "kind": "diagnostic",
+     "next": "Q_PY_H1"
+    },
+    {
+     "after": 4,
+     "kind": "diagnostic",
+     "next": "Q_PY_H2"
+    },
+    {
+     "after": 5,
+     "kind": "diagnostic",
+     "next": "Q_PS_D7"
+    },
+    {
+     "after": 6,
+     "kind": "diagnostic",
+     "next": "Q_PS_M1"
+    },
+    {
+     "after": 7,
+     "kind": "diagnostic",
+     "next": "Q_PS_F2"
+    },
+    {
+     "after": 8,
+     "kind": "diagnostic",
+     "next": "Q_PS_H2"
+    },
+    {
+     "after": 9,
+     "kind": "diagnostic",
+     "next": "Q_PS_E1"
+    },
+    {
+     "after": 10,
+     "kind": "diagnostic",
+     "next": "Q_ML_D7"
+    },
+    {
+     "after": 11,
+     "kind": "diagnostic",
+     "next": "Q_ML_F2"
+    },
+    {
+     "after": 12,
+     "kind": "diagnostic",
+     "next": "time_budget"
+    },
+    {
+     "after": 13,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 14,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 15,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 16,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 17,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 18,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 19,
+     "kind": "practice",
+     "next": "Q_PS_F5"
+    },
+    {
+     "after": 20,
+     "kind": "practice",
+     "next": "Q_PS_R1"
+    },
+    {
+     "after": 21,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 22,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 23,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 24,
+     "kind": "practice",
+     "next": "Q_PS_F3"
+    },
+    {
+     "after": 25,
+     "kind": "practice",
+     "next": "Q_PS_P2"
+    },
+    {
+     "after": 26,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 27,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 28,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 29,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 30,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 31,
+     "kind": "practice",
+     "next": "Q_PS_F5"
+    },
+    {
+     "after": 32,
+     "kind": "practice",
+     "next": "Q_PS_R1"
+    },
+    {
+     "after": 33,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 34,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 35,
+     "kind": "practice",
+     "next": "Q_PS_F3"
+    },
+    {
+     "after": 36,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 37,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 38,
+     "kind": "can_start",
+     "next": false
+    },
+    {
+     "after": 39,
+     "kind": "check",
+     "next": "Q_PS_X6"
+    },
+    {
+     "after": 40,
+     "kind": "check",
+     "next": "Q_PS_X2"
+    },
+    {
+     "after": 41,
+     "kind": "check",
+     "next": "Q_PS_FX1"
+    },
+    {
+     "after": 42,
+     "kind": "check",
+     "next": "Q_PS_X9"
+    },
+    {
+     "after": 43,
+     "kind": "check",
+     "next": "Q_PS_X4"
+    },
+    {
+     "after": 44,
+     "kind": "check",
+     "next": "Q_PS_X5"
+    },
+    {
+     "after": 45,
+     "kind": "check",
+     "next": "decided"
+    }
+   ],
+   "expect": {
+    "decision": {
+     "outcome": "mastered",
+     "p_above": 0.8999,
+     "theta": 1.3384,
+     "se": 0.626,
+     "evidence": {
+      "diagnostic": 5,
+      "mastery": 6,
+      "practice": 0
+     }
+    },
+    "conditions": [
+     true,
+     true,
+     true,
+     true
+    ],
+    "skills": [
+     {
+      "skill_id": "programming",
+      "theta": 1.1658,
+      "se": 0.7456,
+      "p_above": 0.7578,
+      "mastery": 0.8781,
+      "status": "above_bar",
+      "state": "above_bar",
+      "kcs": [
+       0.745,
+       0.745,
+       0.745,
+       0.745
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "probability_statistics",
+      "theta": 1.4024,
+      "se": 0.598,
+      "p_above": 0.9263,
+      "mastery": 0.9196,
+      "status": "mastered",
+      "state": "uncertain",
+      "kcs": [
+       0.9994,
+       0.9073,
+       0.5004,
+       0.948,
+       0.9999
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "data_science_ml",
+      "theta": 0.1384,
+      "se": 0.7978,
+      "p_above": 0.3035,
+      "mastery": 0.5551,
+      "status": "uncertain",
+      "state": "uncertain",
+      "kcs": [
+       0.3143,
+       0.3143,
+       0.3143,
+       0.3143
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "dsa",
+      "theta": 0.3999,
+      "se": 0.8998,
+      "p_above": 0.4338,
+      "mastery": 0.6554,
+      "status": "not_reached",
+      "state": "not_reached",
+      "kcs": [
+       0.445,
+       0.445,
+       0.445
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "untested_skill",
+      "theta": 0.3999,
+      "se": 0.8998,
+      "p_above": 0.6514,
+      "mastery": 0.6554,
+      "status": "not_covered",
+      "state": "not_covered",
+      "kcs": [],
+      "misconceptions": []
+     }
+    ],
+    "calibration": 0.4464,
+    "answered": 11,
+    "stop_reason": "time_budget"
+   }
+  },
+  {
+   "name": "mixed",
+   "priors": {},
+   "goal": [
+    {
+     "skill_id": "programming",
+     "name": "Programming",
+     "required_level": 0.75
+    },
+    {
+     "skill_id": "probability_statistics",
+     "name": "Probability and statistics",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "data_science_ml",
+     "name": "Data science and machine learning",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "dsa",
+     "name": "Data structures and algorithms",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "untested_skill",
+     "name": "Untested skill",
+     "required_level": 0.5
+    }
+   ],
+   "events": [
+    {
+     "type": "diagnostic_start",
+     "session_id": "d1",
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": "M-PY-ALIAS",
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:01:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_H2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:02:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_M1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:03:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_E1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": "M-PS-SAMPLESPACE",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 204,
+     "at": "2026-12-04T10:04:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_M1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 17,
+     "at": "2026-12-04T10:05:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_H2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 36,
+     "at": "2026-12-04T10:06:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_DSA_D2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": "M-DSA-BINSORT",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 50,
+     "at": "2026-12-04T10:07:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_DSA_D5",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 141,
+     "at": "2026-12-04T10:08:00Z"
+    },
+    {
+     "type": "diagnostic_end",
+     "reason": "all_skills_decided"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SAMPLESPACE",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 202,
+     "at": "2026-12-04T10:09:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": true,
+     "time_sec": 15,
+     "at": "2026-12-04T10:10:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": true,
+     "time_sec": 34,
+     "at": "2026-12-04T10:11:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 55,
+     "at": "2026-12-04T10:12:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 146,
+     "at": "2026-12-04T10:13:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 200,
+     "at": "2026-12-04T10:14:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-CI",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 13,
+     "at": "2026-12-04T10:15:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_R1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 32,
+     "at": "2026-12-04T10:16:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P2",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 53,
+     "at": "2026-12-04T10:17:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 144,
+     "at": "2026-12-04T10:18:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 205,
+     "at": "2026-12-04T10:19:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 18,
+     "at": "2026-12-04T10:20:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 30,
+     "at": "2026-12-04T10:21:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 51,
+     "at": "2026-12-04T10:22:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 142,
+     "at": "2026-12-04T10:23:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 203,
+     "at": "2026-12-04T10:24:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 16,
+     "at": "2026-12-04T10:25:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-PVALUE",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 35,
+     "at": "2026-12-04T10:26:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 56,
+     "at": "2026-12-04T10:27:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_R1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-GAMBLER",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 140,
+     "at": "2026-12-04T10:28:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": true,
+     "time_sec": 201,
+     "at": "2026-12-04T10:29:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 14,
+     "at": "2026-12-04T10:30:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 33,
+     "at": "2026-12-04T10:31:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P2",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 54,
+     "at": "2026-12-04T10:32:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 145,
+     "at": "2026-12-04T10:33:00Z"
+    },
+    {
+     "type": "check_start",
+     "session_id": "c1",
+     "skill_id": "probability_statistics",
+     "round": 1
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X1",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 206,
+     "at": "2026-12-04T10:34:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X6",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:35:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_FX1",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:36:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X8",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:37:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X2",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:38:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X4",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": "M-PS-SE-SD",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 204,
+     "at": "2026-12-04T10:39:00Z"
+    },
+    {
+     "type": "check_end"
+    }
+   ],
+   "steps": [
+    {
+     "after": 1,
+     "kind": "diagnostic",
+     "next": "Q_PY_D7"
+    },
+    {
+     "after": 2,
+     "kind": "diagnostic",
+     "next": "Q_PS_D7"
+    },
+    {
+     "after": 3,
+     "kind": "diagnostic",
+     "next": "Q_PS_H2"
+    },
+    {
+     "after": 4,
+     "kind": "diagnostic",
+     "next": "Q_PS_M1"
+    },
+    {
+     "after": 5,
+     "kind": "diagnostic",
+     "next": "Q_PS_E1"
+    },
+    {
+     "after": 6,
+     "kind": "diagnostic",
+     "next": "Q_PY_M1"
+    },
+    {
+     "after": 7,
+     "kind": "diagnostic",
+     "next": "Q_PY_H2"
+    },
+    {
+     "after": 8,
+     "kind": "diagnostic",
+     "next": "Q_DSA_D2"
+    },
+    {
+     "after": 9,
+     "kind": "diagnostic",
+     "next": "Q_DSA_D5"
+    },
+    {
+     "after": 10,
+     "kind": "diagnostic",
+     "next": "all_skills_decided"
+    },
+    {
+     "after": 11,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 12,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 13,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 14,
+     "kind": "practice",
+     "next": "Q_PS_F3"
+    },
+    {
+     "after": 15,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 16,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 17,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 18,
+     "kind": "practice",
+     "next": "Q_PS_R1"
+    },
+    {
+     "after": 19,
+     "kind": "practice",
+     "next": "Q_PS_P2"
+    },
+    {
+     "after": 20,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 21,
+     "kind": "practice",
+     "next": "Q_PS_F5"
+    },
+    {
+     "after": 22,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 23,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 24,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 25,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 26,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 27,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 28,
+     "kind": "practice",
+     "next": "Q_PS_F5"
+    },
+    {
+     "after": 29,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 30,
+     "kind": "practice",
+     "next": "Q_PS_R1"
+    },
+    {
+     "after": 31,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 32,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 33,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 34,
+     "kind": "practice",
+     "next": "Q_PS_P2"
+    },
+    {
+     "after": 35,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 36,
+     "kind": "can_start",
+     "next": false
+    },
+    {
+     "after": 37,
+     "kind": "check",
+     "next": "Q_PS_X1"
+    },
+    {
+     "after": 38,
+     "kind": "check",
+     "next": "Q_PS_X6"
+    },
+    {
+     "after": 39,
+     "kind": "check",
+     "next": "Q_PS_FX1"
+    },
+    {
+     "after": 40,
+     "kind": "check",
+     "next": "Q_PS_X8"
+    },
+    {
+     "after": 41,
+     "kind": "check",
+     "next": "Q_PS_X2"
+    },
+    {
+     "after": 42,
+     "kind": "check",
+     "next": "Q_PS_X4"
+    },
+    {
+     "after": 43,
+     "kind": "check",
+     "next": "decided"
+    }
+   ],
+   "expect": {
+    "decision": {
+     "outcome": "not_yet",
+     "p_above": 0.1368,
+     "theta": -0.0912,
+     "se": 0.6026,
+     "evidence": {
+      "diagnostic": 4,
+      "mastery": 6,
+      "practice": 0
+     }
+    },
+    "conditions": [
+     false,
+     false,
+     true,
+     true
+    ],
+    "skills": [
+     {
+      "skill_id": "programming",
+      "theta": -0.4042,
+      "se": 0.7824,
+      "p_above": 0.083,
+      "mastery": 0.343,
+      "status": "below_bar",
+      "state": "below_bar",
+      "kcs": [
+       0.084,
+       0.084,
+       0.084,
+       0.084
+      ],
+      "misconceptions": [
+       "M-PY-ALIAS"
+      ]
+     },
+     {
+      "skill_id": "probability_statistics",
+      "theta": -0.0913,
+      "se": 0.6025,
+      "p_above": 0.1368,
+      "mastery": 0.4636,
+      "status": "check_not_yet",
+      "state": "below_bar",
+      "kcs": [
+       0.9991,
+       0.7492,
+       0.1715,
+       0.9753,
+       0.9841
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "data_science_ml",
+      "theta": -0.2748,
+      "se": 0.6219,
+      "p_above": 0.0921,
+      "mastery": 0.3917,
+      "status": "inferred_below",
+      "state": "inferred_below",
+      "kcs": [
+       0.0994,
+       0.0994,
+       0.0994,
+       0.0994
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "dsa",
+      "theta": -0.4056,
+      "se": 0.6745,
+      "p_above": 0.0771,
+      "mastery": 0.3425,
+      "status": "below_bar",
+      "state": "below_bar",
+      "kcs": [
+       0.084,
+       0.084,
+       0.084
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "untested_skill",
+      "theta": 0.0,
+      "se": 0.9996,
+      "p_above": 0.4801,
+      "mastery": 0.5,
+      "status": "not_covered",
+      "state": "not_covered",
+      "kcs": [],
+      "misconceptions": []
+     }
+    ],
+    "calibration": 0.2938,
+    "answered": 9,
+    "stop_reason": "all_skills_decided"
+   }
+  },
+  {
+   "name": "weak",
+   "priors": {},
+   "goal": [
+    {
+     "skill_id": "programming",
+     "name": "Programming",
+     "required_level": 0.75
+    },
+    {
+     "skill_id": "probability_statistics",
+     "name": "Probability and statistics",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "data_science_ml",
+     "name": "Data science and machine learning",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "dsa",
+     "name": "Data structures and algorithms",
+     "required_level": 0.7
+    },
+    {
+     "skill_id": "untested_skill",
+     "name": "Untested skill",
+     "required_level": 0.5
+    }
+   ],
+   "events": [
+    {
+     "type": "diagnostic_start",
+     "session_id": "d1",
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:00:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_E1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:01:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_H2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:02:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PY_F2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": "M-PY-INPLACE",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:03:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_D7",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 204,
+     "at": "2026-12-04T10:04:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F1",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": "M-PS-INVERSE",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 17,
+     "at": "2026-12-04T10:05:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_DSA_D2",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 36,
+     "at": "2026-12-04T10:06:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_DSA_D5",
+     "source": "diagnostic",
+     "session_id": "d1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 50,
+     "at": "2026-12-04T10:07:00Z"
+    },
+    {
+     "type": "diagnostic_end",
+     "reason": "all_skills_decided"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": true,
+     "time_sec": 141,
+     "at": "2026-12-04T10:08:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 202,
+     "at": "2026-12-04T10:09:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 15,
+     "at": "2026-12-04T10:10:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SE-SD",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 34,
+     "at": "2026-12-04T10:11:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P2",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-GAMBLER",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 55,
+     "at": "2026-12-04T10:12:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SAMPLESPACE",
+     "confidence": "sure",
+     "hint": true,
+     "time_sec": 146,
+     "at": "2026-12-04T10:13:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 200,
+     "at": "2026-12-04T10:14:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SE-SD",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 13,
+     "at": "2026-12-04T10:15:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-MEAN-TYPICAL",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 32,
+     "at": "2026-12-04T10:16:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_R1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 53,
+     "at": "2026-12-04T10:17:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 144,
+     "at": "2026-12-04T10:18:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-CI",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 205,
+     "at": "2026-12-04T10:19:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 18,
+     "at": "2026-12-04T10:20:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SE-SD",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 30,
+     "at": "2026-12-04T10:21:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 51,
+     "at": "2026-12-04T10:22:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P3",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 142,
+     "at": "2026-12-04T10:23:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P7",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 203,
+     "at": "2026-12-04T10:24:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P6",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 16,
+     "at": "2026-12-04T10:25:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P9",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 35,
+     "at": "2026-12-04T10:26:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P1",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-SAMPLESPACE",
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 56,
+     "at": "2026-12-04T10:27:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_F4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": true,
+     "time_sec": 140,
+     "at": "2026-12-04T10:28:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P4",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-MEAN-TYPICAL",
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 201,
+     "at": "2026-12-04T10:29:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P2",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": true,
+     "time_sec": 14,
+     "at": "2026-12-04T10:30:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P5",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": true,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 33,
+     "at": "2026-12-04T10:31:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_P8",
+     "source": "practice",
+     "session_id": "p1",
+     "correct": false,
+     "misconception": "M-PS-CI",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 54,
+     "at": "2026-12-04T10:32:00Z"
+    },
+    {
+     "type": "check_start",
+     "session_id": "c1",
+     "skill_id": "probability_statistics",
+     "round": 1
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X1",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 145,
+     "at": "2026-12-04T10:33:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X8",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "guess",
+     "hint": false,
+     "time_sec": 206,
+     "at": "2026-12-04T10:34:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_FX2",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": "M-PS-INVERSE",
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 12,
+     "at": "2026-12-04T10:35:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X3",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "sure",
+     "hint": false,
+     "time_sec": 31,
+     "at": "2026-12-04T10:36:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X7",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 52,
+     "at": "2026-12-04T10:37:00Z"
+    },
+    {
+     "type": "response",
+     "item_id": "Q_PS_X6",
+     "source": "mastery",
+     "session_id": "c1",
+     "correct": false,
+     "misconception": null,
+     "confidence": "unsure",
+     "hint": false,
+     "time_sec": 143,
+     "at": "2026-12-04T10:38:00Z"
+    },
+    {
+     "type": "check_end"
+    }
+   ],
+   "steps": [
+    {
+     "after": 1,
+     "kind": "diagnostic",
+     "next": "Q_PY_D7"
+    },
+    {
+     "after": 2,
+     "kind": "diagnostic",
+     "next": "Q_PY_E1"
+    },
+    {
+     "after": 3,
+     "kind": "diagnostic",
+     "next": "Q_PY_H2"
+    },
+    {
+     "after": 4,
+     "kind": "diagnostic",
+     "next": "Q_PY_F2"
+    },
+    {
+     "after": 5,
+     "kind": "diagnostic",
+     "next": "Q_PS_D7"
+    },
+    {
+     "after": 6,
+     "kind": "diagnostic",
+     "next": "Q_PS_F1"
+    },
+    {
+     "after": 7,
+     "kind": "diagnostic",
+     "next": "Q_DSA_D2"
+    },
+    {
+     "after": 8,
+     "kind": "diagnostic",
+     "next": "Q_DSA_D5"
+    },
+    {
+     "after": 9,
+     "kind": "diagnostic",
+     "next": "all_skills_decided"
+    },
+    {
+     "after": 10,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 11,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 12,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 13,
+     "kind": "practice",
+     "next": "Q_PS_F3"
+    },
+    {
+     "after": 14,
+     "kind": "practice",
+     "next": "Q_PS_P2"
+    },
+    {
+     "after": 15,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 16,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 17,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 18,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 19,
+     "kind": "practice",
+     "next": "Q_PS_R1"
+    },
+    {
+     "after": 20,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 21,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 22,
+     "kind": "practice",
+     "next": "Q_PS_F5"
+    },
+    {
+     "after": 23,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 24,
+     "kind": "practice",
+     "next": "Q_PS_F3"
+    },
+    {
+     "after": 25,
+     "kind": "practice",
+     "next": "Q_PS_P3"
+    },
+    {
+     "after": 26,
+     "kind": "practice",
+     "next": "Q_PS_P7"
+    },
+    {
+     "after": 27,
+     "kind": "practice",
+     "next": "Q_PS_P6"
+    },
+    {
+     "after": 28,
+     "kind": "practice",
+     "next": "Q_PS_P9"
+    },
+    {
+     "after": 29,
+     "kind": "practice",
+     "next": "Q_PS_P1"
+    },
+    {
+     "after": 30,
+     "kind": "practice",
+     "next": "Q_PS_F4"
+    },
+    {
+     "after": 31,
+     "kind": "practice",
+     "next": "Q_PS_P4"
+    },
+    {
+     "after": 32,
+     "kind": "practice",
+     "next": "Q_PS_P2"
+    },
+    {
+     "after": 33,
+     "kind": "practice",
+     "next": "Q_PS_P5"
+    },
+    {
+     "after": 34,
+     "kind": "practice",
+     "next": "Q_PS_P8"
+    },
+    {
+     "after": 35,
+     "kind": "can_start",
+     "next": false
+    },
+    {
+     "after": 36,
+     "kind": "check",
+     "next": "Q_PS_X1"
+    },
+    {
+     "after": 37,
+     "kind": "check",
+     "next": "Q_PS_X8"
+    },
+    {
+     "after": 38,
+     "kind": "check",
+     "next": "Q_PS_FX2"
+    },
+    {
+     "after": 39,
+     "kind": "check",
+     "next": "Q_PS_X3"
+    },
+    {
+     "after": 40,
+     "kind": "check",
+     "next": "Q_PS_X7"
+    },
+    {
+     "after": 41,
+     "kind": "check",
+     "next": "Q_PS_X6"
+    },
+    {
+     "after": 42,
+     "kind": "check",
+     "next": "decided"
+    }
+   ],
+   "expect": {
+    "decision": {
+     "outcome": "not_yet",
+     "p_above": 0.0001,
+     "theta": -1.5913,
+     "se": 0.6491,
+     "evidence": {
+      "diagnostic": 2,
+      "mastery": 6,
+      "practice": 0
+     }
+    },
+    "conditions": [
+     false,
+     false,
+     false,
+     false
+    ],
+    "skills": [
+     {
+      "skill_id": "programming",
+      "theta": -0.4466,
+      "se": 0.8048,
+      "p_above": 0.0805,
+      "mastery": 0.3276,
+      "status": "below_bar",
+      "state": "below_bar",
+      "kcs": [
+       0.0818,
+       0.0818,
+       0.0818,
+       0.0818
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "probability_statistics",
+      "theta": -1.5913,
+      "se": 0.6491,
+      "p_above": 0.0001,
+      "mastery": 0.0558,
+      "status": "check_not_yet",
+      "state": "below_bar",
+      "kcs": [
+       0.736,
+       0.4928,
+       0.1708,
+       0.5147,
+       0.409
+      ],
+      "misconceptions": [
+       "M-PS-CI"
+      ]
+     },
+     {
+      "skill_id": "data_science_ml",
+      "theta": -0.3438,
+      "se": 0.629,
+      "p_above": 0.0774,
+      "mastery": 0.3655,
+      "status": "inferred_below",
+      "state": "inferred_below",
+      "kcs": [
+       0.0837,
+       0.0837,
+       0.0837,
+       0.0837
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "dsa",
+      "theta": -0.7742,
+      "se": 0.6464,
+      "p_above": 0.0198,
+      "mastery": 0.2194,
+      "status": "below_bar",
+      "state": "below_bar",
+      "kcs": [
+       0.0223,
+       0.0223,
+       0.0223
+      ],
+      "misconceptions": []
+     },
+     {
+      "skill_id": "untested_skill",
+      "theta": 0.0,
+      "se": 0.9996,
+      "p_above": 0.4801,
+      "mastery": 0.5,
+      "status": "not_covered",
+      "state": "not_covered",
+      "kcs": [],
+      "misconceptions": []
+     }
+    ],
+    "calibration": 0.3526,
+    "answered": 8,
+    "stop_reason": "all_skills_decided"
+   }
+  }
+ ]
+}
