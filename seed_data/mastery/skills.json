@@ -1,0 +1,461 @@
+{
+ "version": "2026-12-25",
+ "skills": [
+  {
+   "skill_id": "programming",
+   "name": "Programming (Python/C++)",
+   "prerequisites": [],
+   "kcs": [
+    {
+     "kc_id": "py-data",
+     "name": "Built-in data structures"
+    },
+    {
+     "kc_id": "py-func",
+     "name": "Functions, recursion and scope"
+    },
+    {
+     "kc_id": "py-mut",
+     "name": "Mutability and references"
+    },
+    {
+     "kc_id": "py-cost",
+     "name": "Cost of operations"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-PY-ALIAS",
+     "text": "Thinks `b = a` makes a separate copy of a list or dict"
+    },
+    {
+     "id": "M-PY-INPLACE",
+     "text": "Mixes up in-place methods (which change the object and return None) with functions that return a new object"
+    },
+    {
+     "id": "M-PY-DEFAULT",
+     "text": "Thinks a default argument is created fresh on every call"
+    },
+    {
+     "id": "M-PY-OFFBY1",
+     "text": "Counts indexes from 1, or includes the end of a slice"
+    },
+    {
+     "id": "M-PY-SCAN",
+     "text": "Assumes every collection has the same lookup cost"
+    },
+    {
+     "id": "M-PY-SORTED",
+     "text": "Thinks sets and dicts are kept sorted and searched by bisection"
+    },
+    {
+     "id": "M-PY-SYNTAX",
+     "text": "Confuses the literal syntax of lists, tuples, sets and dicts"
+    },
+    {
+     "id": "M-PY-BASECASE",
+     "text": "Thinks any recursive function runs forever, even with a base case"
+    },
+    {
+     "id": "M-PY-SCOPE",
+     "text": "Thinks a function can rebind an outer variable without declaring it"
+    }
+   ],
+   "description": "Python and C++ basics: data structures, functions, references and the cost of operations."
+  },
+  {
+   "skill_id": "probability_statistics",
+   "name": "Probability and statistics",
+   "prerequisites": [],
+   "kcs": [
+    {
+     "kc_id": "ps-basic",
+     "name": "Basic probability and counting"
+    },
+    {
+     "kc_id": "ps-cond",
+     "name": "Conditional probability and Bayes"
+    },
+    {
+     "kc_id": "ps-dist",
+     "name": "Distributions"
+    },
+    {
+     "kc_id": "ps-centre",
+     "name": "Centre and spread"
+    },
+    {
+     "kc_id": "ps-infer",
+     "name": "Inference: standard error, intervals, p-values"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-PS-INVERSE",
+     "text": "Confuses P(A|B) with P(B|A) and ignores the base rate"
+    },
+    {
+     "id": "M-PS-MEAN-TYPICAL",
+     "text": "Thinks the mean is always the typical value, even with outliers or skew"
+    },
+    {
+     "id": "M-PS-SE-SD",
+     "text": "Mixes up the spread of the data (SD) with the uncertainty of the mean (SE)"
+    },
+    {
+     "id": "M-PS-PVALUE",
+     "text": "Reads a p-value as the probability that a hypothesis is true"
+    },
+    {
+     "id": "M-PS-GAMBLER",
+     "text": "Thinks independent events balance out, so a run makes the other outcome 'due'"
+    },
+    {
+     "id": "M-PS-SAMPLESPACE",
+     "text": "Counts outcomes without listing the sample space (or the condition) correctly"
+    },
+    {
+     "id": "M-PS-CI",
+     "text": "Thinks a 95% confidence interval contains 95% of the data or of future values"
+    }
+   ],
+   "description": "Probability, distributions, summaries of data and what a sample can prove."
+  },
+  {
+   "skill_id": "data_science_ml",
+   "name": "Data science and machine learning",
+   "prerequisites": [
+    "programming",
+    "probability_statistics"
+   ],
+   "kcs": [
+    {
+     "kc_id": "ml-frame",
+     "name": "Framing the task"
+    },
+    {
+     "kc_id": "ml-eval",
+     "name": "Evaluation and metrics"
+    },
+    {
+     "kc_id": "ml-bv",
+     "name": "Bias, variance and regularisation"
+    },
+    {
+     "kc_id": "ml-leak",
+     "name": "Leakage and validation design"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-ML-ACC-IMBALANCE",
+     "text": "Trusts plain accuracy on heavily imbalanced data"
+    },
+    {
+     "id": "M-ML-TRAIN-SCORE",
+     "text": "Judges a model by its training score"
+    },
+    {
+     "id": "M-ML-LEAKAGE",
+     "text": "Lets test-period or test-set information into training (random splits of time series, scaling on all data)"
+    },
+    {
+     "id": "M-ML-COMPLEX",
+     "text": "Thinks a more complex model is always better"
+    },
+    {
+     "id": "M-ML-L1-L2",
+     "text": "Mixes up L1 (sparsity, exact zeros) and L2 (shrinkage) regularisation"
+    },
+    {
+     "id": "M-ML-BV-SWAP",
+     "text": "Mixes up underfitting (high bias) and overfitting (high variance) and their fixes"
+    },
+    {
+     "id": "M-ML-TASK",
+     "text": "Confuses regression, classification and clustering"
+    },
+    {
+     "id": "M-ML-PREC-REC",
+     "text": "Mixes up precision (how many flagged are real) and recall (how many real ones are flagged)"
+    }
+   ],
+   "description": "Framing a prediction task, training models, and testing them honestly."
+  },
+  {
+   "skill_id": "math_calculus",
+   "name": "Calculus and mathematical analysis",
+   "prerequisites": [],
+   "kcs": [
+    {
+     "kc_id": "ma-diff",
+     "name": "Differentiation"
+    },
+    {
+     "kc_id": "ma-int",
+     "name": "Integration"
+    },
+    {
+     "kc_id": "ma-linalg",
+     "name": "Linear algebra"
+    },
+    {
+     "kc_id": "ma-ode",
+     "name": "First-order ODEs"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-MA-PRODUCT",
+     "text": "Differentiates a product as the product of the derivatives"
+    },
+    {
+     "id": "M-MA-SINGULAR",
+     "text": "Thinks a singular system always has no solution (or exactly one)"
+    },
+    {
+     "id": "M-MA-EXP-SIGN",
+     "text": "Gets the form or sign of exponential solutions wrong (e.g. treats decay as linear)"
+    },
+    {
+     "id": "M-MA-DET",
+     "text": "Computes a 2×2 determinant as ad + bc or similar"
+    },
+    {
+     "id": "M-MA-BOUNDS",
+     "text": "Forgets to apply integration limits or the initial condition"
+    }
+   ],
+   "description": "Differentiation, integration, basic matrices and first-order differential equations."
+  },
+  {
+   "skill_id": "dsa",
+   "name": "Data structures and algorithms",
+   "prerequisites": [
+    "programming"
+   ],
+   "kcs": [
+    {
+     "kc_id": "dsa-cost",
+     "name": "Big-O cost of algorithms"
+    },
+    {
+     "kc_id": "dsa-struct",
+     "name": "Stacks, queues, hash tables and heaps"
+    },
+    {
+     "kc_id": "dsa-algo",
+     "name": "Searching, sorting and graph search"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-DSA-CONST",
+     "text": "Keeps constants and small terms in Big-O, e.g. writes O(3n + 100)"
+    },
+    {
+     "id": "M-DSA-NESTED",
+     "text": "Adds the cost of nested loops instead of multiplying"
+    },
+    {
+     "id": "M-DSA-LIFO",
+     "text": "Mixes up a stack (last in, first out) and a queue (first in, first out)"
+    },
+    {
+     "id": "M-DSA-HASHORDER",
+     "text": "Thinks hash tables keep keys sorted or search them by binary search"
+    },
+    {
+     "id": "M-DSA-BINSORT",
+     "text": "Uses binary search on unsorted data, or forgets the cost of sorting first"
+    },
+    {
+     "id": "M-DSA-BFSDFS",
+     "text": "Thinks depth-first search gives the shortest path in an unweighted graph"
+    }
+   ],
+   "description": "Algorithms, their cost, and the structures behind them: stacks, queues, hash tables, trees and graphs."
+  },
+  {
+   "skill_id": "linear_algebra_odes",
+   "name": "Linear algebra and differential equations",
+   "prerequisites": [
+    "math_calculus"
+   ],
+   "kcs": [
+    {
+     "kc_id": "la-matrix",
+     "name": "Matrix operations and products"
+    },
+    {
+     "kc_id": "la-systems",
+     "name": "Linear systems, determinants and invertibility"
+    },
+    {
+     "kc_id": "la-ode",
+     "name": "First-order linear ODEs and stability"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-LA-ELEMWISE",
+     "text": "Multiplies matrices entry by entry"
+    },
+    {
+     "id": "M-LA-COMMUTE",
+     "text": "Thinks AB = BA for any matrices"
+    },
+    {
+     "id": "M-LA-DETZERO",
+     "text": "Thinks a zero determinant still gives exactly one solution"
+    },
+    {
+     "id": "M-LA-EIGSIGN",
+     "text": "Thinks positive eigenvalues or rate constants mean a stable, decaying system"
+    },
+    {
+     "id": "M-LA-LINEARDECAY",
+     "text": "Treats exponential decay as a straight-line fall"
+    }
+   ],
+   "description": "Matrices, linear systems, eigenvalues and linear differential equations."
+  },
+  {
+   "skill_id": "databases_systems",
+   "name": "Databases and computer systems",
+   "prerequisites": [
+    "programming"
+   ],
+   "kcs": [
+    {
+     "kc_id": "db-sql",
+     "name": "SQL queries: filters, joins and aggregates"
+    },
+    {
+     "kc_id": "db-design",
+     "name": "Keys and table design"
+    },
+    {
+     "kc_id": "db-systems",
+     "name": "Indexes, transactions and NULLs"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-DB-WHEREAGG",
+     "text": "Filters on an aggregate with WHERE instead of HAVING"
+    },
+    {
+     "id": "M-DB-JOINALL",
+     "text": "Thinks an inner join keeps rows that have no match"
+    },
+    {
+     "id": "M-DB-INDEXFREE",
+     "text": "Thinks an index has no cost for writes or storage"
+    },
+    {
+     "id": "M-DB-PKDUP",
+     "text": "Thinks a primary key may repeat or be a non-unique attribute"
+    },
+    {
+     "id": "M-DB-NULLEQ",
+     "text": "Tests for missing values with = NULL"
+    },
+    {
+     "id": "M-DB-PARTIAL",
+     "text": "Thinks a failed transaction can leave some of its changes"
+    }
+   ],
+   "description": "SQL queries, table design, keys, indexes and transactions."
+  },
+  {
+   "skill_id": "optimization",
+   "name": "Optimization",
+   "prerequisites": [
+    "math_calculus"
+   ],
+   "kcs": [
+    {
+     "kc_id": "opt-setup",
+     "name": "Decision variables, objective and constraints"
+    },
+    {
+     "kc_id": "opt-calc",
+     "name": "Finding optima with derivatives"
+    },
+    {
+     "kc_id": "opt-lp",
+     "name": "Linear programming"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-OPT-STATIONARY",
+     "text": "Thinks any point with zero derivative is a minimum"
+    },
+    {
+     "id": "M-OPT-MORECON",
+     "text": "Thinks adding a constraint can improve the optimum"
+    },
+    {
+     "id": "M-OPT-INTERIOR",
+     "text": "Thinks a linear program's optimum lies inside the region, where a gradient is zero"
+    },
+    {
+     "id": "M-OPT-LOCAL",
+     "text": "Thinks a local minimum is always the global minimum"
+    },
+    {
+     "id": "M-OPT-ROLES",
+     "text": "Confuses the objective, the decision variables and the constraints"
+    }
+   ],
+   "description": "Decision variables, constraints, optima and linear programming."
+  },
+  {
+   "skill_id": "numerical_methods",
+   "name": "Numerical methods and scientific computing",
+   "prerequisites": [
+    "math_calculus",
+    "programming"
+   ],
+   "kcs": [
+    {
+     "kc_id": "nm-roots",
+     "name": "Root finding: bisection and Newton's method"
+    },
+    {
+     "kc_id": "nm-ode",
+     "name": "Solving ODEs step by step"
+    },
+    {
+     "kc_id": "nm-error",
+     "name": "Step size, accuracy and numerical integration"
+    }
+   ],
+   "misconceptions": [
+    {
+     "id": "M-NM-NOBRACKET",
+     "text": "Starts bisection without a sign change and expects a root"
+    },
+    {
+     "id": "M-NM-NEWTONSAFE",
+     "text": "Thinks Newton's method always converges"
+    },
+    {
+     "id": "M-NM-BIGSTEP",
+     "text": "Thinks any step size is stable for explicit methods"
+    },
+    {
+     "id": "M-NM-ORDER",
+     "text": "Thinks halving the Euler step quarters the error"
+    },
+    {
+     "id": "M-NM-FLIP",
+     "text": "Writes the Newton update as f'(x)/f(x)"
+    }
+   ],
+   "description": "Root finding, numerical integration and solving differential equations step by step."
+  }
+ ]
+}
