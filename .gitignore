@@ -1,0 +1,11 @@
+__pycache__/
+.pytest_cache/
+node_modules/
+.next/
+.env
+.venv/
+venv/
+state/
+*.tmp
+_private/
+*PRIVATE_DO_NOT_SUBMIT*
