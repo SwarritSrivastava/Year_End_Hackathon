@@ -10,6 +10,7 @@ router.get("/", requireAuth, (_req, res) => res.json({ enabled: reviewQuestionsE
 
 router.post("/", requireAuth, limit, dailySarvamLimit, async (req, res) => {
     if (!reviewQuestionsEnabled()) return res.status(503).json({ message: "Review generation is off." });
+    if (req.user.demo && req.body?.kind === "note") return res.status(403).json({ message: "Sign in to your own account to review notes." });
     const source = await reviewSource(req.user.id, req.body || {});
     res.json({ questions: await generateReviewQuestions(source) });
 });

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { studyNotesApi, type StudyNote } from "@/lib/api/study-notes";
+import { ApiError } from "@/lib/api";
 import { LANGUAGES, isLanguage, type LanguageCode } from "@/lib/languages";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
@@ -19,17 +20,20 @@ export function StudyNotes({ studentId }: { studentId: string }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [sharedAccount, setSharedAccount] = useState(false);
 
   useEffect(() => {
     let active = true;
     void studyNotesApi.list().then(({ notes, dictate, document_import, review_questions }) => {
       if (!active) return;
-      setNotes(notes);
+      setNotes((existing) => [...(existing?.filter((note) => !notes.some((loaded) => loaded.id === note.id)) ?? []), ...notes]);
       setCanDictate(dictate);
       setCanImport(document_import);
       setCanGenerate(review_questions);
-    }, () => {
-      if (active) setError("Saved notes couldn’t be loaded. Your draft can still be edited.");
+    }, (error: unknown) => {
+      if (!active) return;
+      if (error instanceof ApiError && error.status === 403) setSharedAccount(true);
+      else setError("Saved notes couldn’t be loaded. Your draft can still be edited.");
     });
     return () => { active = false; };
   }, []);
@@ -54,9 +58,11 @@ export function StudyNotes({ studentId }: { studentId: string }) {
     <section aria-labelledby="study-notes-heading" className="rounded-panel border border-line bg-surface p-4 sm:p-5">
       <div className="border-l-2 border-accent pl-3">
         <h2 id="study-notes-heading" className="font-extrabold">Study notes</h2>
-        <p className="text-sm text-graphite">Capture one idea you want to remember.</p>
+        <p className="text-sm text-graphite">
+          {sharedAccount ? "Sample accounts are shared. Sign in to your own account to save notes." : "Capture one idea you want to remember."}
+        </p>
       </div>
-      <form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); void save(); }}>
+      {!sharedAccount && <form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); void save(); }}>
         <label htmlFor="study-note-language" className="block text-sm font-bold">Note language</label>
         <select id="study-note-language" value={language} onChange={(event) => {
           if (isLanguage(event.target.value)) setLanguage(event.target.value);
@@ -85,7 +91,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
             {saving ? "Saving…" : "Save note"}
           </button>
         </div>
-      </form>
+      </form>}
       {canImport && <StudyNoteImport language={language} onDraft={(text, importedLanguage) => {
         setLanguage(importedLanguage);
         setDraft((current) => [current, text].filter(Boolean).join("\n\n").slice(0, 8000));

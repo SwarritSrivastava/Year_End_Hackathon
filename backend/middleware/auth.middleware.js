@@ -35,6 +35,9 @@ const authFrom = (cookieNames) => async (req, res, next) => {
                     s.role,
                     s.token_version,
                     EXISTS (
+                        SELECT 1 FROM student_profiles p WHERE p.student_id = s.id AND p.persona_id IS NOT NULL
+                    ) AS demo,
+                    EXISTS (
                         SELECT 1
                         FROM revoked_tokens r
                         WHERE r.jti = $2
@@ -59,6 +62,7 @@ const authFrom = (cookieNames) => async (req, res, next) => {
             id: decoded.id,
             email: decoded.email,
             role: account.role,
+            demo: account.demo,
             jti: decoded.jti,
             exp: decoded.exp
         };
