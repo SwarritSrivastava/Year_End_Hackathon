@@ -20,6 +20,7 @@
     "@fontsource/noto-sans-tamil": "^5.3.1",
     "@fontsource/noto-sans-telugu": "^5.3.1",
     "@hookform/resolvers": "^7.0.6",
+    "@sarvam/voice-agents-sdk": "0.0.42",
     "next": "15.5.29",
     "react": "19.1.0",
     "react-dom": "19.1.0",

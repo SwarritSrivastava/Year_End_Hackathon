@@ -9,6 +9,7 @@ import { BuddyMarkdown } from "./buddy-markdown";
 import { useDashboard } from "./context";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
+import { LiveTutor } from "./live-tutor";
 import { LANGUAGES, htmlLang, isLanguage, loadLanguage, saveLanguage, type LanguageCode } from "@/lib/languages";
 
 type ProposalState = "open" | "running" | "done" | "dismissed";
@@ -439,6 +440,7 @@ export function BuddyPanel() {
           )}
         </div>
 
+        {chatOpen && <LiveTutor key={studentId} />}
         {voiceNote && (
           <p role="status" className="shrink-0 border-t border-line px-4 pt-3 text-[0.8125rem] text-graphite">
             {voiceNote}

@@ -3,6 +3,7 @@ import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
 import studyNotesRoutes from "./studyNotes.routes.js";
 import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
+import liveTutorRoutes from "./liveTutor.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, listenLimit, perStudent, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { findStudentByEmail, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
@@ -24,6 +25,7 @@ import { clearTokenCookie, setTokenCookie, signAccessToken } from "../utils/toke
 const router = express.Router();
 router.use("/me/notes", studyNotesRoutes);
 router.use("/me/review-questions", reviewQuestionsRoutes);
+router.use("/me/live-tutor", liveTutorRoutes);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const bad = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 
