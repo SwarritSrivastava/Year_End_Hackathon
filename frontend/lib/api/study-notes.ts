@@ -8,9 +8,20 @@ export type StudyNote = {
   created_at: string;
 };
 
+export type DocumentImport = {
+  id: string;
+  status: "submitting" | "pending" | "completed" | "partially_completed" | "failed" | "rejected" | "unknown";
+  language: LanguageCode;
+  text: string | null;
+  created_at: string;
+};
+
 export const studyNotesApi = {
-  list: () => request<{ notes: StudyNote[]; dictate: boolean }>("/me/notes"),
+  list: () => request<{ notes: StudyNote[]; dictate: boolean; document_import: boolean }>("/me/notes"),
   save: (text: string, language: LanguageCode) => post<StudyNote>("/me/notes", { text, language }),
   dictate: (input: { audio: string; mime: string; language: LanguageCode }) =>
     post<{ text: string; language: LanguageCode; degraded: boolean }>("/me/notes/dictate", input),
+  latestImport: () => request<DocumentImport | null>("/me/notes/imports"),
+  importPdf: (pdf: string, language: LanguageCode) => post<DocumentImport>("/me/notes/imports", { pdf, language }),
+  importStatus: (id: string) => request<DocumentImport>(`/me/notes/imports/${encodeURIComponent(id)}`),
 };

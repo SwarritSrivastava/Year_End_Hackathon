@@ -5,10 +5,12 @@ import { studyNotesApi, type StudyNote } from "@/lib/api/study-notes";
 import { LANGUAGES, isLanguage, type LanguageCode } from "@/lib/languages";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
+import { StudyNoteImport } from "./study-note-import";
 
 export function StudyNotes({ studentId }: { studentId: string }) {
   const [notes, setNotes] = useState<StudyNote[] | null>(null);
   const [canDictate, setCanDictate] = useState(false);
+  const [canImport, setCanImport] = useState(false);
   const [draft, setDraft] = useState("");
   const [language, setLanguage] = useState<LanguageCode>("en-IN");
   const [saving, setSaving] = useState(false);
@@ -17,10 +19,11 @@ export function StudyNotes({ studentId }: { studentId: string }) {
 
   useEffect(() => {
     let active = true;
-    void studyNotesApi.list().then(({ notes, dictate }) => {
+    void studyNotesApi.list().then(({ notes, dictate, document_import }) => {
       if (!active) return;
       setNotes(notes);
       setCanDictate(dictate);
+      setCanImport(document_import);
     }, () => {
       if (active) setError("Saved notes couldn’t be loaded. Your draft can still be edited.");
     });
@@ -79,6 +82,11 @@ export function StudyNotes({ studentId }: { studentId: string }) {
           </button>
         </div>
       </form>
+      {canImport && <StudyNoteImport language={language} onDraft={(text, importedLanguage) => {
+        setLanguage(importedLanguage);
+        setDraft((current) => [current, text].filter(Boolean).join("\n\n").slice(0, 8000));
+        setNotice("Review the extracted text before saving.");
+      }} />}
       {notice && <p role="status" className="mt-2 text-sm text-graphite">{notice}</p>}
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
       {!!notes?.length && (

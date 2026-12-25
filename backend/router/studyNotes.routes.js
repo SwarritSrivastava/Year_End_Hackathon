@@ -2,12 +2,15 @@ import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
 import { dictateEnabled, dictateNote, listNotes, saveNote } from "../services/studyNotes.service.js";
+import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport } from "../services/documentImport.service.js";
 
 const router = express.Router();
 const dictateLimit = perStudent(12, "You've recorded several notes this hour. You can still type a note.");
+const importLimit = perStudent(4, "You've reached the hourly PDF import limit.");
+const importStatusLimit = perStudent(150, "Check your PDF status again in a few minutes.");
 
 router.get("/", requireAuth, async (req, res) => {
-    res.json({ notes: await listNotes(req.user.id), dictate: dictateEnabled() });
+    res.json({ notes: await listNotes(req.user.id), dictate: dictateEnabled(), document_import: documentImportEnabled() });
 });
 
 router.post("/", requireAuth, async (req, res) => {
@@ -19,6 +22,23 @@ router.post("/dictate", requireAuth, (req, res, next) => {
     next();
 }, dictateLimit, dailySarvamLimit, async (req, res) => {
     res.json(await dictateNote(req.body || {}));
+});
+
+router.use("/imports", requireAuth, (_req, res, next) => {
+    if (!documentImportEnabled()) return res.status(503).json({ message: "PDF import is off. You can still type a note." });
+    next();
+});
+
+router.get("/imports", async (req, res) => {
+    res.json(await latestDocumentImport(req.user.id));
+});
+
+router.post("/imports", importLimit, dailySarvamLimit, async (req, res) => {
+    res.status(202).json(await importDocument(req.user.id, req.body || {}));
+});
+
+router.get("/imports/:id", importStatusLimit, async (req, res) => {
+    res.json(await readDocumentImport(req.user.id, req.params.id));
 });
 
 export default router;

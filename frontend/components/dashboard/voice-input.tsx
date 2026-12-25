@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { chatApi } from "@/lib/api";
 import { isLanguage, type LanguageCode } from "@/lib/languages";
+import { readBase64 } from "@/lib/read-base64";
 import { MicIcon, StopIcon } from "@/components/ui/icons";
 
 const MAX_SECONDS = 28;
@@ -10,14 +11,6 @@ const TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;c
 
 type State = "idle" | "starting" | "recording" | "sending";
 type Recording = { audio: string; mime: string; language: LanguageCode };
-
-const toBase64 = (blob: Blob) =>
-  new Promise<string>((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result).split(",")[1] ?? "");
-    reader.onerror = () => reject(new Error("The recording could not be read."));
-    reader.readAsDataURL(blob);
-  });
 
 const micProblem = (e: unknown) => {
   const name = e instanceof DOMException ? e.name : "";
@@ -81,7 +74,7 @@ export function VoiceInput({
     if (!live.current) return;
     setState("sending");
     try {
-      const audio = await toBase64(new Blob(chunks, { type: mime }));
+      const audio = await readBase64(new Blob(chunks, { type: mime }));
       const input = { audio, mime, language };
       const heard = await (onTranscribe ? onTranscribe(input) : chatApi.transcribe(studentId, input));
       if (live.current) onText(heard.text, isLanguage(heard.language) ? heard.language : language);
