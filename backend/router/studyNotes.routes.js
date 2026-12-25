@@ -2,7 +2,7 @@ import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
 import { dictateEnabled, dictateNote, listNotesPage, saveNote, translateNote } from "../services/studyNotes.service.js";
-import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport } from "../services/documentImport.service.js";
+import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport, validateDocument } from "../services/documentImport.service.js";
 import { reviewQuestionsEnabled } from "../services/reviewQuestions.service.js";
 
 const router = express.Router();
@@ -55,8 +55,11 @@ router.get("/imports", async (req, res) => {
     res.json(await latestDocumentImport(req.user.id));
 });
 
-router.post("/imports", importLimit, dailySarvamLimit, async (req, res) => {
-    res.status(202).json(await importDocument(req.user.id, req.body || {}));
+router.post("/imports", importLimit, async (req, res, next) => {
+    res.locals.document = await validateDocument(req.body || {});
+    next();
+}, dailySarvamLimit, async (req, res) => {
+    res.status(202).json(await importDocument(req.user.id, res.locals.document));
 });
 
 router.get("/imports/:id", importStatusLimit, async (req, res) => {

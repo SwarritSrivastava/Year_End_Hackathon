@@ -10,10 +10,11 @@ export type StudyNote = {
 
 export type DocumentImport = {
   id: string;
-  status: "submitting" | "pending" | "completed" | "partially_completed" | "failed" | "rejected" | "unknown" | "submit_failed";
+  status: "submitting" | "pending" | "completed" | "partially_completed" | "failed" | "rejected" | "unknown" | "submit_failed" | "expired";
   language: LanguageCode;
   text: string | null;
   created_at: string;
+  submitted_at: string;
 };
 
 export type StudyNotePage = {

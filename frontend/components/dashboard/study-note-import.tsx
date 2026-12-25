@@ -16,6 +16,7 @@ export function StudyNoteImport({ language, onDraft }: {
   const [error, setError] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [checking, setChecking] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -34,11 +35,23 @@ export function StudyNoteImport({ language, onDraft }: {
       void studyNotesApi.importStatus(item.id).then((updated) => {
         if (!active) return;
         setItem(updated);
-        if (pending(updated) && Date.now() - new Date(updated.created_at).getTime() > 300_000) setPaused(true);
+        if (pending(updated) && Date.now() - new Date(updated.submitted_at).getTime() > 300_000) setPaused(true);
       }, () => { if (active) setPaused(true); });
     }, 5000);
     return () => { active = false; window.clearTimeout(timer); };
   }, [item, paused, uploading]);
+
+  async function checkExpired(id: string) {
+    setChecking(true);
+    setError(null);
+    try {
+      setItem(await studyNotesApi.importStatus(id));
+    } catch {
+      setError("The PDF status could not be loaded.");
+    } finally {
+      setChecking(false);
+    }
+  }
 
   async function upload(file: File) {
     setError(null);
@@ -61,7 +74,7 @@ export function StudyNoteImport({ language, onDraft }: {
     <div className="mt-3 space-y-2 text-sm">
       <label className="block font-bold">
         {uploading ? "Uploading PDF…" : "Import a PDF (up to 1 MB and 8 pages)"}
-        <input type="file" accept=".pdf,application/pdf" disabled={uploading || loading || (!!item && pending(item))}
+        <input type="file" accept=".pdf,application/pdf" disabled={uploading || checking || loading || (!!item && pending(item))}
           className="mt-1 block w-full cursor-pointer text-sm file:mr-2 file:rounded-field file:border file:border-rule file:px-2 file:py-1"
           onChange={(event) => {
             const file = event.currentTarget.files?.[0];
@@ -82,6 +95,14 @@ export function StudyNoteImport({ language, onDraft }: {
         </p>
       )}
       {item?.status === "unknown" && <p role="status">The submission could not be confirmed. The app won’t send it again automatically.</p>}
+      {item?.status === "expired" && (
+        <p className="text-graphite">
+          This PDF is taking longer than expected.{" "}
+          <button type="button" disabled={checking || uploading} className="font-bold underline" onClick={() => void checkExpired(item.id)}>
+            {checking ? "Checking…" : "Check status"}
+          </button>{" "}or choose another PDF.
+        </p>
+      )}
       {item?.status === "submit_failed" && <p role="status">The PDF service couldn’t accept it this time. You can import it again.</p>}
       {(item?.status === "failed" || item?.status === "rejected") && <p role="status">This PDF could not be imported. You can choose another file or type a note.</p>}
       {error && <p role="alert" className="text-danger">{error}</p>}
