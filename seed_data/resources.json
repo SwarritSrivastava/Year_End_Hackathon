@@ -1,0 +1,1133 @@
+{
+ "version": "2026-12-25",
+ "resources": [
+  {
+   "resource_id": "kaggle_python",
+   "title": "Kaggle Learn: Python",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/python",
+   "skills": {
+    "programming": 1.0
+   },
+   "level": "beginner",
+   "hours": 5,
+   "how_to_use": "Do every exercise in the browser notebook; no setup needed."
+  },
+  {
+   "resource_id": "nptel_joy_python",
+   "title": "The Joy of Computing using Python",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "programming": 1.0
+   },
+   "level": "beginner",
+   "hours": 30,
+   "how_to_use": "Watch at 1.25x; solve the weekly programming assignments."
+  },
+  {
+   "resource_id": "mit_6_0001",
+   "title": "MIT OCW 6.0001: Introduction to Computer Science and Programming in Python",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/",
+   "skills": {
+    "programming": 1.0,
+    "dsa": 0.3
+   },
+   "level": "beginner",
+   "hours": 40,
+   "how_to_use": "Lectures + problem sets 1-5."
+  },
+  {
+   "resource_id": "missing_semester",
+   "title": "The Missing Semester of Your CS Education (shell, git, editors)",
+   "provider": "MIT CSAIL",
+   "kind": "course",
+   "url": "https://missing.csail.mit.edu/",
+   "skills": {
+    "programming": 0.6
+   },
+   "level": "beginner",
+   "hours": 12,
+   "how_to_use": "Do the shell, git and debugging lectures before your first project."
+  },
+  {
+   "resource_id": "pro_git",
+   "title": "Pro Git (free book)",
+   "provider": "git-scm.com",
+   "kind": "book",
+   "url": "https://git-scm.com/book/en/v2",
+   "skills": {
+    "programming": 0.4
+   },
+   "level": "beginner",
+   "hours": 6,
+   "how_to_use": "Chapters 1-3 are enough to keep every project on GitHub."
+  },
+  {
+   "resource_id": "nptel_pdsa",
+   "title": "Programming, Data Structures and Algorithms using Python",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "dsa": 1.0,
+    "programming": 0.6
+   },
+   "level": "intermediate",
+   "hours": 30,
+   "how_to_use": "Follow alongside CSC103; the NPTEL certificate exam is optional."
+  },
+  {
+   "resource_id": "mit_6_006",
+   "title": "MIT OCW 6.006: Introduction to Algorithms",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/search/?q=6.006",
+   "skills": {
+    "dsa": 1.0
+   },
+   "level": "intermediate",
+   "hours": 50,
+   "how_to_use": "Lectures on sorting, hashing, graphs and dynamic programming."
+  },
+  {
+   "resource_id": "leetcode_150",
+   "title": "LeetCode: Top Interview 150 study plan",
+   "provider": "LeetCode",
+   "kind": "practice",
+   "url": "https://leetcode.com/studyplan/top-interview-150/",
+   "skills": {
+    "dsa": 1.0,
+    "programming": 0.4
+   },
+   "level": "intermediate",
+   "hours": 80,
+   "how_to_use": "2 problems a session; easy first, then medium. Write the idea in one line before coding."
+  },
+  {
+   "resource_id": "neetcode_roadmap",
+   "title": "NeetCode roadmap (DSA by pattern, with video solutions)",
+   "provider": "NeetCode",
+   "kind": "practice",
+   "url": "https://neetcode.io/roadmap",
+   "skills": {
+    "dsa": 1.0
+   },
+   "level": "intermediate",
+   "hours": 60,
+   "how_to_use": "Go pattern by pattern (arrays, two pointers, trees, graphs, DP)."
+  },
+  {
+   "resource_id": "cses",
+   "title": "CSES Problem Set",
+   "provider": "CSES",
+   "kind": "practice",
+   "url": "https://cses.fi/problemset/",
+   "skills": {
+    "dsa": 1.0
+   },
+   "level": "advanced",
+   "hours": 60,
+   "how_to_use": "For students aiming at strong coding rounds; start with 'Introductory Problems'."
+  },
+  {
+   "resource_id": "mit_18_05",
+   "title": "MIT OCW 18.05: Introduction to Probability and Statistics",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/",
+   "skills": {
+    "probability_statistics": 1.0
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Reading notes + in-class problems; very exam-friendly."
+  },
+  {
+   "resource_id": "statquest",
+   "title": "StatQuest with Josh Starmer (statistics and ML videos)",
+   "provider": "YouTube",
+   "kind": "video",
+   "url": "https://www.youtube.com/@statquest",
+   "skills": {
+    "probability_statistics": 0.8,
+    "data_science_ml": 0.7
+   },
+   "level": "beginner",
+   "hours": 15,
+   "how_to_use": "Watch the video on a topic before the textbook chapter."
+  },
+  {
+   "resource_id": "khan_stats",
+   "title": "Khan Academy: Statistics and probability",
+   "provider": "Khan Academy",
+   "kind": "course",
+   "url": "https://www.khanacademy.org/math/statistics-probability",
+   "skills": {
+    "probability_statistics": 1.0
+   },
+   "level": "beginner",
+   "hours": 20,
+   "how_to_use": "Use the unit tests to find weak topics fast."
+  },
+  {
+   "resource_id": "think_stats",
+   "title": "Think Stats (free book, Python)",
+   "provider": "Green Tea Press",
+   "kind": "book",
+   "url": "https://greenteapress.com/",
+   "find": "Open 'Think Stats'",
+   "skills": {
+    "probability_statistics": 0.9,
+    "programming": 0.3
+   },
+   "level": "intermediate",
+   "hours": 20,
+   "how_to_use": "Statistics through real datasets and code."
+  },
+  {
+   "resource_id": "3b1b_linalg",
+   "title": "3Blue1Brown: Essence of Linear Algebra",
+   "provider": "3Blue1Brown",
+   "kind": "video",
+   "url": "https://www.3blue1brown.com/topics/linear-algebra",
+   "skills": {
+    "linear_algebra_odes": 0.8
+   },
+   "level": "beginner",
+   "hours": 4,
+   "how_to_use": "Watch once for intuition before any ML or numerical course."
+  },
+  {
+   "resource_id": "mit_18_06",
+   "title": "MIT OCW 18.06: Linear Algebra",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/search/?q=18.06",
+   "skills": {
+    "linear_algebra_odes": 1.0
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Lectures + problem sets; the classic course."
+  },
+  {
+   "resource_id": "mit_18_03",
+   "title": "MIT OCW 18.03: Differential Equations",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/search/?q=18.03",
+   "skills": {
+    "linear_algebra_odes": 1.0,
+    "math_calculus": 0.4
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Revise ODEs before transport and control courses."
+  },
+  {
+   "resource_id": "3b1b_calculus",
+   "title": "3Blue1Brown: Essence of Calculus",
+   "provider": "3Blue1Brown",
+   "kind": "video",
+   "url": "https://www.3blue1brown.com/topics/calculus",
+   "skills": {
+    "math_calculus": 0.8
+   },
+   "level": "beginner",
+   "hours": 3,
+   "how_to_use": "Quick intuition refresh."
+  },
+  {
+   "resource_id": "mit_18_01",
+   "title": "MIT OCW 18.01: Single Variable Calculus",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/search/?q=18.01",
+   "skills": {
+    "math_calculus": 1.0
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Problem sets for GATE / GRE quant revision."
+  },
+  {
+   "resource_id": "kaggle_pandas",
+   "title": "Kaggle Learn: Pandas",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/pandas",
+   "skills": {
+    "data_science_ml": 0.6,
+    "programming": 0.5
+   },
+   "level": "beginner",
+   "hours": 4,
+   "how_to_use": "The fastest way to get comfortable with data frames."
+  },
+  {
+   "resource_id": "kaggle_intro_ml",
+   "title": "Kaggle Learn: Intro to Machine Learning",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/intro-to-machine-learning",
+   "skills": {
+    "data_science_ml": 1.0
+   },
+   "level": "beginner",
+   "hours": 3,
+   "how_to_use": "Your first model end to end; then Intermediate ML."
+  },
+  {
+   "resource_id": "kaggle_inter_ml",
+   "title": "Kaggle Learn: Intermediate Machine Learning",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/intermediate-machine-learning",
+   "skills": {
+    "data_science_ml": 1.0
+   },
+   "level": "intermediate",
+   "hours": 4,
+   "how_to_use": "Missing values, pipelines, cross-validation, leakage."
+  },
+  {
+   "resource_id": "kaggle_dataviz",
+   "title": "Kaggle Learn: Data Visualization",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/data-visualization",
+   "skills": {
+    "data_science_ml": 0.5
+   },
+   "level": "beginner",
+   "hours": 4,
+   "how_to_use": "Good plots make project reports and papers readable."
+  },
+  {
+   "resource_id": "google_mlcc",
+   "title": "Google Machine Learning Crash Course",
+   "provider": "Google",
+   "kind": "course",
+   "url": "https://developers.google.com/machine-learning/crash-course",
+   "skills": {
+    "data_science_ml": 1.0
+   },
+   "level": "beginner",
+   "hours": 15,
+   "how_to_use": "Short lessons with exercises; good ML theory refresh before interviews."
+  },
+  {
+   "resource_id": "islp",
+   "title": "An Introduction to Statistical Learning, with Python labs (free book)",
+   "provider": "statlearning.com",
+   "kind": "book",
+   "url": "https://www.statlearning.com/",
+   "skills": {
+    "data_science_ml": 1.0,
+    "probability_statistics": 0.6
+   },
+   "level": "intermediate",
+   "hours": 60,
+   "how_to_use": "One chapter a week; do the Python lab of each chapter."
+  },
+  {
+   "resource_id": "nptel_py_ds",
+   "title": "Python for Data Science",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "data_science_ml": 0.7,
+    "programming": 0.6
+   },
+   "level": "beginner",
+   "hours": 20,
+   "how_to_use": "Four-week course; good before CSC201."
+  },
+  {
+   "resource_id": "nptel_ds_eng",
+   "title": "Data Science for Engineers",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "data_science_ml": 0.9,
+    "linear_algebra_odes": 0.4,
+    "probability_statistics": 0.4
+   },
+   "level": "intermediate",
+   "hours": 30,
+   "how_to_use": "Made for engineering students; uses R and engineering examples."
+  },
+  {
+   "resource_id": "nptel_intro_ml",
+   "title": "Introduction to Machine Learning",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "data_science_ml": 1.0
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Theory-heavy; pairs well with ISLP labs."
+  },
+  {
+   "resource_id": "sklearn_guide",
+   "title": "scikit-learn User Guide",
+   "provider": "scikit-learn",
+   "kind": "guide",
+   "url": "https://scikit-learn.org/stable/user_guide.html",
+   "skills": {
+    "data_science_ml": 0.8,
+    "programming": 0.3
+   },
+   "level": "intermediate",
+   "hours": 10,
+   "how_to_use": "Reference while building projects."
+  },
+  {
+   "resource_id": "fastai",
+   "title": "fast.ai: Practical Deep Learning for Coders",
+   "provider": "fast.ai",
+   "kind": "course",
+   "url": "https://course.fast.ai/",
+   "skills": {
+    "data_science_ml": 1.0,
+    "programming": 0.4
+   },
+   "level": "advanced",
+   "hours": 40,
+   "how_to_use": "After the basics, for deep learning projects."
+  },
+  {
+   "resource_id": "kaggle_competitions",
+   "title": "Kaggle competitions and datasets",
+   "provider": "Kaggle",
+   "kind": "practice",
+   "url": "https://www.kaggle.com/competitions",
+   "skills": {
+    "data_science_ml": 1.0
+   },
+   "level": "intermediate",
+   "hours": 30,
+   "how_to_use": "Join one 'Getting Started' competition; publish a clean notebook for your portfolio."
+  },
+  {
+   "resource_id": "paper_breiman_2001",
+   "title": "Paper: Breiman (2001), Statistical modeling: the two cultures, Statistical Science",
+   "provider": "Project Euclid",
+   "kind": "paper",
+   "url": "https://doi.org/10.1214/ss/1009213726",
+   "skills": {
+    "data_science_ml": 0.7,
+    "probability_statistics": 0.6
+   },
+   "level": "intermediate",
+   "hours": 2,
+   "how_to_use": "Classic essay on prediction vs explanation; often discussed in interviews."
+  },
+  {
+   "resource_id": "cs50_sql",
+   "title": "CS50's Introduction to Databases with SQL",
+   "provider": "Harvard (CS50)",
+   "kind": "course",
+   "url": "https://cs50.harvard.edu/sql/",
+   "skills": {
+    "databases_systems": 1.0
+   },
+   "level": "beginner",
+   "hours": 20,
+   "how_to_use": "Lectures + problem sets; free."
+  },
+  {
+   "resource_id": "kaggle_sql",
+   "title": "Kaggle Learn: Intro to SQL",
+   "provider": "Kaggle",
+   "kind": "course",
+   "url": "https://www.kaggle.com/learn/intro-to-sql",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 3,
+   "how_to_use": "Quick start before interview SQL practice."
+  },
+  {
+   "resource_id": "hackerrank_sql",
+   "title": "HackerRank: SQL practice",
+   "provider": "HackerRank",
+   "kind": "practice",
+   "url": "https://www.hackerrank.com/domains/sql",
+   "skills": {
+    "databases_systems": 1.0
+   },
+   "level": "intermediate",
+   "hours": 15,
+   "how_to_use": "3 problems a session; joins and window functions are asked most."
+  },
+  {
+   "resource_id": "nptel_dbms",
+   "title": "Database Management System",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://onlinecourses.nptel.ac.in/",
+   "find": "Search the course title on NPTEL",
+   "skills": {
+    "databases_systems": 1.0
+   },
+   "level": "intermediate",
+   "hours": 30,
+   "how_to_use": "Theory of normalisation, transactions and indexing for interviews."
+  },
+  {
+   "resource_id": "ostep",
+   "title": "Operating Systems: Three Easy Pieces (free book)",
+   "provider": "University of Wisconsin-Madison",
+   "kind": "book",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "skills": {
+    "databases_systems": 0.9
+   },
+   "level": "intermediate",
+   "hours": 30,
+   "how_to_use": "Processes, memory, concurrency: the OS questions in interviews come from here."
+  },
+  {
+   "resource_id": "boyd_cvx",
+   "title": "Convex Optimization (Boyd and Vandenberghe, free book)",
+   "provider": "Stanford",
+   "kind": "book",
+   "url": "https://web.stanford.edu/~boyd/cvxbook/",
+   "skills": {
+    "optimization": 1.0,
+    "linear_algebra_odes": 0.4
+   },
+   "level": "advanced",
+   "hours": 60,
+   "how_to_use": "Chapters 1-5 for research in optimisation or ML theory."
+  },
+  {
+   "resource_id": "tech_interview_handbook",
+   "title": "Tech Interview Handbook (resume, behavioural and coding interviews)",
+   "provider": "techinterviewhandbook.org",
+   "kind": "guide",
+   "url": "https://www.techinterviewhandbook.org/",
+   "skills": {
+    "dsa": 0.4,
+    "programming": 0.2
+   },
+   "level": "beginner",
+   "hours": 6,
+   "how_to_use": "Resume and behavioural-interview chapters before the internship drive."
+  },
+  {
+   "resource_id": "github_pages",
+   "title": "GitHub Pages (free portfolio site)",
+   "provider": "GitHub",
+   "kind": "tool",
+   "url": "https://pages.github.com/",
+   "skills": {
+    "programming": 0.3
+   },
+   "level": "beginner",
+   "hours": 2,
+   "how_to_use": "One page listing your 3 best projects with links and plots."
+  },
+  {
+   "resource_id": "lib_001",
+   "title": "Python conditionals and loops",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec2/",
+   "skills": {
+    "programming": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.58,
+   "how_to_use": "Work through the part of this resource that covers Control flow and input/output and Iteration and inductive reasoning. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_002",
+   "title": "Functions and problem decomposition",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec4/",
+   "skills": {
+    "programming": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.83,
+   "how_to_use": "Work through the part of this resource that covers Specifications and decomposition. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_003",
+   "title": "Recursive programs and dictionary use",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec6/",
+   "skills": {
+    "programming": 0.8
+   },
+   "level": "beginner",
+   "hours": 1.0,
+   "how_to_use": "Work through the part of this resource that covers Functions and recursion. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_004",
+   "title": "Finding faults and testing Python programs",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec7/",
+   "skills": {
+    "programming": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.83,
+   "how_to_use": "Work through the part of this resource that covers Testing and debugging. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_005",
+   "title": "Reasoning about program cost",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec10/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 1.0,
+   "how_to_use": "Work through the part of this resource that covers Correctness and efficiency and Complexity analysis. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_006",
+   "title": "Implementing search and sorting methods",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-0001-introduction-to-computer-science-and-programming-in-python-fall-2016/resources/mit6_0001f16_lec12/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.92,
+   "how_to_use": "Work through the part of this resource that covers Sorting. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_007",
+   "title": "Array-backed sequences",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/2_Array_Based_Lists.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Linear structures and ADTs. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_008",
+   "title": "Linked sequence representations",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/3_Linked_Lists.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Linear structures and ADTs. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_009",
+   "title": "Hash-based dictionaries",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/5_Hash_Tables.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Dictionaries and search trees. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_010",
+   "title": "Binary tree representations",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/6_Binary_Trees.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Trees and priority queues and Dictionaries and search trees. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_011",
+   "title": "Heap-based priority queues",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/10_Heaps.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Trees and priority queues. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_012",
+   "title": "Sorting methods and analysis",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/11_Sorting_Algorithms.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Sorting and Divide-and-conquer design. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_013",
+   "title": "Graph representations and traversal",
+   "provider": "Open Data Structures",
+   "kind": "book",
+   "url": "https://opendatastructures.org/ods-python/12_Graphs.html",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Graph representation and traversal and Graph structure. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_014",
+   "title": "Proofs using a least counterexample",
+   "provider": "MIT OpenCourseWare",
+   "kind": "book",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session3/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.25,
+   "how_to_use": "Work through the part of this resource that covers Proof techniques. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_015",
+   "title": "Propositional logic and truth tables",
+   "provider": "MIT OpenCourseWare",
+   "kind": "book",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session4/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.42,
+   "how_to_use": "Work through the part of this resource that covers Propositional and predicate logic. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_016",
+   "title": "Sets and mathematical notation",
+   "provider": "MIT OpenCourseWare",
+   "kind": "book",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/resources/mit6_042js15_session6/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.25,
+   "how_to_use": "Work through the part of this resource that covers Sets, functions and relations. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_017",
+   "title": "Relational tables and keys",
+   "provider": "BCcampus",
+   "kind": "guide",
+   "url": "https://opentextbc.ca/dbdesign01/chapter/chapter-7-the-relational-data-model/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.2,
+   "how_to_use": "Read the relational model section and identify the candidate keys of one sample table."
+  },
+  {
+   "resource_id": "lib_018",
+   "title": "Entity-relationship modeling",
+   "provider": "BCcampus",
+   "kind": "guide",
+   "url": "https://opentextbc.ca/dbdesign01/chapter/chapter-8-entity-relationship-model/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.3,
+   "how_to_use": "Read the entity and relationship examples and sketch a student-to-course relationship."
+  },
+  {
+   "resource_id": "lib_019",
+   "title": "Database integrity constraints",
+   "provider": "BCcampus",
+   "kind": "guide",
+   "url": "https://opentextbc.ca/dbdesign01/chapter/chapter-9-integrity-rules-and-constraints/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.25,
+   "how_to_use": "Read the integrity rules and write an example that violates a foreign key."
+  },
+  {
+   "resource_id": "lib_020",
+   "title": "SQL schema and query foundations",
+   "provider": "BCcampus",
+   "kind": "guide",
+   "url": "https://opentextbc.ca/dbdesign01/chapter/sql-structured-query-language/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.33,
+   "how_to_use": "Review SQL table and query syntax and draft one CREATE TABLE and SELECT statement."
+  },
+  {
+   "resource_id": "lib_021",
+   "title": "SQL data manipulation",
+   "provider": "BCcampus",
+   "kind": "guide",
+   "url": "https://opentextbc.ca/dbdesign01/chapter/chapter-sql-dml/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.25,
+   "how_to_use": "Read the DML examples and trace one INSERT and UPDATE on a small table."
+  },
+  {
+   "resource_id": "lib_026",
+   "title": "Transaction foundations",
+   "provider": "MIT OpenCourseWare",
+   "kind": "guide",
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-8/lecture-15-outline/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Transactions. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_027",
+   "title": "Atomicity and recovery logs",
+   "provider": "MIT OpenCourseWare",
+   "kind": "guide",
+   "url": "https://ocw.mit.edu/courses/6-033-computer-system-engineering-spring-2018/pages/week-9/lecture-16-outline/",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Transactions and File systems, pipes and crash consistency. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_028",
+   "title": "Data Preprocessing",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_preliminaries/pandas.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Data preparation. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_029",
+   "title": "Linear Regression",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_linear-regression/linear-regression.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.33,
+   "how_to_use": "Read the linear model formulation and compute predictions for two feature vectors."
+  },
+  {
+   "resource_id": "lib_030",
+   "title": "Multilayer Perceptrons",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_multilayer-perceptrons/mlp.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Neural models and pipeline evaluation and Neural training foundations. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_031",
+   "title": "Forward Propagation, Backward Propagation, and Computational Graphs",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_multilayer-perceptrons/backprop.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Neural training foundations. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_032",
+   "title": "Convolutions for Images",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_convolutional-neural-networks/conv-layer.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Vision and recurrent architectures. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_033",
+   "title": "Recurrent Neural Networks",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_recurrent-neural-networks/rnn.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Vision and recurrent architectures and Language models and sequence representations. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_034",
+   "title": "The Transformer Architecture",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_attention-mechanisms-and-transformers/transformer.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.33,
+   "how_to_use": "Work through the part of this resource that covers Attention and language models and Attention and transformer models. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_035",
+   "title": "Composing Programs",
+   "provider": "Composing Programs",
+   "kind": "course",
+   "url": "https://composingprograms.com/3ed/",
+   "skills": {
+    "programming": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Abstraction and program structure and Basic structures and encapsulation. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_037",
+   "title": "Mathematics for Computer Science: readings",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/pages/readings/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Countability and Orders and partitions. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_038",
+   "title": "Fundamentals of Data Visualization",
+   "provider": "Claus O. Wilke",
+   "kind": "course",
+   "url": "https://clauswilke.com/dataviz/",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Exploration and visualization and Visual communication. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_039",
+   "title": "Clustering user guide",
+   "provider": "scikit-learn",
+   "kind": "course",
+   "url": "https://scikit-learn.org/stable/modules/clustering.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Clustering and dimensionality reduction. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_040",
+   "title": "Decomposition user guide",
+   "provider": "scikit-learn",
+   "kind": "course",
+   "url": "https://scikit-learn.org/stable/modules/decomposition.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Clustering and dimensionality reduction. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_045",
+   "title": "Algorithms",
+   "provider": "University of Illinois author website",
+   "kind": "course",
+   "url": "https://jeffe.cs.illinois.edu/teaching/algorithms/",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Dynamic programming and Greedy algorithms. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_053",
+   "title": "Database Systems: lecture schedule and notes",
+   "provider": "Carnegie Mellon University",
+   "kind": "course",
+   "url": "https://15445.courses.cs.cmu.edu/fall2024/schedule.html",
+   "skills": {
+    "databases_systems": 0.8
+   },
+   "level": "intermediate",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Storage and indexes and Query planning. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_064",
+   "title": "Learning Transferable Visual Models From Natural Language Supervision",
+   "provider": "arXiv original research paper",
+   "kind": "course",
+   "url": "https://arxiv.org/abs/2103.00020",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Vision-language learning. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_065",
+   "title": "Generative Adversarial Networks",
+   "provider": "Dive into Deep Learning",
+   "kind": "course",
+   "url": "https://d2l.ai/chapter_generative-adversarial-networks/gan.html",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Generative models. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_066",
+   "title": "Machine Learning with Graphs: public slides",
+   "provider": "Stanford University",
+   "kind": "course",
+   "url": "https://web.stanford.edu/class/cs224w/",
+   "skills": {
+    "data_science_ml": 0.8
+   },
+   "level": "advanced",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Graph neural networks and Learning to rank and knowledge graphs. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_073",
+   "title": "Priority queues and heaps",
+   "provider": "NPTEL",
+   "kind": "course",
+   "url": "https://www.cmi.ac.in/~madhavan/nptel-python-2016/python-week6-lecture5-handout.pdf",
+   "skills": {
+    "dsa": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.5,
+   "how_to_use": "Work through the part of this resource that covers Trees and priority queues. Write down three key points and one question you still have."
+  },
+  {
+   "resource_id": "lib_074",
+   "title": "Measures of the Spread of the Data",
+   "provider": "OpenStax",
+   "kind": "guide",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/2-7-measures-of-the-spread-of-the-data",
+   "skills": {
+    "probability_statistics": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.33,
+   "how_to_use": "Read the treatment of sample spread. Compare the means and sample standard deviations of [1, 3, 5] and [2, 3, 4]."
+  },
+  {
+   "resource_id": "lib_075",
+   "title": "Probability terminology",
+   "provider": "OpenStax",
+   "kind": "guide",
+   "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
+   "skills": {
+    "probability_statistics": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.25,
+   "how_to_use": "Review events and relative frequency. For 8 correct predictions in 10 trials, explain what the observed frequency tells you."
+  },
+  {
+   "resource_id": "lib_076",
+   "title": "Dot products and matrix–vector products",
+   "provider": "Dive into Deep Learning",
+   "kind": "guide",
+   "url": "https://d2l.ai/chapter_preliminaries/linear-algebra.html",
+   "skills": {
+    "linear_algebra_odes": 0.8
+   },
+   "level": "beginner",
+   "hours": 0.33,
+   "how_to_use": "Read the dot product and matrix-vector examples. Multiply [[1, 2], [3, 0]] by weights [2, 1] to obtain two predictions."
+  },
+  {
+   "resource_id": "mit_18_330",
+   "title": "MIT OCW 18.330: Introduction to Numerical Analysis",
+   "provider": "MIT OpenCourseWare",
+   "kind": "course",
+   "url": "https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/",
+   "skills": {
+    "numerical_methods": 1.0
+   },
+   "level": "intermediate",
+   "hours": 40,
+   "how_to_use": "Read the notes on root finding and ODEs, then code each method in Python."
+  }
+ ]
+}
