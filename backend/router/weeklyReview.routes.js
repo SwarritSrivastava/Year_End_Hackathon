@@ -8,10 +8,13 @@ const limit = perStudent(4, "You've reached the hourly weekly review limit.");
 
 router.get("/", requireAuth, (_req, res) => res.json({ enabled: Boolean(weeklyReviewAgent()) }));
 
-router.post("/", requireAuth, limit, dailySarvamLimit, async (req, res) => {
+router.post("/", requireAuth, (_req, res, next) => {
     const agent = weeklyReviewAgent();
     if (!agent) return res.status(503).json({ message: "Weekly review drafting is off." });
-    res.json(await draftWeeklyReview(agent, await weeklyReviewContext(req.user.id)));
+    res.locals.reviewAgent = agent;
+    next();
+}, limit, dailySarvamLimit, async (req, res) => {
+    res.json(await draftWeeklyReview(res.locals.reviewAgent, await weeklyReviewContext(req.user.id)));
 });
 
 export default router;
