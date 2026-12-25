@@ -11,6 +11,15 @@ const failed = (what, status, detail) => {
     return error;
 };
 
+const safeDetail = (status, body) => {
+    try {
+        const parsed = JSON.parse(body);
+        const code = parsed?.error?.code || parsed?.code;
+        if (typeof code === "string" && /^[a-z0-9_.\-]{1,60}$/i.test(code)) return `HTTP ${status} (${code})`;
+    } catch {}
+    return `HTTP ${status}`;
+};
+
 const callSarvam = async (what, path, init, fetchImpl) => {
     const key = (process.env.SARVAM_API_KEY || "").trim();
     if (!key) throw failed(what, null, "SARVAM_API_KEY is not set");
@@ -26,7 +35,7 @@ const callSarvam = async (what, path, init, fetchImpl) => {
             });
             if (response.ok) return await response.json();
             status = response.status;
-            detail = `HTTP ${status}: ${(await response.text()).slice(0, 200)}`;
+            detail = safeDetail(status, await response.text());
             if (status !== 429 && status < 500) break;
         } catch (error) {
             status = null;

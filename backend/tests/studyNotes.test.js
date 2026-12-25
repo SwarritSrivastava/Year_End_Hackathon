@@ -54,6 +54,19 @@ test("save uses the authenticated owner and ignores a supplied student id", asyn
     assert.equal(result.id, "note");
 });
 
+test("note pages return fifty notes with a cursor only when more remain", async () => {
+    const rows = Array.from({ length: 51 }, (_, i) => ({
+        id: `id-${i}`, text: `note ${i}`, language: "en-IN", created_at: new Date(1_700_000_000_000 - i * 1000)
+    }));
+    const result = await notes.listNotesPage("owner", null, async (sql, values) => {
+        assert.match(sql, /LIMIT 51/);
+        assert.deepEqual(values, ["owner"]);
+        return { rows };
+    });
+    assert.equal(result.notes.length, 50);
+    assert.equal(result.nextCursor, `${rows[49].created_at.toISOString()}|id-49`);
+});
+
 test("note translation keeps the original intact and preserves inline code", async () => {
     const result = await notes.translateNote("owner", "note-id", "hi-IN", async (sql, values) => {
         assert.match(sql, /^SELECT .*WHERE student_id = \$1 AND id::text = \$2/);

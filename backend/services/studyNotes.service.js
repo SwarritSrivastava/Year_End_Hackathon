@@ -29,12 +29,21 @@ export async function dictateNote(body, fetchImpl = fetch) {
     };
 }
 
-export async function listNotes(studentId, query = queryPool) {
-    const { rows } = await query(
-        `SELECT ${noteFields} FROM study_notes WHERE student_id = $1 ORDER BY created_at DESC, id DESC LIMIT 50`,
-        [studentId]
-    );
-    return rows;
+export async function listNotesPage(studentId, cursor = null, query = queryPool) {
+    const { rows } = cursor
+        ? await query(
+            `SELECT ${noteFields} FROM study_notes
+             WHERE student_id = $1 AND (created_at, id) < ($2, $3)
+             ORDER BY created_at DESC, id DESC LIMIT 51`, [studentId, cursor.created_at, cursor.id])
+        : await query(
+            `SELECT ${noteFields} FROM study_notes WHERE student_id = $1 ORDER BY created_at DESC, id DESC LIMIT 51`,
+            [studentId]);
+    const notes = rows.slice(0, 50);
+    const last = notes[notes.length - 1];
+    return {
+        notes,
+        nextCursor: rows.length > 50 && last ? `${new Date(last.created_at).toISOString()}|${last.id}` : null
+    };
 }
 
 export async function saveNote(studentId, body, query = queryPool) {

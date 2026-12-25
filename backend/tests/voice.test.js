@@ -47,6 +47,24 @@ test("Sarvam failures become a 503 without leaking the key", async () => {
     assert.equal(calls, 1);
 });
 
+test("provider failure logs keep submitted text out of the log", async () => {
+    process.env.SARVAM_API_KEY = "SECRET";
+    const logged = [];
+    const original = console.error;
+    console.error = (...args) => logged.push(args.join(" "));
+    try {
+        await assert.rejects(translateChunk("Submitted phrase marker", "en-IN", "hi-IN", async () => ({
+            ok: false, status: 400,
+            json: async () => ({}),
+            text: async () => JSON.stringify({ error: { code: "invalid_request_error", message: "Submitted phrase marker" } })
+        })), (e) => e.statusCode === 503);
+    } finally {
+        console.error = original;
+    }
+    assert.match(logged.join("\n"), /invalid_request_error/);
+    assert.doesNotMatch(logged.join("\n"), /Submitted phrase marker/);
+});
+
 test("a busy Sarvam service is retried once", async () => {
     process.env.SARVAM_API_KEY = "SECRET";
     let calls = 0;

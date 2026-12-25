@@ -1,11 +1,12 @@
 import express from "express";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
-import { dictateEnabled, dictateNote, listNotes, saveNote, translateNote } from "../services/studyNotes.service.js";
+import { dictateEnabled, dictateNote, listNotesPage, saveNote, translateNote } from "../services/studyNotes.service.js";
 import { documentImportEnabled, importDocument, latestDocumentImport, readDocumentImport } from "../services/documentImport.service.js";
 import { reviewQuestionsEnabled } from "../services/reviewQuestions.service.js";
 
 const router = express.Router();
+router.use((_req, res, next) => { res.set("Cache-Control", "private, no-store"); next(); });
 const dictateLimit = perStudent(12, "You've recorded several notes this hour. You can still type a note.");
 const importLimit = perStudent(4, "You've reached the hourly PDF import limit.");
 const importStatusLimit = perStudent(150, "Check your PDF status again in a few minutes.");
@@ -17,8 +18,19 @@ router.use(requireAuth, (req, res, next) => {
 });
 
 router.get("/", async (req, res) => {
+    let cursor = null;
+    if (req.query.before !== undefined) {
+        const [createdAt, id] = String(req.query.before).split("|");
+        const date = new Date(createdAt);
+        if (!createdAt || Number.isNaN(date.getTime()) ||
+            !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id || "")) {
+            return res.status(400).json({ success: false, message: "That saved-notes page link is invalid." });
+        }
+        cursor = { created_at: date.toISOString(), id };
+    }
+    const { notes, nextCursor } = await listNotesPage(req.user.id, cursor);
     res.json({
-        notes: await listNotes(req.user.id), dictate: dictateEnabled(),
+        notes, next_cursor: nextCursor, dictate: dictateEnabled(),
         document_import: documentImportEnabled(), review_questions: reviewQuestionsEnabled()
     });
 });

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { studyNotesApi, type StudyNote } from "@/lib/api/study-notes";
 import { ApiError } from "@/lib/api";
-import { LANGUAGES, isLanguage, type LanguageCode } from "@/lib/languages";
+import { LANGUAGES, htmlLang, isLanguage, type LanguageCode } from "@/lib/languages";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
 import { StudyNoteImport } from "./study-note-import";
@@ -21,12 +21,15 @@ export function StudyNotes({ studentId }: { studentId: string }) {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [sharedAccount, setSharedAccount] = useState(false);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [loadingOlder, setLoadingOlder] = useState(false);
 
   useEffect(() => {
     let active = true;
-    void studyNotesApi.list().then(({ notes, dictate, document_import, review_questions }) => {
+    void studyNotesApi.list().then(({ notes, next_cursor, dictate, document_import, review_questions }) => {
       if (!active) return;
       setNotes((existing) => [...(existing?.filter((note) => !notes.some((loaded) => loaded.id === note.id)) ?? []), ...notes]);
+      setNextCursor(next_cursor);
       setCanDictate(dictate);
       setCanImport(document_import);
       setCanGenerate(review_questions);
@@ -37,6 +40,24 @@ export function StudyNotes({ studentId }: { studentId: string }) {
     });
     return () => { active = false; };
   }, []);
+
+  async function loadOlder() {
+    if (!nextCursor || loadingOlder) return;
+    setLoadingOlder(true);
+    setError(null);
+    try {
+      const page = await studyNotesApi.list(nextCursor);
+      setNotes((existing) => {
+        const seen = new Set((existing ?? []).map((note) => note.id));
+        return [...(existing ?? []), ...page.notes.filter((note) => !seen.has(note.id))];
+      });
+      setNextCursor(page.next_cursor);
+    } catch (error) {
+      setError(error instanceof Error ? error.message : "Older notes could not be loaded.");
+    } finally {
+      setLoadingOlder(false);
+    }
+  }
 
   async function save() {
     setSaving(true);
@@ -67,10 +88,10 @@ export function StudyNotes({ studentId }: { studentId: string }) {
         <select id="study-note-language" value={language} onChange={(event) => {
           if (isLanguage(event.target.value)) setLanguage(event.target.value);
         }} className="min-h-10 max-w-full rounded-field border border-rule bg-surface px-2">
-          {LANGUAGES.map(({ code, label }) => <option key={code} value={code}>{label}</option>)}
+          {LANGUAGES.map(({ code, label }) => <option key={code} value={code} lang={htmlLang(code)}>{label}</option>)}
         </select>
         <label htmlFor="study-note-draft" className="sr-only">Study note draft</label>
-        <textarea id="study-note-draft" value={draft} onChange={(event) => setDraft(event.target.value)}
+        <textarea id="study-note-draft" lang={htmlLang(language)} dir="auto" value={draft} onChange={(event) => setDraft(event.target.value)}
           maxLength={8000} rows={5} placeholder="Write a takeaway or a question to revisit."
           className="block w-full rounded-field border border-rule bg-surface p-3 text-sm" />
         <div className="flex flex-wrap items-center gap-2">
@@ -103,13 +124,19 @@ export function StudyNotes({ studentId }: { studentId: string }) {
         <ul aria-label="Saved study notes" className="mt-4 divide-y divide-line border-t border-line">
           {notes.map((note) => (
             <li key={note.id} className="py-3 text-sm">
-              <p dir="auto" className="break-words whitespace-pre-wrap">{note.text}</p>
+              <p dir="auto" lang={htmlLang(note.language)} className="break-words whitespace-pre-wrap">{note.text}</p>
               <ListenButton studentId={studentId} text={note.text} language={note.language} />
               <StudyNoteTranslation note={note} />
               <ReviewQuestions kind="note" id={note.id} enabled={canGenerate} />
             </li>
           ))}
         </ul>
+      )}
+      {nextCursor && (
+        <button type="button" disabled={loadingOlder} onClick={() => void loadOlder()}
+          className="mt-3 min-h-9 rounded-field border border-rule px-3 text-sm font-bold hover:border-ink disabled:opacity-50">
+          {loadingOlder ? "Loading older notes…" : "Load older notes"}
+        </button>
       )}
     </section>
   );

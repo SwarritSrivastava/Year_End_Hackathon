@@ -16,8 +16,17 @@ export type DocumentImport = {
   created_at: string;
 };
 
+export type StudyNotePage = {
+  notes: StudyNote[];
+  next_cursor: string | null;
+  dictate: boolean;
+  document_import: boolean;
+  review_questions: boolean;
+};
+
 export const studyNotesApi = {
-  list: () => request<{ notes: StudyNote[]; dictate: boolean; document_import: boolean; review_questions: boolean }>("/me/notes"),
+  list: (before?: string | null) =>
+    request<StudyNotePage>(before ? `/me/notes?before=${encodeURIComponent(before)}` : "/me/notes"),
   save: (text: string, language: LanguageCode) => post<StudyNote>("/me/notes", { text, language }),
   dictate: (input: { audio: string; mime: string; language: LanguageCode }) =>
     post<{ text: string; language: LanguageCode; degraded: boolean }>("/me/notes/dictate", input),
