@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+screenshots
+*.bat
+.env
+.env.*
+!.env.example
+tsconfig.tsbuildinfo
