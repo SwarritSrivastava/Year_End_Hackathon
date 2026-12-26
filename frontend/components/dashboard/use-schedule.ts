@@ -27,6 +27,13 @@ export function splitTitle(title: string) {
   };
 }
 
+export const isLevelCheck = (title: string) => /short level check/i.test(title);
+
+export function taskName(title: string) {
+  const { skill, text } = splitTitle(title);
+  return isLevelCheck(title) && skill ? `Level check: ${skill}` : text;
+}
+
 export function friendlyReason(reason: string) {
   const m = /Spaced repetition: day \+(\d+) after first study on (\d{4}-\d{2}-\d{2})/.exec(reason);
   if (m) {

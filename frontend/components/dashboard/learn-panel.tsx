@@ -29,66 +29,30 @@ function useMarks(key: string) {
   return { marks, set };
 }
 
-export function LearnPanel({
-  skillId,
-  topicId,
-  taskTitle,
-  done = false,
-}: {
-  skillId: string;
-  topicId?: string | null;
-  taskTitle: string;
-  done?: boolean;
-}) {
-  const [topic, setTopic] = useState<LearnTopic | null>(null);
-  const [tasks, setTasks] = useState<LearnTask[]>([]);
-  const [open, setOpen] = useState(false);
-
+export function useLearn(skillId: string, topicId: string | null | undefined, taskTitle: string) {
+  const [learn, setLearn] = useState<{ topic: LearnTopic | null; tasks: LearnTask[] }>({ topic: null, tasks: [] });
   useEffect(() => {
     let alive = true;
     loadLearn().then((d) => {
       if (!alive) return;
-      const lesson = pickTopic(d.topics[skillId], topicId, taskTitle);
-      setTopic(lesson);
-      setTasks(topicId || lesson ? (d.tasks[skillId] ?? []) : []);
+      const topic = pickTopic(d.topics[skillId], topicId, taskTitle);
+      setLearn({ topic, tasks: topicId || topic ? (d.tasks[skillId] ?? []) : [] });
     }, () => {});
     return () => {
       alive = false;
     };
   }, [skillId, topicId, taskTitle]);
+  return learn;
+}
 
-  if (!topic && tasks.length === 0) return null;
-  if (done && !topic) return null;
-  const label = topic ? (done ? "Review lesson" : `Learn: ${topic.title}`) : `Written task: ${tasks[0].title}`;
-
-  const panel = (
-    <div className="mt-2">
-      <button
-        type="button"
-        aria-expanded={open}
-        onClick={() => setOpen((o) => !o)}
-        className={done && topic && !open ? "inline-flex h-9 items-center rounded-field bg-accent px-3.5 text-[0.9375rem] font-bold text-white hover:bg-accent-strong" : "inline-flex h-9 items-center rounded-field border border-rule bg-surface px-3.5 text-[0.9375rem] font-bold text-ink hover:border-ink"}
-      >
-        {open ? "Close" : label}
-      </button>
-      {open && (
-        <div className="mt-3 space-y-5 rounded-field border border-rule bg-surface p-4">
-          {topic && <LessonContent key={topic.topic_id} topic={topic} />}
-          {tasks.map((t) => (
-            <TaskBody key={t.id} task={t} />
-          ))}
-        </div>
-      )}
-    </div>
-  );
-  if (!done) return panel;
+export function LearnBody({ topic, tasks }: { topic: LearnTopic | null; tasks: LearnTask[] }) {
   return (
-    <div className="mt-3 rounded-field border border-line bg-chalk px-3 py-2.5">
-      <p className="text-[0.9375rem]">
-        <b>Self-check:</b> {topic?.questions.length} questions
-      </p>
-      {panel}
-    </div>
+    <>
+      {topic && <LessonContent key={topic.topic_id} topic={topic} />}
+      {tasks.map((t) => (
+        <TaskBody key={t.id} task={t} />
+      ))}
+    </>
   );
 }
 

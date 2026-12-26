@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
-import { dashboardApi, type ScheduleDay, type ScheduleTask } from "@/lib/api";
-import { CheckIcon } from "@/components/ui/icons";
+import { useCallback, useEffect, useId, useState } from "react";
+import { dashboardApi, type ScheduleTask } from "@/lib/api";
+import { chip, pillDark, pillLight } from "@/components/studio/styles";
+import { BookSymbol, CheckCircleSymbol, CircleSymbol, CodeSymbol, HistorySymbol } from "@/components/ui/symbols";
 import { useDashboard } from "./context";
 import { mins } from "./format";
-import { friendlyReason, splitTitle } from "./use-schedule";
+import { friendlyReason, isLevelCheck, splitTitle, taskName } from "./use-schedule";
 import { ResourceLinks } from "./resource-links";
-import { LearnPanel } from "./learn-panel";
+import { LearnBody, useLearn } from "./learn-panel";
 
 export const taskKey = (date: string, t: ScheduleTask, i: number) => `${date}:${t.item_id}:${i}`;
 
@@ -56,86 +57,99 @@ export function useTaskChecks() {
   return { done, toggle, error };
 }
 
-type Group = { id: "new" | "revision"; title: string; tasks: { t: ScheduleTask; i: number }[] };
-
-export function DayTasks({ day, done, onToggle, testGroup }: { day: ScheduleDay; done: Set<string>; onToggle: (key: string) => void; testGroup?: React.ReactNode }) {
-  const all = day.tasks.map((t, i) => ({ t, i }));
-  const groups: Group[] = [
-    { id: "new", title: "New today", tasks: all.filter(({ t }) => t.type === "new") },
-    { id: "revision", title: "Revision", tasks: all.filter(({ t }) => t.type === "revision") },
-  ];
-
+export function StudyCard({
+  tone,
+  chips,
+  title,
+  children,
+  footer,
+  wide = false,
+}: {
+  tone: string;
+  chips: React.ReactNode;
+  title: string;
+  children?: React.ReactNode;
+  footer: React.ReactNode;
+  wide?: boolean;
+}) {
   return (
-    <div className="space-y-7">
-      {groups
-        .filter((g) => g.tasks.length)
-        .map((g) => {
-          const total = g.tasks.reduce((a, { t }) => a + t.minutes, 0);
-          const finished = g.tasks.filter(({ t, i }) => done.has(taskKey(day.date, t, i))).length;
-          return (
-            <section key={g.id} aria-labelledby={`h-${g.id}`}>
-              <GroupHead id={`h-${g.id}`} title={g.title} meta={`${mins(total)} · ${finished} of ${g.tasks.length} done`} />
-              <ul className="overflow-hidden rounded-panel border border-line bg-surface">
-                {g.tasks.map(({ t, i }) => {
-                  const key = taskKey(day.date, t, i);
-                  return <TaskRow key={key} t={t} k={key} done={done.has(key)} onToggle={onToggle} kind={g.id} />;
-                })}
-              </ul>
-            </section>
-          );
-        })}
-      {testGroup}
-    </div>
-  );
-}
-
-export function GroupHead({ id, title, meta }: { id: string; title: string; meta?: string }) {
-  return (
-    <div className="mb-2.5 flex items-baseline justify-between gap-3 border-b border-line pb-2">
-      <h2 id={id} className="text-[0.8125rem] font-extrabold tracking-[0.06em] uppercase">
-        {title}
-      </h2>
-      {meta && <p className="text-[0.875rem] text-graphite">{meta}</p>}
-    </div>
-  );
-}
-
-function TaskRow({ t, k, done: isDone, onToggle, kind }: { t: ScheduleTask; k: string; done: boolean; onToggle: (key: string) => void; kind: Group["id"] }) {
-  const { skill, text } = splitTitle(t.title);
-  const label = kind === "new" ? "Learn" : "Revise";
-  return (
-    <li className="flex gap-3 border-b border-line px-4 py-4 last:border-b-0">
-      <button
-        type="button"
-        role="checkbox"
-        aria-checked={isDone}
-        aria-label={`Done: ${text}`}
-        onClick={() => onToggle(k)}
-        className={`mt-0.5 flex size-[22px] shrink-0 items-center justify-center rounded-[5px] border-[1.5px] ${isDone ? "border-ink bg-ink text-white" : "border-graphite/60 bg-surface hover:border-ink"}`}
-      >
-        {isDone && <CheckIcon className="size-4" />}
-      </button>
-      <div className="min-w-0 flex-1">
-        <p className={"font-bold " + (isDone ? "text-graphite line-through decoration-graphite/60" : "")}>{text}</p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-[0.875rem] text-graphite">
-          <span className={"font-bold " + (kind === "new" ? "text-accent" : "text-ink")}>{label}</span>
-          <span>
-            {mins(t.minutes)}
-            {skill ? ` · ${skill}` : ""}
-          </span>
-        </p>
-        {!isDone && t.reason && <p className="mt-1.5 text-[0.9375rem] text-ink/85">{friendlyReason(t.reason)}</p>}
-        {/short level check/i.test(t.title) && !isDone && (
-          <Link
-            href={`/dashboard/practice?skill=${encodeURIComponent(t.skill_id)}`}
-            className="mt-2 inline-flex h-9 items-center rounded-field bg-accent px-3.5 text-[0.9375rem] font-bold text-white hover:bg-accent-strong"
-          >
-            Start check
-          </Link>
-        )}
-        {t.resources && t.resources.length > 0 && <ResourceLinks resources={t.resources} compact className="mt-2" />}
-        <LearnPanel skillId={t.skill_id} topicId={t.topic_id} taskTitle={text} done={isDone} />
+    <article className={`flex h-full flex-col justify-between gap-4 rounded-card p-6 ${tone} ${wide ? "md:col-span-2" : ""}`}>
+      <div className="flex items-center justify-between gap-2">{chips}</div>
+      <div className="min-w-0">
+        <h3 className="text-headline text-balance break-words">{title}</h3>
+        {children}
       </div>
-    </li>
+      {footer}
+    </article>
+  );
+}
+
+export function TaskCard({ t, k, done, next, onToggle }: { t: ScheduleTask; k: string; done: boolean; next: boolean; onToggle: (key: string) => void }) {
+  const { skill, text } = splitTitle(t.title);
+  const learn = useLearn(t.skill_id, t.topic_id, text);
+  const [open, setOpen] = useState(false);
+  const bodyId = useId();
+  const check = isLevelCheck(t.title);
+  const kind = check ? "Level check" : t.type === "new" ? "Lesson" : "Revision";
+  const tone = done ? "bg-pastel-mint" : t.type === "new" && !check ? "bg-pastel-rose" : "bg-pastel-peach";
+  const KindIcon = done ? CheckCircleSymbol : check ? CodeSymbol : t.type === "new" ? BookSymbol : HistorySymbol;
+  const hasBody = !!learn.topic || (!done && learn.tasks.length > 0);
+  const label = learn.topic ? (done || t.type === "revision" ? "Review lesson" : "Start lesson") : "Open written task";
+  const button = next && !done ? pillDark : pillLight;
+  const detail = [check ? "" : skill, learn.topic ? `${learn.topic.questions.length} self-check questions` : ""].filter(Boolean).join(" · ");
+
+  return (
+    <StudyCard
+      tone={tone}
+      wide={open}
+      title={taskName(t.title)}
+      chips={
+        <>
+          <span className={chip}>
+            <KindIcon className={"size-[15px] " + (done ? "text-success" : "")} />
+            {done ? `Completed · ${kind}` : next ? `Up next · ${kind}` : kind}
+          </span>
+          <span className={chip + " shrink-0 font-mono tabular-nums"}>{mins(t.minutes)}</span>
+        </>
+      }
+      footer={
+        <>
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <div className="flex flex-wrap gap-2">
+              {check && !done && (
+                <Link href={`/dashboard/practice?skill=${encodeURIComponent(t.skill_id)}`} className={button}>
+                  Start check
+                </Link>
+              )}
+              {hasBody && (
+                <button type="button" aria-expanded={open} aria-controls={bodyId} onClick={() => setOpen((o) => !o)} className={check && !done ? pillLight : button}>
+                  {open ? "Close" : label}
+                </button>
+              )}
+            </div>
+            <button type="button" role="checkbox" aria-checked={done} aria-label={`Done: ${taskName(t.title)}`} onClick={() => onToggle(k)} className="-mr-2 inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-label-sm hover:bg-surface/60">
+              {done ? <CheckCircleSymbol className="size-[18px] text-success" /> : <CircleSymbol className="size-[18px]" />}
+              {done ? "Done" : "Mark done"}
+            </button>
+          </div>
+          {open && (
+            <div id={bodyId} className="space-y-5 rounded-panel bg-surface p-4 sm:p-6">
+              <LearnBody topic={learn.topic} tasks={learn.tasks} />
+            </div>
+          )}
+        </>
+      }
+    >
+      {detail && <p className="mt-1 text-body-sm">{detail}</p>}
+      {!done && t.reason && <p className="mt-1 text-body-sm">{friendlyReason(t.reason)}</p>}
+      {t.resources && t.resources.length > 0 && (
+        <details className="mt-2 text-body-sm">
+          <summary className="w-fit font-semibold underline underline-offset-4">
+            {t.resources.length} free {t.resources.length === 1 ? "resource" : "resources"}
+          </summary>
+          <ResourceLinks resources={t.resources} compact className="mt-2" />
+        </details>
+      )}
+    </StudyCard>
   );
 }

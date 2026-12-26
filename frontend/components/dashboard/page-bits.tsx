@@ -1,4 +1,5 @@
 import type { PlanDiff } from "@/lib/api";
+import { StudioPage } from "@/components/studio/studio-page";
 import { pct } from "./format";
 
 export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: React.ReactNode; action?: React.ReactNode }) {
@@ -26,6 +27,22 @@ export function PageSkeleton({ title }: { title: string }) {
         <div className="h-16 animate-pulse rounded bg-rule/40" />
       </div>
     </div>
+  );
+}
+
+export function StudioSkeleton({ title }: { title: string }) {
+  return (
+    <StudioPage>
+      <div role="status" aria-label={`Loading ${title}`} className="flex flex-col gap-6">
+        <h1 className="text-display-sm sm:text-display">{title}</h1>
+        <div className="h-11 animate-pulse rounded-full bg-panel" />
+        <div className="grid gap-4 md:grid-cols-2">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="h-48 animate-pulse rounded-card bg-panel" />
+          ))}
+        </div>
+      </div>
+    </StudioPage>
   );
 }
 
