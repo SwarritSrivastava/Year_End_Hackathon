@@ -10,6 +10,7 @@ export const dashboardApi: DashboardApi = {
   getVersions: () => request("/me/plan/versions"),
   getSchedule: (_id, start, days) => request(`/me/schedule?start=${enc(start)}&days=${days}`),
   getProgress: () => request("/me/progress"),
+  getIntegrations: () => request("/me/integrations"),
   getTaskChecks: () => request("/me/tasks"),
   setTaskCheck: async (_id, task_key, done) => {
     await post("/me/tasks", { task_key, done }, "PUT");

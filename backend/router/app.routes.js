@@ -9,6 +9,7 @@ import weeklyReviewRoutes from "./weeklyReview.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, listenLimit, perStudent, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { findDemoStudent, loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
+import { integrationStatus } from "../services/integrations.service.js";
 import { buddyAct, buddyChat, buddyMemorySummary, expireLifeEvent } from "../services/buddyAgent.service.js";
 import {
     bankMeta, demoStudents, findGoal, findQuestion, goals, goalSkills, gradeAnswer, isSkill, lessonFile, renderQuestion, skills
@@ -61,6 +62,8 @@ router.post("/auth/logout", wrap(async (req, res) => {
 }));
 
 router.get("/auth/me", requireAuth, (req, res) => res.json({ student_id: req.user.id, role: req.user.role }));
+
+router.get("/me/integrations", requireAuth, (_req, res) => res.json(integrationStatus()));
 
 router.get("/goals", (req, res) => {
     res.json(goals.map(({ goal_id, name, description, what_the_work_is, typical_roles }) =>

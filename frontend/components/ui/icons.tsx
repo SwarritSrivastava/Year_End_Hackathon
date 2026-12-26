@@ -65,6 +65,12 @@ export const GoalIcon = ({ className = "size-5" }: P) => (
   </svg>
 );
 
+export const PlugIcon = ({ className = "size-5" }: P) => (
+  <svg {...base} className={className}>
+    <path d="M9 3v5M15 3v5M7 8h10v3.5a5 5 0 0 1-10 0zM12 16.5V21" />
+  </svg>
+);
+
 export const ChatIcon = ({ className = "size-5" }: P) => (
   <svg {...base} className={className}>
     <path d="M4 5.5h16v11H9.5L5 20v-3.5H4z" />

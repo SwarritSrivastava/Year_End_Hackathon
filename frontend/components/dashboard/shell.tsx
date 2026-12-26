@@ -8,7 +8,7 @@ import { getSession } from "@/lib/session";
 import { useAsync } from "@/lib/use-async";
 import { Wordmark } from "@/components/brand/logo-mark";
 import { ErrorNote } from "@/components/ui/states";
-import { ChatIcon, CloseIcon, GoalIcon, PlanIcon, ProgressIcon, TodayIcon } from "@/components/ui/icons";
+import { ChatIcon, CloseIcon, GoalIcon, PlanIcon, PlugIcon, ProgressIcon, TodayIcon } from "@/components/ui/icons";
 import { DashboardProvider, useDashboard } from "./context";
 import { BuddyPanel } from "./buddy-panel";
 import { pct, triggerLabel } from "./format";
@@ -18,6 +18,7 @@ const NAV = [
   { href: "/dashboard/plan", label: "Plan", Icon: PlanIcon, also: [] as string[] },
   { href: "/dashboard/progress", label: "Progress", Icon: ProgressIcon, also: [] as string[] },
   { href: "/dashboard/goal", label: "Goal", Icon: GoalIcon, also: [] as string[] },
+  { href: "/dashboard/integrations", label: "Integrations", Icon: PlugIcon, also: [] as string[] },
 ];
 
 const HINTS: [string, string][] = [
@@ -26,6 +27,7 @@ const HINTS: [string, string][] = [
   ["/dashboard/plan", "Ask about your plan or change it, like \u201cI have exams next week\u201d"],
   ["/dashboard/progress", "Ask about your progress, like \u201cWhich skill should I work on first?\u201d"],
   ["/dashboard/goal", "Ask about your goal, like \u201cWhich skill matters most?\u201d"],
+  ["/dashboard/integrations", "Ask which Sarvam features are switched off"],
 ];
 
 const isActive = (pathname: string, n: (typeof NAV)[number]) => [n.href, ...n.also].some((h) => pathname.startsWith(h));

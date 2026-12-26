@@ -161,6 +161,16 @@ export type Progress = {
 
 export type PlanUpdate = { version: number | null; diff: PlanDiff | null };
 
+export type IntegrationItem = {
+  id: string;
+  name: string;
+  purpose: string;
+  where: string;
+  status: "ready" | "setup";
+  hint?: string;
+};
+export type Integrations = { ready: number; total: number; items: IntegrationItem[] };
+
 export interface DashboardApi {
   getOverview(studentId: string): Promise<OverviewResponse>;
   getPlan(studentId: string): Promise<PlanVersion>;
@@ -168,6 +178,7 @@ export interface DashboardApi {
   getVersions(studentId: string): Promise<VersionSummary[]>;
   getSchedule(studentId: string, start: string, days: number): Promise<Schedule>;
   getProgress(studentId: string): Promise<Progress>;
+  getIntegrations(): Promise<Integrations>;
   getTaskChecks(studentId: string): Promise<string[]>;
   setTaskCheck(studentId: string, taskKey: string, done: boolean): Promise<void>;
   finishPractice(studentId: string): Promise<PlanUpdate>;
