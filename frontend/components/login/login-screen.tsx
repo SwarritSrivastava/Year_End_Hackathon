@@ -37,8 +37,8 @@ export function LoginScreen() {
             Sign in
           </h2>
           <p className="mt-1.5 text-[0.9375rem] text-graphite">Your plan and progress are where you left them.</p>
-          <LoginForm onSignedIn={onSignedIn} />
           <DemoStudents onSignedIn={(s) => onSignedIn(s, s.name || "the sample student", false)} />
+          <LoginForm onSignedIn={onSignedIn} />
         </>
       )}
     </LoginLanding>

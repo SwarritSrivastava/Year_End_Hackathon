@@ -22,11 +22,14 @@ export function DemoStudents({ onSignedIn }: { onSignedIn: (s: AuthResponse) => 
   }
 
   return (
-    <section aria-labelledby="demo-heading" className="mt-10 border-t border-rule pt-6">
+    <section aria-labelledby="demo-heading" className="mb-10 border-b border-rule pb-8">
       <h2 id="demo-heading" className="font-bold">
-        Just looking around?
+        Reviewing Manabi? Start with a sample student
       </h2>
-      <p className="mt-1 text-[0.9375rem] text-graphite">Open a sample student. Their setup and test are done, so you land on their plan.</p>
+      <p className="mt-1 text-[0.9375rem] text-graphite">
+        One click, no sign-up: their plan, tests and progress are ready. Ask Manabi works too — a Sarvam key is only
+        needed for live answers on your own server.
+      </p>
       <div className="mt-3 space-y-2">
         {personas.loading && <p className="text-graphite">Loading sample students…</p>}
         {personas.error && <ErrorNote message="Couldn't load sample students." onRetry={personas.retry} />}
