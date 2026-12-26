@@ -33,6 +33,11 @@ test("a line that loses its code stays in English", async () => {
     assert.equal(await translateText("use `len`", "en-IN", "hi-IN", async () => "लें"), "use `len`");
 });
 
+test("strict translation rejects a line if it would silently fall back to English", async () => {
+    await assert.rejects(translateText("use `len`", "en-IN", "hi-IN", async () => "लें", { strict: true }),
+        /preserve inline code/);
+});
+
 test("English never calls the translator", async () => {
     assert.equal(await toEnglish("hello", "en-IN"), "hello");
     assert.deepEqual(await fromEnglish(["hello"], "en-IN"), { texts: ["hello"], translated: true });

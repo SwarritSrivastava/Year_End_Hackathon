@@ -36,7 +36,7 @@ const toAscii = (digit) => {
     return String(digit.codePointAt(0) - zero);
 };
 
-const translateLine = async (line, source, target, translate) => {
+const translateLine = async (line, source, target, translate, strict) => {
     const [, prefix, body, suffix] = line.match(LINE_START);
     if (!HAS_WORDS.test(body)) return line;
     const { text, kept } = protect(body);
@@ -44,6 +44,7 @@ const translateLine = async (line, source, target, translate) => {
     const parts = [];
     for (const part of splitText(text, CHUNK_LIMIT)) parts.push(await translate(part.trim(), source, target));
     const restored = restore(parts.join(" "), kept);
+    if (restored === null && strict) throw new Error("Translation did not preserve inline code or links.");
     return `${prefix}${restored ?? body}${suffix}`;
 };
 
@@ -59,12 +60,12 @@ const mapLimited = async (items, limit, fn) => {
     return out;
 };
 
-export const translateText = async (text, source, target, translate = translateChunk) => {
+export const translateText = async (text, source, target, translate = translateChunk, { strict = false } = {}) => {
     const input = String(text || "");
     if (source === target || !input.trim()) return input;
     const pieces = input.split(FENCE).flatMap((block, i) => (i % 2 ? [{ code: block }] : block.split(/(\n)/).map((line) => ({ line }))));
     const out = await mapLimited(pieces, PARALLEL, (piece) =>
-        (piece.code !== undefined ? piece.code : translateLine(piece.line, source, target, translate)));
+        (piece.code !== undefined ? piece.code : translateLine(piece.line, source, target, translate, strict)));
     return out.join("");
 };
 
@@ -77,10 +78,10 @@ export const toEnglish = async (text, language) => {
     }
 };
 
-export const fromEnglish = async (texts, language) => {
+export const fromEnglish = async (texts, language, options) => {
     if (language === ENGLISH) return { texts, translated: true };
     try {
-        return { texts: await Promise.all(texts.map((text) => translateText(text, ENGLISH, language))), translated: true };
+        return { texts: await Promise.all(texts.map((text) => translateText(text, ENGLISH, language, undefined, options))), translated: true };
     } catch {
         return { texts, translated: false };
     }

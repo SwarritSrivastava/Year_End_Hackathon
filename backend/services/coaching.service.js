@@ -29,7 +29,7 @@ export const coachingReply = (answer) => {
 const translateCoaching = async (texts, requested, localize) => {
     const target = coachingLanguage(requested);
     if (target === ENGLISH) return { texts, language: ENGLISH };
-    const result = await localize(texts, target);
+    const result = await localize(texts, target, { strict: true });
     return { texts: result.texts, language: result.translated ? target : ENGLISH };
 };
 
@@ -59,7 +59,7 @@ export async function coachingFollowUp({ choice, answer, language }, {
             const english = await translate(reply, coachingLanguage(language), ENGLISH);
             const revisit = await assess({ stem: path.prompt, points: [path.criterion], answer: english });
             if (revisit.length) point = path.criterion;
-            else next = coaching.paths.transfer.next;
+            else next = coaching.transfer_question;
             status = "prism";
         } catch {
             // The original misconception still picks a question if feedback is unavailable.

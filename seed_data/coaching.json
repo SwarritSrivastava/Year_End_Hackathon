@@ -1,5 +1,6 @@
 {
   "lesson": "MOD_001_05",
+  "transfer_question": "transfer-to-queues",
   "starter": {
     "id": "sort-without-changing",
     "stem": "You need a sorted version of `readings`. The original list must stay in its current order. Which line works?",
@@ -28,10 +29,22 @@
       "text": "`sorted(readings)` returns a new list in sorted order. The original order stays intact. That differs from `readings.sort()`, which changes the original list and returns no list.",
       "prompt": "In your own words, why is `sorted(readings)` a better fit when the original order matters?",
       "criterion": "The sorted function creates a new sorted list and leaves the original list unchanged.",
-      "next": "transfer-to-queues"
+      "next": "preserve-original-order"
     }
   },
   "practice": [
+    {
+      "id": "preserve-original-order",
+      "stem": "After this runs, what does `readings` contain?",
+      "code": "readings = [4, 1, 3]\nranked = sorted(readings)",
+      "options": [
+        { "text": "`[1, 3, 4]`" },
+        { "text": "`[4, 1, 3]`" },
+        { "text": "`None`" }
+      ],
+      "answer": 1,
+      "explanation": "`sorted(readings)` returns a new list. The original stays in the order the readings arrived."
+    },
     {
       "id": "copy-before-edit",
       "stem": "A shop wants a second list of prices to edit separately. What should it do before changing a price?",

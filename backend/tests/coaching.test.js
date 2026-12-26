@@ -12,11 +12,14 @@ test("the two misconception distractors lead to separate explanations and practi
     assert.match(inPlace.text, /returns `None`/);
     assert.equal((await coach.coachingFollowUp({ choice: 0 })).question.id, "copy-before-edit");
     assert.equal((await coach.coachingFollowUp({ choice: 2 })).question.id, "sort-return-value");
-    assert.equal((await coach.coachingFollowUp({ choice: 1 })).question.id, "transfer-to-queues");
+    assert.equal((await coach.coachingFollowUp({ choice: 1 })).question.id, "preserve-original-order");
 });
 
 test("coaching reports the actual language, including an English translation fallback", async () => {
-    const localize = async (texts, language) => ({ texts: texts.map((text) => `${language}: ${text}`), translated: true });
+    const localize = async (texts, language, { strict }) => {
+        assert.equal(strict, true);
+        return { texts: texts.map((text) => `${language}: ${text}`), translated: true };
+    };
     const tamil = await coach.explainCoachingChoice(0, "ta-IN", localize);
     assert.equal(tamil.language, "ta-IN");
     assert.match(tamil.text, /^ta-IN:/);
@@ -57,4 +60,12 @@ test("coaching only exposes valid choices and never reveals a practice answer be
     assert.equal((await coach.gradeCoachingFollowUp(question.id, 0, "en-IN")).correct, true);
     assert.equal((await coach.gradeCoachingFollowUp(question.id, 1, "en-IN")).correct, false);
     await assert.rejects(coach.gradeCoachingFollowUp("Q_PY_D7", 0, "en-IN"), { statusCode: 404 });
+});
+
+test("feedback on a correct first answer can still uncover a gap", async () => {
+    const input = { choice: 1, answer: "It sorts the list in place." };
+    const repair = await coach.coachingFollowUp(input, { enabled: true, assess: async () => [0] });
+    const transfer = await coach.coachingFollowUp(input, { enabled: true, assess: async () => [] });
+    assert.equal(repair.question.id, "preserve-original-order");
+    assert.equal(transfer.question.id, "transfer-to-queues");
 });
