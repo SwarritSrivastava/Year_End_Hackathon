@@ -4,6 +4,7 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import pool from "../config/db.js";
 import { requireAdmin } from "../middleware/auth.middleware.js";
+import { loginLimits } from "../middleware/sarvamLimits.middleware.js";
 import { audit, listAudit } from "../services/audit.service.js";
 import { loginStudent } from "../services/auth.service.js";
 import { findGoal, goals, isSkill, lessons, questions, skills } from "../services/content.service.js";
@@ -25,7 +26,7 @@ const profileOf = async (id) => {
     return row;
 };
 
-router.post("/login", wrap(async (req, res) => {
+router.post("/login", loginLimits, wrap(async (req, res) => {
     const { token, student } = await loginStudent(req.body || {});
     if (student.role !== "admin") throw bad("This account is not an admin.", 403);
     setAdminCookie(res, token);

@@ -8,7 +8,7 @@ import liveTutorRoutes from "./liveTutor.routes.js";
 import { studentDubbingRoutes } from "./lessonDubbing.routes.js";
 import weeklyReviewRoutes from "./weeklyReview.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
-import { chatLimit, dailySarvamLimit, demoLoginLimit, listenLimit, perStudent, speakLimit } from "../middleware/sarvamLimits.middleware.js";
+import { chatLimit, dailySarvamLimit, demoLoginLimit, listenLimit, loginLimits, perStudent, signupLimit, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
 import { integrationStatus } from "../services/integrations.service.js";
 import { DUB_TOPIC } from "../services/lessonDubbing.service.js";
@@ -42,9 +42,9 @@ const signIn = (res, student, status = 200) => {
     res.status(status).json({ token: "cookie", student_id: student.id, role: student.role, name: student.full_name });
 };
 
-router.post("/auth/login", wrap(async (req, res) => signIn(res, (await loginStudent(req.body || {})).student)));
+router.post("/auth/login", loginLimits, wrap(async (req, res) => signIn(res, (await loginStudent(req.body || {})).student)));
 
-router.post("/auth/signup", wrap(async (req, res) => signIn(res, await registerStudent(req.body || {}), 201)));
+router.post("/auth/signup", signupLimit, wrap(async (req, res) => signIn(res, await registerStudent(req.body || {}), 201)));
 
 router.get("/auth/demo-personas", (req, res) => {
     res.json(demoStudents.map(({ persona_id, title, subtitle }) => ({ persona_id, title, subtitle })));

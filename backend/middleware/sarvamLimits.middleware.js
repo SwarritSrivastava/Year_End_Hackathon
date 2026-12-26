@@ -1,9 +1,10 @@
-import { rateLimit } from "express-rate-limit";
+import { ipKeyGenerator, rateLimit } from "express-rate-limit";
 
 const HOUR = 60 * 60 * 1000;
 const DAY = 24 * HOUR;
 
-const limiter = (limit, windowMs, keyGenerator, message) => rateLimit({
+const limiter = (limit, windowMs, keyGenerator, message, options = {}) => rateLimit({
+    ...options,
     windowMs,
     limit,
     keyGenerator,
@@ -16,6 +17,19 @@ export const perStudent = (limit, message) => limiter(limit, HOUR, (req) => Stri
 
 export const wholeAppDaily = (limit, message) => limiter(limit, DAY, () => "app", message);
 export const demoLoginLimit = limiter(120, 60 * 1000, () => "sample-login", "Too many sample sessions were opened. Try again in a minute.");
+
+const QUARTER_HOUR = 15 * 60 * 1000;
+const failuresOnly = { skipSuccessfulRequests: true };
+const address = (req) => ipKeyGenerator(req.ip);
+const tooManyLogins = "Too many failed sign-in attempts. Try again in 15 minutes.";
+
+export const failedLoginLimits = (perAccount = 10, perAddress = 50) => [
+    limiter(perAddress, QUARTER_HOUR, address, tooManyLogins, failuresOnly),
+    limiter(perAccount, QUARTER_HOUR,
+        (req) => `${address(req)} ${String(req.body?.email ?? "").trim().toLowerCase().slice(0, 255)}`, tooManyLogins, failuresOnly)
+];
+export const loginLimits = failedLoginLimits();
+export const signupLimit = limiter(30, HOUR, address, "Too many accounts were created from this network. Try again in an hour.");
 
 const dailyLimit = Number(process.env.SARVAM_DAILY_LIMIT) || 500;
 
