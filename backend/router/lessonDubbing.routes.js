@@ -3,7 +3,7 @@ import { requireAuth } from "../middleware/auth.middleware.js";
 import { dailySarvamLimit, perStudent } from "../middleware/sarvamLimits.middleware.js";
 import {
     DUB_TOPIC, dubbingEnabled, ensureLessonDubCanStart, lessonDubAsset, lessonDubStatus, publishLessonDub,
-    publishedLessonLanguages, resumeLessonDub, startLessonDub, validateLessonAudio
+    publishedLessonLanguages, resumeLessonDub, startGeneratedLessonDub, startLessonDub, validateLessonAudio
 } from "../services/lessonDubbing.service.js";
 
 export const studentDubbingRoutes = express.Router();
@@ -34,6 +34,13 @@ adminDubbingRoutes.post("/", requireDubbing, startLimit, async (req, res, next) 
     next();
 }, dailySarvamLimit, async (_req, res) => {
     res.status(202).json(await startLessonDub(res.locals.audio));
+});
+
+adminDubbingRoutes.post("/generate", requireDubbing, startLimit, async (_req, res, next) => {
+    await ensureLessonDubCanStart();
+    next();
+}, dailySarvamLimit, async (_req, res) => {
+    res.status(202).json(await startGeneratedLessonDub());
 });
 
 adminDubbingRoutes.post("/resume", requireDubbing, startLimit, async (_req, res) => {

@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { dubbingExports, resumeLessonDub, startLessonDub, validateLessonAudio } from "../services/lessonDubbing.service.js";
+import {
+    dubbingExports, generateLessonIntroAudio, LESSON_INTRO_TEXT, resumeLessonDub, startLessonDub, validateLessonAudio
+} from "../services/lessonDubbing.service.js";
 
 test("dubbing export selection excludes stale, unfinished and unrelated assets", () => {
     const entry = { target_language: "hi-IN", export_type: "audio", status: "completed", download_url: "https://storage.example/audio.wav" };
@@ -58,4 +60,37 @@ test("resuming a dub only starts the existing job when the provider says it has 
         assert.deepEqual(requested, expected);
         assert.equal(result.status, "processing");
     }
+});
+
+const validWav = (rate = 16000, seconds = 1) => {
+    const payload = rate * seconds * 2;
+    const bytes = Buffer.alloc(44 + payload);
+    bytes.write("RIFF", 0);
+    bytes.write("WAVEfmt ", 8);
+    bytes.writeUInt32LE(16, 16);
+    bytes.writeUInt16LE(1, 20);
+    bytes.writeUInt16LE(1, 22);
+    bytes.writeUInt32LE(rate, 24);
+    bytes.writeUInt32LE(rate * 2, 28);
+    bytes.writeUInt16LE(2, 32);
+    bytes.writeUInt16LE(16, 34);
+    bytes.write("data", 36);
+    bytes.writeUInt32LE(payload, 40);
+    return bytes;
+};
+
+test("generated intro audio is synthesized in English and validated as WAV", async () => {
+    const calls = [];
+    const bytes = await generateLessonIntroAudio(async (text, language) => {
+        calls.push([text, language]);
+        return validWav().toString("base64");
+    });
+    assert.deepEqual(calls, [[LESSON_INTRO_TEXT, "en-IN"]]);
+    assert.equal(bytes.length, 44 + 32000);
+});
+
+test("generated intro audio rejects non-WAV synthesis output", async () => {
+    await assert.rejects(
+        generateLessonIntroAudio(async () => Buffer.from("not a wave").toString("base64")),
+        { statusCode: 400 });
 });

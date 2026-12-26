@@ -16,7 +16,7 @@ export function LessonDubTab() {
   const state = updated ?? current.data;
   const canUpload = state?.status === "not_started" || state?.status === "submit_failed";
 
-  async function run(action: "start" | "resume" | "check" | "publish") {
+  async function run(action: "start" | "generate" | "resume" | "check" | "publish") {
     setBusy(true);
     setError(null);
     try {
@@ -26,6 +26,7 @@ export function LessonDubTab() {
         await lessonDubApi.start(audio);
         setClip(null);
       }
+      if (action === "generate") await lessonDubApi.generate();
       if (action === "resume") await lessonDubApi.resume();
       setUpdated(await (action === "publish" ? lessonDubApi.publish() : lessonDubApi.status()));
     } catch (error) {
@@ -38,7 +39,10 @@ export function LessonDubTab() {
   return (
     <section className="max-w-2xl space-y-3 rounded-panel border border-line bg-surface p-5">
       <h2 className="text-lg font-extrabold">Abstraction and program structure</h2>
-      <p className="text-sm text-graphite">Dub one original English recording into Hindi and Tamil. This uses Sarvam credits.</p>
+      <p className="text-sm text-graphite">
+        Generate the lesson’s English intro with Bulbul and dub it into Hindi and Tamil, or upload your own original
+        recording instead. This uses Sarvam credits.
+      </p>
       {current.loading && !state && <p role="status">Loading the dubbing job…</p>}
       {current.error && !updated && <p role="alert">{current.error}</p>}
       {state && !state.enabled && <p>Lesson dubbing is off.</p>}
@@ -53,6 +57,8 @@ export function LessonDubTab() {
         )}
         {state.languages.length > 0 && <DubAudio topic={state.topic} languages={state.languages} preview />}
         <div className="flex flex-wrap gap-2">
+          {canUpload && <button type="button" className={btnPrimary} disabled={busy}
+            onClick={() => void run("generate")}>Generate English intro and dub it</button>}
           {canUpload && <button type="button" className={btnPrimary} disabled={!clip || busy}
             onClick={() => void run("start")}>Start dub</button>}
           {state.status === "resume_available" && <button type="button" className={btnPrimary} disabled={busy}

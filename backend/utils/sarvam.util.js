@@ -68,11 +68,14 @@ export const transcribeAudio = async (buffer, { mime, extension, language = null
     return { text: String(data.transcript || "").trim(), language: data.language_code || language };
 };
 
-export const synthesizeSpeech = async (text, language, fetchImpl = fetch) => {
+const synthesize = async (text, language, codec, fetchImpl) => {
     const data = await postJson("Voice output", "/text-to-speech", {
         model: "bulbul:v4-flash", text, language_code: language,
-        speaker: LANGUAGES[language].speaker, output_audio_codec: "mp3"
+        speaker: LANGUAGES[language].speaker, output_audio_codec: codec
     }, fetchImpl);
     if (!data.audios?.[0]) throw failed("Voice output", null, "no audio returned");
     return data.audios[0];
 };
+
+export const synthesizeSpeech = (text, language, fetchImpl = fetch) => synthesize(text, language, "mp3", fetchImpl);
+export const synthesizeSpeechWav = (text, language, fetchImpl = fetch) => synthesize(text, language, "wav", fetchImpl);

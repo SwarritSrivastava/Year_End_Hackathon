@@ -7,6 +7,7 @@ const clip = "/admin/lesson-dub";
 export const lessonDubApi = {
   status: () => request<DubStatus>(clip),
   start: (audio: string) => post<{ status: string }>(clip, { audio }),
+  generate: () => post<{ status: string }>(`${clip}/generate`),
   resume: () => post<{ status: string }>(`${clip}/resume`),
   publish: () => post<DubStatus>(`${clip}/publish`),
   available: (topic: string) => request<{ languages: string[] }>(`/lessons/dub/${encodeURIComponent(topic)}`),

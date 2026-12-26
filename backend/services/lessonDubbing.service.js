@@ -1,5 +1,7 @@
 import pool from "../config/db.js";
+import { ENGLISH } from "../utils/languages.util.js";
 import { sarvamRequest, submissionRejected } from "../utils/sarvamRequest.js";
+import { synthesizeSpeechWav } from "../utils/sarvam.util.js";
 
 export const DUB_TOPIC = "MOD_001_01";
 export const DUB_LANGUAGES = ["hi-IN", "ta-IN"];
@@ -98,6 +100,17 @@ export async function startLessonDub(bytes, query = queryPool, call = sarvamRequ
     }
     await query("UPDATE lesson_dubs SET status = 'processing' WHERE topic_id = $1", [DUB_TOPIC]);
     return { status: "processing", published: false };
+}
+
+export const LESSON_INTRO_TEXT =
+    "Abstraction means using something without knowing how it works inside. You can call a function like deposit, and it handles the details for you.";
+
+export async function generateLessonIntroAudio(synthesize = synthesizeSpeechWav) {
+    return validateLessonAudio(await synthesize(LESSON_INTRO_TEXT, ENGLISH));
+}
+
+export async function startGeneratedLessonDub(synthesize = synthesizeSpeechWav) {
+    return startLessonDub(await generateLessonIntroAudio(synthesize));
 }
 
 const getJob = async (query = queryPool) => (await query(
