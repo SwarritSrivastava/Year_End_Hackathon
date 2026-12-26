@@ -55,7 +55,8 @@ const health = async (name, check) => {
 
 router.get("/overview", wrap(async (req, res) => {
     const counts = (await pool.query(
-        `SELECT (SELECT count(*)::int FROM student_profiles) AS students,
+        `SELECT (SELECT count(*)::int FROM student_profiles p JOIN students s ON s.id = p.student_id
+                 WHERE s.demo_expires_at IS NULL) AS students,
                 (SELECT count(*)::int FROM student_profiles WHERE persona_id IS NOT NULL) AS demo_students,
                 (SELECT count(*)::int FROM student_events) AS evidence_events`)).rows[0];
     const llm = (await pool.query(
@@ -92,7 +93,8 @@ router.get("/students", wrap(async (req, res) => {
     const { rows } = await pool.query(
         `SELECT s.id, s.full_name, s.email, p.profile, p.updated_at, p.persona_id, p.extras,
                 (SELECT count(*)::int FROM student_events e WHERE e.student_id = s.id) AS events
-         FROM student_profiles p JOIN students s ON s.id = p.student_id ORDER BY s.full_name`);
+         FROM student_profiles p JOIN students s ON s.id = p.student_id
+         WHERE s.demo_expires_at IS NULL ORDER BY s.full_name`);
     const plans = new Map((await engine("/plans").catch(() => [])).map((p) => [p.student_id, p]));
     for (const r of rows.filter((x) => !plans.has(x.id))) {
         const v = await latestPlan(r.id).catch((e) => console.warn(`plan for ${r.id}: ${e.message}`));

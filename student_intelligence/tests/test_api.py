@@ -35,3 +35,17 @@ def test_errors(client):
     assert client.post("/plans/generate", json={"profile": {**PROFILE, "goal_id": "astronaut"}}).status_code == 422
     client.post("/plans/generate", json={"profile": PROFILE})
     assert client.get("/plans/S1/schedule", params={"days": 500}).status_code == 422
+
+
+def test_expired_sample_plan_is_removed_from_memory_and_disk(tmp_path):
+    app_client = TestClient(create_app(PathService(store_dir=tmp_path)))
+    sample = "9407dd14-7442-42c7-81ad-3c2c0511d775"
+    for student in (sample, "S1"):
+        assert app_client.post("/plans/generate", json={"profile": {**PROFILE, "student_id": student}}).status_code == 200
+
+    assert app_client.delete(f"/plans/{sample}").status_code == 200
+    assert app_client.delete(f"/plans/{sample}").status_code == 200
+    assert app_client.get(f"/plans/{sample}").status_code == 404
+    restarted = TestClient(create_app(PathService(store_dir=tmp_path)))
+    assert restarted.get(f"/plans/{sample}").status_code == 404
+    assert restarted.get("/plans/S1").status_code == 200

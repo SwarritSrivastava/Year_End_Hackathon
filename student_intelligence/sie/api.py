@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from datetime import date
 from typing import Literal, Optional
+from uuid import UUID
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -64,6 +65,11 @@ def create_app(service: PathService | None = None) -> FastAPI:
     @app.get("/plans/{sid}")
     def latest(sid: str):
         return svc.latest(sid)
+
+    @app.delete("/plans/{sid}")
+    def remove_plan(sid: UUID):
+        svc.remove(str(sid))
+        return {"ok": True}
 
     @app.get("/plans/{sid}/head")
     def head(sid: str):

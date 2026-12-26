@@ -5,6 +5,7 @@ import cookieParser from "cookie-parser";
 import pool from "./config/db.js";
 import appRoutes from "./router/app.routes.js";
 import { embedMissing } from "./services/lessonSearch.service.js";
+import { cleanExpiredDemoStudents } from "./services/student.service.js";
 import { setLlmCallLogger } from "./utils/llm.util.js";
 
 setLlmCallLogger((e) => pool.query(
@@ -39,4 +40,15 @@ app.listen(PORT, () => {
     embedMissing({ patient: true })
         .then((r) => r.needed && console.log(`lesson search: built ${r.built} of ${r.needed}${r.error ? ` (stopped: ${r.error})` : ""}`))
         .catch((e) => console.warn(`lesson search: not built (${e.message})`));
+    const cleanDemos = async () => {
+        try {
+            const failed = await cleanExpiredDemoStudents();
+            if (failed) console.warn(`Sample session cleanup will retry ${failed} accounts.`);
+        } catch (error) {
+            console.warn(`Sample session cleanup deferred: ${error.message}`);
+        } finally {
+            setTimeout(cleanDemos, 5 * 60 * 1000).unref();
+        }
+    };
+    void cleanDemos();
 });

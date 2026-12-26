@@ -1,5 +1,6 @@
+import { randomUUID } from "node:crypto";
 import pool from "../config/db.js";
-import { findGoal } from "./content.service.js";
+import { demoStudents, findGoal } from "./content.service.js";
 
 const ENGINE_URL = (process.env.SIE_URL || "http://sie:8001").replace(/\/+$/, "");
 const fail = (message, statusCode = 400, extra = {}) => Object.assign(new Error(message), { statusCode, ...extra });
@@ -31,6 +32,38 @@ export const cleanProfile = (studentId, profile) => ({
     student_id: studentId,
     ...Object.fromEntries(PROFILE_KEYS.filter((k) => profile[k] !== undefined).map((k) => [k, profile[k]]))
 });
+
+const queryPool = (...args) => pool.query(...args);
+
+export async function createDemoStudent(personaId, query = queryPool) {
+    const persona = demoStudents.find((student) => student.persona_id === personaId);
+    if (!persona) throw fail("That sample student no longer exists.", 404);
+    const id = randomUUID();
+    const { rows: [student] } = await query(
+        `WITH account AS (
+            INSERT INTO students (id, full_name, email, password_hash, demo_expires_at)
+            VALUES ($1::uuid, $2, $1::uuid::text || '@sample.manabi.local', '', now() + interval '12 hours')
+            RETURNING id, full_name, email, role, token_version
+         ), profile AS (
+            INSERT INTO student_profiles (student_id, profile, extras)
+            SELECT id, $3::jsonb, $4::jsonb FROM account
+         )
+         SELECT * FROM account`, [id, persona.name, JSON.stringify(cleanProfile(id, persona.profile)),
+            JSON.stringify({ name: persona.name, goal_text: persona.goal_text, plan_start: new Date().toISOString().slice(0, 10) })]);
+    return student;
+}
+
+export async function cleanExpiredDemoStudents(query = queryPool, callEngine = engine) {
+    const { rows } = await query(
+        `SELECT id FROM students WHERE demo_expires_at < now() - interval '1 hour'
+         AND role = 'student' ORDER BY demo_expires_at LIMIT 100`);
+    const results = await Promise.allSettled(rows.map(async ({ id }) => {
+        await callEngine(`/plans/${id}`, { method: "DELETE", timeoutMs: 5000 });
+        await query(
+            `DELETE FROM students WHERE id = $1 AND demo_expires_at < now() - interval '1 hour' AND role = 'student'`, [id]);
+    }));
+    return results.filter(({ status }) => status === "rejected").length;
+}
 
 export const getProfileRow = async (studentId) =>
     (await pool.query("SELECT * FROM student_profiles WHERE student_id = $1", [studentId])).rows[0] || null;

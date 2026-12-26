@@ -34,9 +34,9 @@ const authFrom = (cookieNames) => async (req, res, next) => {
                 SELECT
                     s.role,
                     s.token_version,
-                    EXISTS (
+                    (s.demo_expires_at IS NOT NULL OR EXISTS (
                         SELECT 1 FROM student_profiles p WHERE p.student_id = s.id AND p.persona_id IS NOT NULL
-                    ) AS demo,
+                    )) AS demo,
                     EXISTS (
                         SELECT 1
                         FROM revoked_tokens r
@@ -44,6 +44,7 @@ const authFrom = (cookieNames) => async (req, res, next) => {
                     ) AS revoked
                 FROM students s
                 WHERE s.id = $1
+                  AND (s.demo_expires_at IS NULL OR s.demo_expires_at > now())
             `,
             [decoded.id, decoded.jti]
         );

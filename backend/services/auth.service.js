@@ -10,13 +10,6 @@ const cleanEmail = (email) => String(email ?? "").trim().toLowerCase();
 export const findStudentByEmail = async (email) =>
     (await pool.query("SELECT * FROM students WHERE email = $1", [cleanEmail(email)])).rows[0] || null;
 
-export const findDemoStudent = async (personaId) =>
-    (await pool.query(
-        `SELECT s.id, s.full_name, s.email, s.role, s.token_version FROM students s
-         JOIN student_profiles p ON p.student_id = s.id WHERE p.persona_id = $1 AND s.role = 'student'`,
-        [personaId]
-    )).rows[0] || null;
-
 export const registerStudent = async ({ name, email, password }) => {
     const fullName = typeof name === "string" ? name.trim().slice(0, 150) : "";
     const address = cleanEmail(email);
@@ -39,7 +32,9 @@ export const loginStudent = async ({ email, password }) => {
         throw fail("Email and password are required.", 400);
     }
     const student = tooLong(password) ? null : await findStudentByEmail(email);
-    if (!student || !(await bcrypt.compare(password, student.password_hash))) throw fail("Invalid email or password.", 401);
+    if (!student || student.demo_expires_at || !(await bcrypt.compare(password, student.password_hash))) {
+        throw fail("Invalid email or password.", 401);
+    }
     return { token: signAccessToken(student), student };
 };
 
@@ -52,6 +47,8 @@ export const revokeSession = async (token) => {
         return;
     }
     await pool.query("DELETE FROM revoked_tokens WHERE expires_at < now()");
-    await pool.query("INSERT INTO revoked_tokens (jti, student_id, expires_at) VALUES ($1, $2, $3) ON CONFLICT (jti) DO NOTHING",
+    await pool.query(
+        `INSERT INTO revoked_tokens (jti, student_id, expires_at)
+         SELECT $1, id, $3 FROM students WHERE id = $2 ON CONFLICT (jti) DO NOTHING`,
         [session.jti, session.id, new Date(session.exp * 1000)]);
 };

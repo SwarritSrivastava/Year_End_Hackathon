@@ -15,6 +15,7 @@ const limiter = (limit, windowMs, keyGenerator, message) => rateLimit({
 export const perStudent = (limit, message) => limiter(limit, HOUR, (req) => String(req.user.id), message);
 
 export const wholeAppDaily = (limit, message) => limiter(limit, DAY, () => "app", message);
+export const demoLoginLimit = limiter(120, HOUR, undefined, "Too many sample sessions were opened. Try again in a little while.");
 
 const dailyLimit = Number(process.env.SARVAM_DAILY_LIMIT) || 500;
 

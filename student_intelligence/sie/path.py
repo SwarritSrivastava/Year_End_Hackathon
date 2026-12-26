@@ -375,10 +375,17 @@ class PathService:
                 "skills": skills, "tests": tests + sorted(rows.values(), key=lambda t: (t["date"], t["skill_id"]))}
 
     def student_ids(self) -> list[str]:
-        ids = set(self._data)
-        if self.store_dir:
-            ids |= {p.stem for p in self.store_dir.glob("*.json")}
-        return sorted(ids)
+        with self._lock:
+            ids = set(self._data)
+            if self.store_dir:
+                ids |= {p.stem for p in self.store_dir.glob("*.json")}
+            return sorted(ids)
+
+    def remove(self, sid: str) -> None:
+        with self._lock:
+            if self.store_dir:
+                self._file(sid).unlink(missing_ok=True)
+            self._data.pop(sid, None)
 
     def reset(self) -> int:
         with self._lock:
