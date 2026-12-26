@@ -77,7 +77,7 @@ English; the languages available in the optional live voice mode depend on the S
 | [**Mayura / Sarvam Translate**](https://docs.sarvam.ai/api/api-guides-tutorials/text-processing/overview) | Change the conversation language or choose **Translate note** on a saved note | [`translation.service.js`](backend/services/translation.service.js) |
 | [**Document AI**](https://docs.sarvam.ai/doc-ai/parse/overview) | On Today, import a PDF up to 1 MB and 8 pages, then review the extracted text before saving | [`documentImport.service.js`](backend/services/documentImport.service.js) |
 | [**Voice Agents**](https://docs.sarvam.ai/voice-agents/quickstart) | In Ask Manabi, choose **Start live tutor** after provisioning the voice agent | [`liveTutor.service.js`](backend/services/liveTutor.service.js) |
-| [**Content Studio**](https://docs.sarvam.ai/creative/api/dubbing/overview) | In Admin → Recordings, dub and review a clip. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
+| [**Content Studio**](https://docs.sarvam.ai/creative/api/dubbing/overview) | In Admin → Recordings, generate the lesson’s English intro with Bulbul (or upload your own clip), dub and review it. After publishing, open the **Abstraction and program structure** lesson for Hindi and Tamil audio and captions | [`lessonDubbing.service.js`](backend/services/lessonDubbing.service.js) |
 | [**Managed Agents**](https://docs.sarvam.ai/managed-agents/quickstart) | Plan → Week → **Draft my weekly review** turns your current plan and seven days of practice results into a read-only draft. | [`weeklyReview.service.js`](backend/services/weeklyReview.service.js) |
 
 **Live verification:** All eleven integrations in the table have been exercised against Sarvam's APIs. The recorded tutor
@@ -137,7 +137,8 @@ Browsers allow the microphone only on `localhost` or over https.
 Every integration is switched on by default (`.env.example` and Compose both default the flags to `1`); they use
 `SARVAM_API_KEY`. Set any flag to `0` in `.env` and run `docker compose up -d backend` to turn that flow off. Three
 flows still need their own setup from the table below: the live tutor and weekly review need deployed agents, and
-dubbing needs an admin password plus your own short recording to dub. Study notes and PDF imports require your own
+dubbing needs an admin password (the English intro clip can be generated with Bulbul, so no recording is required).
+Study notes and PDF imports require your own
 account; sample accounts are shared. Keep credentials in the ignored `.env` file.
 
 | Flag | Setup |
@@ -146,7 +147,7 @@ account; sample accounts are shared. Keep credentials in the ignored `.env` file
 | `SARVAM_DOCUMENT_AI_ENABLED` | Import a short study PDF in Today → Study notes. |
 | `SARVAM_REVIEW_QUESTIONS_ENABLED` | Generate review questions from a note or lesson. |
 | `SARVAM_PRISM_ENABLED` | Review an already-submitted short answer in Practice. It does not change the grade. |
-| `SARVAM_DUBBING_ENABLED` | Set `ADMIN_PASSWORD`. In Admin → Recordings, upload an original, single-speaker English PCM WAV (mono, 16-bit, 1–20 seconds). Check status, preview the audio and captions, then publish. |
+| `SARVAM_DUBBING_ENABLED` | Set `ADMIN_PASSWORD`. In Admin → Recordings, choose **Generate English intro and dub it** (Bulbul synthesizes the English clip) or upload your own single-speaker English PCM WAV (mono, 16-bit, 1–20 seconds). Check status, preview the audio and captions, then publish. |
 | `SARVAM_LIVE_TUTOR_ENABLED` | Deploy the read-only [Samvaad web agent](https://docs.sarvam.ai/voice-agents/deploy/deploy-with-code) from [`agents/live-tutor-samvaad.md`](agents/live-tutor-samvaad.md) (3-minute cap, no write tools), then set `SARVAM_VOICE_API_KEY`, `SARVAM_VOICE_ORG_ID`, `SARVAM_VOICE_WORKSPACE_ID`, `SARVAM_VOICE_APP_ID`, and `SARVAM_VOICE_APP_VERSION`. |
 | `SARVAM_WEEKLY_REVIEW_ENABLED` | Deploy [`agents/weekly-review-managed-agent.md`](agents/weekly-review-managed-agent.md) as a [Managed Agent](https://docs.sarvam.ai/managed-agents/quickstart) with no connectors or write tools, then set `SARVAM_WEEKLY_REVIEW_AGENT_ID`. |
 
