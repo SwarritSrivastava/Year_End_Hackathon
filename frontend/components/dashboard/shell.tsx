@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ApiError, dashboardApi, type PlanHead } from "@/lib/api";
-import { getSession } from "@/lib/session";
+import { clearSession, getSession } from "@/lib/session";
 import { useAsync } from "@/lib/use-async";
 import { Wordmark } from "@/components/brand/logo-mark";
 import { ErrorNote } from "@/components/ui/states";
@@ -14,7 +14,7 @@ import { BuddyPanel } from "./buddy-panel";
 import { pct, triggerLabel } from "./format";
 
 const NAV = [
-  { href: "/dashboard/today", label: "Today", Icon: TodayIcon, also: ["/dashboard/practice"] },
+  { href: "/dashboard/today", label: "Today", Icon: TodayIcon, also: ["/dashboard/practice", "/dashboard/coaching"] },
   { href: "/dashboard/plan", label: "Plan", Icon: PlanIcon, also: [] as string[] },
   { href: "/dashboard/progress", label: "Progress", Icon: ProgressIcon, also: [] as string[] },
   { href: "/dashboard/goal", label: "Goal", Icon: GoalIcon, also: [] as string[] },
@@ -52,6 +52,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         return null;
       }
       if (e instanceof ApiError && e.status === 401) {
+        clearSession();
         router.replace("/login");
         return null;
       }

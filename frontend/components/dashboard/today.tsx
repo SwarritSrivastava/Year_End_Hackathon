@@ -120,6 +120,15 @@ function TodayView({
         <div className="min-w-0">
           {isToday && <DiagnosticBanner studentId={studentId} />}
           <Hero day={day} days={stripDays} byDate={byDate} selected={date} today={today} onPick={onPick} done={checks.done} restDay={restDay} />
+          {isToday && (
+            <Link href="/dashboard/coaching" className="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line border-l-4 border-l-accent bg-surface px-4 py-3 hover:border-accent focus-visible:outline-accent">
+              <span>
+                <span className="block font-bold">Two names, one list?</span>
+                <span className="text-sm text-graphite">Try a Python question and get coaching in English, Hindi or Tamil.</span>
+              </span>
+              <span className="font-bold text-accent-strong">Guided practice <span aria-hidden>→</span></span>
+            </Link>
+          )}
 
           {checks.error && (
             <div className="mt-4">

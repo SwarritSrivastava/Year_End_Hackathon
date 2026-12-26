@@ -20,7 +20,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [sharedAccount, setSharedAccount] = useState(false);
+  const [sampleAccount, setSampleAccount] = useState(false);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
 
@@ -35,7 +35,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
       setCanGenerate(review_questions);
     }, (error: unknown) => {
       if (!active) return;
-      if (error instanceof ApiError && error.status === 403) setSharedAccount(true);
+      if (error instanceof ApiError && error.status === 403) setSampleAccount(true);
       else setError("Saved notes couldn’t be loaded. Your draft can still be edited.");
     });
     return () => { active = false; };
@@ -80,10 +80,10 @@ export function StudyNotes({ studentId }: { studentId: string }) {
       <div className="border-l-2 border-accent pl-3">
         <h2 id="study-notes-heading" className="font-extrabold">Study notes</h2>
         <p className="text-sm text-graphite">
-          {sharedAccount ? "Sample accounts are shared. Sign in to your own account to save notes." : "Capture one idea you want to remember."}
+          {sampleAccount ? "Sample sessions are temporary. Sign in to your own account to save notes." : "Capture one idea you want to remember."}
         </p>
       </div>
-      {!sharedAccount && <form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); void save(); }}>
+      {!sampleAccount && <form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); void save(); }}>
         <label htmlFor="study-note-language" className="block text-sm font-bold">Note language</label>
         <select id="study-note-language" value={language} onChange={(event) => {
           if (isLanguage(event.target.value)) setLanguage(event.target.value);

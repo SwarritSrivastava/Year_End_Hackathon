@@ -13,7 +13,7 @@ const importStatusLimit = perStudent(150, "Check your PDF status again in a few 
 const translateLimit = perStudent(8, "You've reached the hourly note translation limit.");
 
 router.use(requireAuth, (req, res, next) => {
-    if (req.user.demo) return res.status(403).json({ message: "Sample accounts are shared. Sign in to your own account to save notes." });
+    if (req.user.demo) return res.status(403).json({ message: "Sample sessions are temporary. Sign in to your own account to save notes." });
     next();
 });
 
