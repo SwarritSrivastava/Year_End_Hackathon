@@ -32,9 +32,9 @@ export function SignupScreen() {
         />
       ) : (
         <>
-          <h2 id="signup-heading" className="text-[1.75rem] leading-tight font-extrabold tracking-tight">
+          <h1 id="signup-heading" className="text-display-sm">
             Create your account
-          </h2>
+          </h1>
           <p className="mt-2 text-graphite">Takes a minute. After this we&apos;ll set up your plan together.</p>
           <SignupForm onSignedUp={onSignedUp} />
         </>

@@ -33,9 +33,9 @@ export function LoginScreen() {
         />
       ) : (
         <>
-          <h2 id="signin-heading" className="text-[1.75rem] leading-tight font-extrabold tracking-tight">
+          <h1 id="signin-heading" className="text-display-sm">
             Sign in
-          </h2>
+          </h1>
           <p className="mt-1.5 text-[0.9375rem] text-graphite">Your plan and progress are where you left them.</p>
           <DemoStudents onSignedIn={(s, guidedPractice) => onSignedIn(s, s.name || "the sample student", false, true, guidedPractice)} />
           <LoginForm onSignedIn={onSignedIn} />

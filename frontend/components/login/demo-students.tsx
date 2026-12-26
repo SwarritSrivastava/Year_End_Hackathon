@@ -22,11 +22,11 @@ export function DemoStudents({ onSignedIn }: { onSignedIn: (s: AuthResponse, gui
   }
 
   return (
-    <section aria-labelledby="demo-heading" className="mb-10 border-b border-rule pb-8">
-      <h2 id="demo-heading" className="font-bold">
+    <section id="sample-students" aria-labelledby="demo-heading" className="mt-6 scroll-mt-6 border-b border-line pb-8">
+      <h2 id="demo-heading" className="text-headline-sm">
         Reviewing Manabi? Start with a sample student
       </h2>
-      <p className="mt-1 text-[0.9375rem] text-graphite">
+      <p className="mt-1 text-body-sm text-graphite">
         Start a fresh sample session without signing up. Choose Kavya for a guided Python exercise, or open another student’s plan.
       </p>
       <div className="mt-3 space-y-2">
@@ -40,13 +40,13 @@ export function DemoStudents({ onSignedIn }: { onSignedIn: (s: AuthResponse, gui
             type="button"
             disabled={busy !== null}
             onClick={() => pick(p.persona_id)}
-            className="flex w-full items-center justify-between gap-3 rounded-field border border-rule bg-surface px-4 py-3 text-left hover:border-graphite disabled:opacity-60"
+            className="flex w-full items-center justify-between gap-3 rounded-panel border border-line bg-chalk px-4 py-3 text-left hover:bg-panel disabled:opacity-60"
           >
             <span>
-              <span className="block font-bold">{p.title}</span>
-              <span className="text-[0.9375rem] text-graphite">{p.subtitle}</span>
+              <span className="block text-label-lg">{p.title}</span>
+              <span className="text-body-sm text-graphite">{p.subtitle}</span>
             </span>
-            <span className="shrink-0 text-[0.9375rem] font-bold text-accent">
+            <span className="shrink-0 rounded-full bg-sage-container px-3 py-1.5 text-label-sm text-on-sage">
               {busy === p.persona_id ? "Opening…" : p.persona_id === "demo_software" ? "Try it" : "Open"}
             </span>
           </button>
