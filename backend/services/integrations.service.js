@@ -2,7 +2,7 @@ const on = (env, name) => env[name] === "1";
 const has = (env, name) => Boolean(env[name]?.trim());
 const idOk = (v) => /^[\w-]{1,100}$/.test(v || "");
 
-export function integrationStatus(env = process.env) {
+export function integrationStatus(env = process.env, { dubPublished = false } = {}) {
     const key = has(env, "SARVAM_API_KEY");
     const core = (id, name, purpose, where) => ({
         id, name, purpose, where,
@@ -35,7 +35,8 @@ export function integrationStatus(env = process.env) {
             voiceReady,
             "Deploy agents/live-tutor-samvaad.md, then set SARVAM_LIVE_TUTOR_ENABLED=1, SARVAM_VOICE_API_KEY, SARVAM_VOICE_ORG_ID, SARVAM_VOICE_WORKSPACE_ID, SARVAM_VOICE_APP_ID and SARVAM_VOICE_APP_VERSION."),
         optional("content-studio", "Content Studio", "Dubbed lesson audio and captions in Hindi and Tamil", "Abstraction lesson → Listen",
-            on(env, "SARVAM_DUBBING_ENABLED") && key, "Set SARVAM_DUBBING_ENABLED=1, SARVAM_API_KEY and ADMIN_PASSWORD, then publish a dub in Admin → Recordings."),
+            on(env, "SARVAM_DUBBING_ENABLED") && key && dubPublished,
+            "Set SARVAM_DUBBING_ENABLED=1, SARVAM_API_KEY and ADMIN_PASSWORD, then generate or upload a clip in Admin → Recordings and Publish it."),
         optional("managed-agents", "Managed Agents", "Weekly review draft (read-only; never changes your plan)", "Plan → Week → Draft my weekly review",
             on(env, "SARVAM_WEEKLY_REVIEW_ENABLED") && key && has(env, "SARVAM_WEEKLY_REVIEW_AGENT_ID"),
             "Deploy agents/weekly-review-managed-agent.md, then set SARVAM_WEEKLY_REVIEW_ENABLED=1, SARVAM_API_KEY and SARVAM_WEEKLY_REVIEW_AGENT_ID."),

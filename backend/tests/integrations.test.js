@@ -47,6 +47,12 @@ test("agent flows are ready only with an enabled flag and complete config", () =
     assert.equal(items["voice-agents"].status, "ready");
 });
 
+test("content studio is ready only when a dub is published", () => {
+    const env = { SARVAM_API_KEY: "k", SARVAM_DUBBING_ENABLED: "1" };
+    assert.equal(byId(integrationStatus(env))["content-studio"].status, "setup");
+    assert.equal(byId(integrationStatus(env, { dubPublished: true }))["content-studio"].status, "ready");
+});
+
 test("status output never contains secret values", () => {
     const status = integrationStatus({
         SARVAM_API_KEY: "super-secret-key",
