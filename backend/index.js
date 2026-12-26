@@ -14,6 +14,7 @@ setLlmCallLogger((e) => pool.query(
     [e.purpose, e.studentId, e.model, e.ok, e.latencyMs, e.promptTokens, e.completionTokens, e.error]));
 
 const app = express();
+if (process.env.TRUST_PROXY === "1") app.set("trust proxy", 1);
 app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
 app.use("/api/app", appRoutes);
