@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import { studyNotesApi, type StudyNote } from "@/lib/api/study-notes";
 import { ApiError } from "@/lib/api";
-import { LANGUAGES, htmlLang, isLanguage, type LanguageCode } from "@/lib/languages";
+import { LANGUAGES, htmlLang, languageOption, isLanguage, type LanguageCode } from "@/lib/languages";
+import { pillDark, pillPanel } from "@/components/studio/styles";
 import { ListenButton } from "./listen-button";
 import { VoiceInput } from "./voice-input";
 import { StudyNoteImport } from "./study-note-import";
@@ -20,6 +21,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [justSaved, setJustSaved] = useState(false);
   const [sampleAccount, setSampleAccount] = useState(false);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
@@ -63,11 +65,12 @@ export function StudyNotes({ studentId }: { studentId: string }) {
     setSaving(true);
     setError(null);
     setNotice(null);
+    setJustSaved(false);
     try {
       const note = await studyNotesApi.save(draft, language);
       setNotes((saved) => [note, ...(saved ?? [])]);
       setDraft((current) => current === draft ? "" : current);
-      setNotice("Note saved.");
+      setJustSaved(true);
     } catch (error) {
       setError(error instanceof Error ? error.message : "The note couldn’t be saved. Your draft is still here.");
     } finally {
@@ -76,26 +79,28 @@ export function StudyNotes({ studentId }: { studentId: string }) {
   }
 
   return (
-    <section aria-labelledby="study-notes-heading" className="rounded-panel border border-line bg-surface p-4 sm:p-5">
-      <div className="border-l-2 border-accent pl-3">
-        <h2 id="study-notes-heading" className="font-extrabold">Study notes</h2>
-        <p className="text-sm text-graphite">
-          {sampleAccount ? "Sample sessions are temporary. Sign in to your own account to save notes." : "Capture one idea you want to remember."}
-        </p>
+    <section aria-labelledby="study-notes-heading" className="flex flex-col gap-2 rounded-panel border border-line bg-surface p-4">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="study-notes-heading" className="text-headline-sm">Study notes</h2>
+        {draft.trim() ? <span className="rounded-full bg-panel px-2 py-1 text-label-sm text-graphite">Not saved yet</span>
+          : justSaved && <span role="status" className="rounded-full bg-success-container px-2 py-1 text-label-sm text-on-success">Saved</span>}
       </div>
-      {!sampleAccount && <form className="mt-4 space-y-3" onSubmit={(event) => { event.preventDefault(); void save(); }}>
-        <label htmlFor="study-note-language" className="block text-sm font-bold">Note language</label>
-        <select id="study-note-language" value={language} onChange={(event) => {
-          if (isLanguage(event.target.value)) setLanguage(event.target.value);
-        }} className="min-h-10 max-w-full rounded-field border border-rule bg-surface px-2">
-          {LANGUAGES.map(({ code, label }) => <option key={code} value={code} lang={htmlLang(code)}>{label}</option>)}
-        </select>
+      {sampleAccount && <p className="text-body-sm text-graphite">Sample sessions are temporary. Sign in to your own account to save notes.</p>}
+      {!sampleAccount && <form className="flex flex-col gap-2" onSubmit={(event) => { event.preventDefault(); void save(); }}>
         <label htmlFor="study-note-draft" className="sr-only">Study note draft</label>
         <textarea id="study-note-draft" lang={htmlLang(language)} dir="auto" value={draft} onChange={(event) => setDraft(event.target.value)}
           maxLength={8000} rows={5} placeholder="Write a takeaway or a question to revisit."
-          className="block w-full rounded-field border border-rule bg-surface p-3 text-sm" />
+          className="block w-full rounded-field border border-line bg-chalk p-2 text-body-sm max-sm:text-base focus:border-ink focus:ring-2 focus:ring-ink/20 focus:outline-none focus-visible:outline-none" />
+        <div className="flex items-center gap-2">
+          <label htmlFor="study-note-language" className="shrink-0 text-label-sm text-graphite">Note language</label>
+          <select id="study-note-language" value={language} onChange={(event) => {
+            if (isLanguage(event.target.value)) setLanguage(event.target.value);
+          }} className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-surface px-3 text-label">
+            {LANGUAGES.map((l) => <option key={l.code} value={l.code} lang={htmlLang(l.code)}>{languageOption(l)}</option>)}
+          </select>
+        </div>
         <div className="flex flex-wrap items-center gap-2">
-          {canDictate && <VoiceInput studentId={studentId} language={language} disabled={saving} label="Record a study note"
+          {canDictate && <VoiceInput studentId={studentId} language={language} disabled={saving} label="Record"
             onTranscribe={async (input) => {
               setNotice(null);
               const result = await studyNotesApi.dictate(input);
@@ -108,7 +113,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
             }}
             onError={setError} />}
           <button type="submit" disabled={saving || !draft.trim()}
-            className="min-h-11 rounded-field bg-accent px-3 text-sm font-bold text-white hover:bg-accent-strong disabled:opacity-50">
+            className={pillDark}>
             {saving ? "Saving…" : "Save note"}
           </button>
         </div>
@@ -118,12 +123,12 @@ export function StudyNotes({ studentId }: { studentId: string }) {
         setDraft((current) => [current, text].filter(Boolean).join("\n\n").slice(0, 8000));
         setNotice("Review the extracted text before saving.");
       }} />}
-      {notice && <p role="status" className="mt-2 text-sm text-graphite">{notice}</p>}
-      {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}
+      {notice && <p role="status" className="text-body-sm text-graphite">{notice}</p>}
+      {error && <p role="alert" className="text-body-sm text-danger">{error}</p>}
       {!!notes?.length && (
-        <ul aria-label="Saved study notes" className="mt-4 divide-y divide-line border-t border-line">
+        <ul aria-label="Saved study notes" className="mt-2 divide-y divide-line border-t border-line">
           {notes.map((note) => (
-            <li key={note.id} className="py-3 text-sm">
+            <li key={note.id} className="py-3 text-body-sm">
               <p dir="auto" lang={htmlLang(note.language)} className="break-words whitespace-pre-wrap">{note.text}</p>
               <ListenButton studentId={studentId} text={note.text} language={note.language} />
               <StudyNoteTranslation note={note} />
@@ -134,7 +139,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
       )}
       {nextCursor && (
         <button type="button" disabled={loadingOlder} onClick={() => void loadOlder()}
-          className="mt-3 min-h-9 rounded-field border border-rule px-3 text-sm font-bold hover:border-ink disabled:opacity-50">
+          className={pillPanel}>
           {loadingOlder ? "Loading older notes…" : "Load older notes"}
         </button>
       )}
