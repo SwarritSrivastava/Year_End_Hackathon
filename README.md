@@ -16,7 +16,7 @@ voice tutor that understands their language with an adaptive plan that changes a
 |---|---|
 | Public GitHub repository | [Manabi source](https://github.com/SwarritSrivastava/Year_End_Hackathon) |
 | Working app | [Local setup](#run-it); public live link pending |
-| Demo video | Public recording pending; use the [reviewer walkthrough](#reviewer-walkthrough) to try the app |
+| Demo video | [Watch the demo](#demo-video) |
 | Sarvam products | [Product checklist, app entry points and code](#how-it-uses-sarvam) |
 | Indian languages | [Ten supported languages](#what-it-does) |
 | Reproducible setup | [Docker, credentials and optional integrations](#run-it) |
@@ -28,6 +28,10 @@ and the products actually used; add the live and demo URLs when available. Share
 [official form](https://tally.so/r/EqK2bo). The leaderboard counts for 10% of the final score; judges review the full
 submission for the other 90%. See [Sarvam's scoring criteria](https://www.sarvam.ai/year-end-hackathon#points)
 and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
+
+### Demo video
+
+https://github.com/user-attachments/assets/751e4fa9-97d6-46e6-855e-47ad10e3149d
 
 ### Reviewer walkthrough
 
