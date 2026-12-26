@@ -1,14 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { coachingApi, type CoachingExplanation, type CoachingFollowUp, type CoachingGrade, type CoachingLanguage, type CoachingQuestion } from "@/lib/api/coaching";
 import { ApiError } from "@/lib/api";
 import { LANGUAGES, loadLanguage } from "@/lib/languages";
+import { clearSession, getSession } from "@/lib/session";
 import { useAsync } from "@/lib/use-async";
 import { ErrorNote } from "@/components/ui/states";
 import { BuddyMarkdown } from "./buddy-markdown";
-import { useDashboard, useScreenContext } from "./context";
 import { ListenButton } from "./listen-button";
 import { PageHeader, PageSkeleton } from "./page-bits";
 
@@ -109,8 +110,23 @@ async function withEnglishFallback<T>(run: () => Promise<T>, fallback: () => Pro
 }
 
 export function CoachingScreen() {
-  const { studentId } = useDashboard();
-  const starter = useAsync(coachingApi.starter, []);
+  const router = useRouter();
+  function returnIfExpired(cause: unknown) {
+    if (!(cause instanceof ApiError) || cause.status !== 401) return false;
+    clearSession();
+    router.replace("/login");
+    return true;
+  }
+
+  const starter = useAsync(async () => {
+    try {
+      const question = await coachingApi.starter();
+      return { question, studentId: getSession()?.student_id ?? "" };
+    } catch (cause) {
+      if (returnIfExpired(cause)) return null;
+      throw cause;
+    }
+  }, [router]);
   const [step, setStep] = useState<Step>({ kind: "starter" });
   const [language, setLanguage] = useState<CoachingLanguage>("en-IN");
   const [busy, setBusy] = useState(false);
@@ -122,7 +138,6 @@ export function CoachingScreen() {
     if (isCoachingLanguage(preferred)) setLanguage(preferred);
   }, []);
   useEffect(() => heading.current?.focus(), [step.kind]);
-  useScreenContext({ screen: "guided practice on Python lists", facts: "This is ungraded coaching. Offer hints and explain list copying and sorting when asked.", suggestions: [] });
 
   async function advance(load: () => Promise<Step>) {
     if (busy) return;
@@ -131,7 +146,7 @@ export function CoachingScreen() {
     try {
       setStep(await load());
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not open the next step. Try again.");
+      if (!returnIfExpired(cause)) setError(cause instanceof Error ? cause.message : "Could not open the next step. Try again.");
     } finally {
       setBusy(false);
     }
@@ -159,14 +174,14 @@ export function CoachingScreen() {
             {languages.map(({ code, label }) => <option key={code} value={code} lang={code}>{label}</option>)}
           </select>
         </label>
-        <Quiz question={starter.data} language="en-IN" busy={busy} action="Show me why" onAnswer={(choice) => void advance(async () => ({
+        <Quiz question={starter.data.question} language="en-IN" busy={busy} action="Show me why" onAnswer={(choice) => void advance(async () => ({
           kind: "explain", choice,
           explanation: await withEnglishFallback(() => coachingApi.explain(choice, language), () => coachingApi.explain(choice, "en-IN")),
         }))} />
       </>
     );
   } else if (step.kind === "explain") {
-    content = <Explanation value={step.explanation} studentId={studentId} busy={busy} onContinue={(answer) => void advance(async () => ({
+    content = <Explanation value={step.explanation} studentId={starter.data.studentId} busy={busy} onContinue={(answer) => void advance(async () => ({
       kind: "practice",
       followUp: await withEnglishFallback(
         () => coachingApi.followUp(step.choice, step.explanation.language, answer),

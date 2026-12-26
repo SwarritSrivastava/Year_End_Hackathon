@@ -14,7 +14,7 @@ import { BuddyPanel } from "./buddy-panel";
 import { pct, triggerLabel } from "./format";
 
 const NAV = [
-  { href: "/dashboard/today", label: "Today", Icon: TodayIcon, also: ["/dashboard/practice", "/dashboard/coaching"] },
+  { href: "/dashboard/today", label: "Today", Icon: TodayIcon, also: ["/dashboard/practice"] },
   { href: "/dashboard/plan", label: "Plan", Icon: PlanIcon, also: [] as string[] },
   { href: "/dashboard/progress", label: "Progress", Icon: ProgressIcon, also: [] as string[] },
   { href: "/dashboard/goal", label: "Goal", Icon: GoalIcon, also: [] as string[] },
