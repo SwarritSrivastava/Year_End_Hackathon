@@ -132,11 +132,13 @@ Manabi. The existing data volumes are reused. For a fresh, isolated installation
 
 Browsers allow the microphone only on `localhost` or over https.
 
-### Enable the additional Sarvam flows
+### Sarvam flows are on by default
 
-Set each desired flag to `1` in `.env` and run `docker compose up -d backend` to apply the settings. The existing chat, lesson search, voice and translation
-paths use `SARVAM_API_KEY`. The new switches are off by default. Study notes and PDF imports require your own account;
-sample accounts are shared. Keep credentials in the ignored `.env` file.
+Every integration is switched on by default (`.env.example` and Compose both default the flags to `1`); they use
+`SARVAM_API_KEY`. Set any flag to `0` in `.env` and run `docker compose up -d backend` to turn that flow off. Three
+flows still need their own setup from the table below: the live tutor and weekly review need deployed agents, and
+dubbing needs an admin password plus your own short recording to dub. Study notes and PDF imports require your own
+account; sample accounts are shared. Keep credentials in the ignored `.env` file.
 
 | Flag | Setup |
 |---|---|
