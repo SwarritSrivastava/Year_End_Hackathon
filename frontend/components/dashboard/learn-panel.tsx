@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadLearn, pickTopic, type LearnTask, type LearnTopic } from "@/lib/content/learn";
+import { loadLearn, type LearnTask, type LearnTopic } from "@/lib/content/learn";
+import { pickTopic } from "@/lib/content/lesson-topics";
 import { useDashboard } from "./context";
 import { ReviewQuestions } from "./review-questions";
 import { DubbedLesson } from "./dubbed-lesson";
@@ -31,10 +32,12 @@ function useMarks(key: string) {
 export function LearnPanel({
   skillId,
   topicId,
+  taskTitle,
   done = false,
 }: {
   skillId: string;
   topicId?: string | null;
+  taskTitle: string;
   done?: boolean;
 }) {
   const [topic, setTopic] = useState<LearnTopic | null>(null);
@@ -45,17 +48,18 @@ export function LearnPanel({
     let alive = true;
     loadLearn().then((d) => {
       if (!alive) return;
-      setTopic(pickTopic(d.topics[skillId], topicId));
-      setTasks(topicId ? (d.tasks[skillId] ?? []) : []);
+      const lesson = pickTopic(d.topics[skillId], topicId, taskTitle);
+      setTopic(lesson);
+      setTasks(topicId || lesson ? (d.tasks[skillId] ?? []) : []);
     }, () => {});
     return () => {
       alive = false;
     };
-  }, [skillId, topicId]);
+  }, [skillId, topicId, taskTitle]);
 
   if (!topic && tasks.length === 0) return null;
   if (done && !topic) return null;
-  const label = topic ? (done ? "Start practice" : `Learn: ${topic.title}`) : `Written task: ${tasks[0].title}`;
+  const label = topic ? (done ? "Review lesson" : `Learn: ${topic.title}`) : `Written task: ${tasks[0].title}`;
 
   const panel = (
     <div className="mt-2">
@@ -69,7 +73,7 @@ export function LearnPanel({
       </button>
       {open && (
         <div className="mt-3 space-y-5 rounded-field border border-rule bg-surface p-4">
-          {topic && <TopicBody key={topic.topic_id} topic={topic} />}
+          {topic && <LessonContent key={topic.topic_id} topic={topic} />}
           {tasks.map((t) => (
             <TaskBody key={t.id} task={t} />
           ))}
@@ -81,18 +85,20 @@ export function LearnPanel({
   return (
     <div className="mt-3 rounded-field border border-line bg-chalk px-3 py-2.5">
       <p className="text-[0.9375rem]">
-        <b>Practice:</b> 6 questions, about 10 min
+        <b>Self-check:</b> {topic?.questions.length} questions
       </p>
       {panel}
     </div>
   );
 }
 
-function TopicBody({ topic }: { topic: LearnTopic }) {
+export function LessonContent({ topic, standalone = false }: { topic: LearnTopic; standalone?: boolean }) {
   const { studentId } = useDashboard();
   const { marks, set } = useMarks(`learn:${studentId}:${topic.topic_id}`);
   const got = topic.questions.filter((q) => marks[q.id] === "got").length;
   const marked = topic.questions.filter((q) => marks[q.id]).length;
+  const Title = standalone ? "h1" : "h3";
+  const PracticeTitle = standalone ? "h2" : "h4";
 
   return (
     <div className="space-y-4">
@@ -100,7 +106,8 @@ function TopicBody({ topic }: { topic: LearnTopic }) {
         <p className="text-[0.875rem] text-graphite">
           About {topic.minutes} min
         </p>
-        <h3 className="text-lg font-extrabold">{topic.title}</h3>
+        <Title className={standalone ? "text-[2rem] leading-tight font-extrabold" : "text-lg font-extrabold"}>{topic.title}</Title>
+        <p className="mt-2 font-bold">{topic.objective}</p>
         <p className="mt-2">{topic.explanation}</p>
       </div>
       <DubbedLesson topic={topic.topic_id} />
@@ -135,8 +142,8 @@ function TopicBody({ topic }: { topic: LearnTopic }) {
       )}
       <div>
         <div className="flex items-baseline justify-between gap-3 border-b border-rule pb-2">
-          <h4 className="font-extrabold">Practice · 6 questions</h4>
-          <p className="text-[0.9375rem] text-graphite">{marked ? `${got} of ${marked} right so far` : "Not graded"}</p>
+          <PracticeTitle className="font-extrabold">Self-check · {topic.questions.length} questions</PracticeTitle>
+          <p className="text-[0.9375rem] text-graphite">{marked ? `${got} of ${marked} marked “I got it”` : "Not graded"}</p>
         </div>
         <ol className="divide-y divide-rule">
           {topic.questions.map((q, i) => (

@@ -134,7 +134,7 @@ function TaskRow({ t, k, done: isDone, onToggle, kind }: { t: ScheduleTask; k: s
           </Link>
         )}
         {t.resources && t.resources.length > 0 && <ResourceLinks resources={t.resources} compact className="mt-2" />}
-        <LearnPanel skillId={t.skill_id} topicId={t.topic_id} done={isDone} />
+        <LearnPanel skillId={t.skill_id} topicId={t.topic_id} taskTitle={text} done={isDone} />
       </div>
     </li>
   );

@@ -24,6 +24,3 @@ export function loadLearn(): Promise<LearnData> {
   });
   return cache;
 }
-
-export const pickTopic = (topics: LearnTopic[] | undefined, topicId?: string | null): LearnTopic | null =>
-  (topicId && topics?.find((t) => t.topic_id === topicId)) || null;

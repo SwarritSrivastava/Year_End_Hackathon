@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ApiError, chatApi } from "@/lib/api";
 import type { BuddyActResult, BuddyMemory, BuddyPage, BuddyProposal, ChatSource } from "@/lib/api/dashboard-types";
@@ -379,7 +380,10 @@ export function BuddyPanel() {
                         <li key={`${src.type}-${src.id}`} className="rounded-field border border-rule px-2.5 py-1.5">
                           {src.type === "lesson" ? (
                             <span>
-                              <span className="font-bold">{src.title}</span>
+                              <Link href={`/dashboard/lesson?topic=${encodeURIComponent(src.id)}`}
+                                onClick={closeChat} className="font-bold text-accent underline underline-offset-4">
+                                {src.title}
+                              </Link>
                               {src.detail ? <span className="text-graphite">, {src.detail}</span> : null}
                               <span className="text-graphite"> (lesson)</span>
                             </span>
