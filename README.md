@@ -31,8 +31,9 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 
 ### Reviewer walkthrough
 
-0. **Fastest look (no account):** on the sign-in page, open a sample student under “Reviewing Manabi?”. You land on a
-   ready-made plan — use **Integrations** in the left menu to see which Sarvam features this server has ready.
+0. **Fastest look (no account):** choose **Kavya** on the sign-in page for a fresh sample session. Pick Hindi or Tamil,
+   then try answering the Python question. Read or listen to the explanation, explain it back, and see how Prism
+   changes the next practice question. This exercise does not affect mastery. The other sample students open their study plans.
 1. Create an account, pick **Software Developer**, and complete the starting assessment to get a study plan.
 2. Open **Ask Manabi**, pick Hindi or Tamil, and record a question about abstraction. Check the transcript,
    send it, then select **Listen** to hear the reply in that language. You can switch to any of the other listed languages.
@@ -139,7 +140,7 @@ Every integration is switched on by default (`.env.example` and Compose both def
 flows still need their own setup from the table below: the live tutor and weekly review need deployed agents, and
 dubbing needs an admin password (the English intro clip can be generated with Bulbul, so no recording is required).
 Study notes and PDF imports require your own
-account; sample accounts are shared. Keep credentials in the ignored `.env` file.
+account; sample sessions expire after 12 hours. Keep credentials in the ignored `.env` file.
 
 | Flag | Setup |
 |---|---|
