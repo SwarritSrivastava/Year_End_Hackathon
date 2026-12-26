@@ -2,6 +2,7 @@
 
 import { BrowserAudioInterface, ConversationAgent, InteractionType } from "@sarvam/voice-agents-sdk/browser";
 import { useEffect, useRef, useState } from "react";
+import { WaveSymbol } from "@/components/ui/symbols";
 import { request } from "@/lib/api/http";
 import { cancelableTutorAudio } from "@/lib/live-tutor-audio";
 
@@ -107,20 +108,19 @@ export function LiveTutor() {
 
   if (!deployment) return null;
   return (
-    <div className="shrink-0 border-t border-line px-4 pt-3 text-sm">
-      <div className="flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => {
-          const session = sessionRef.current;
-          if (session) end(session);
-          else void start();
-        }} className="min-h-9 rounded-field border border-rule px-3 font-bold hover:border-ink">
-          {state === "idle" ? "Start live tutor" : state === "connecting" ? "Cancel connection" : "End live tutoring"}
-        </button>
-        <span role="status" className="text-graphite">
-          {state === "idle" ? "Spoken practice · up to 3 min" : state === "connecting" ? "Connecting…" : "Microphone on"}
-        </span>
-      </div>
-      {error && <p role="alert" className="mt-1 text-danger">{error}</p>}
-    </div>
+    <>
+      <button type="button" onClick={() => {
+        const session = sessionRef.current;
+        if (session) end(session);
+        else void start();
+      }} className="inline-flex min-h-11 items-center gap-1 rounded-full bg-sage-container px-4 text-label-sm text-on-sage hover:bg-sage">
+        <WaveSymbol className="size-4" />
+        {state === "idle" ? "Start live tutor" : state === "connecting" ? "Cancel connection" : "End live tutoring"}
+      </button>
+      <span role="status" className="basis-full text-label-sm text-graphite empty:hidden">
+        {state === "idle" ? "" : state === "connecting" ? "Connecting to the live tutor…" : "Live tutor on. Your microphone is on, for up to 3 minutes."}
+      </span>
+      {error && <p role="alert" className="basis-full text-body-sm text-danger">{error}</p>}
+    </>
   );
 }

@@ -4,12 +4,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { chatApi } from "@/lib/api";
 import { isLanguage, type LanguageCode } from "@/lib/languages";
 import { readBase64 } from "@/lib/read-base64";
-import { MicIcon, StopIcon } from "@/components/ui/icons";
+import { MicSymbol, StopSymbol } from "@/components/ui/symbols";
 
 const MAX_SECONDS = 28;
 const TYPES = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
 
-type State = "idle" | "starting" | "recording" | "sending";
+export type VoiceState = "idle" | "starting" | "recording" | "sending";
 type Recording = { audio: string; mime: string; language: LanguageCode };
 
 const micProblem = (e: unknown) => {
@@ -27,7 +27,8 @@ export function VoiceInput({
   onText,
   onError,
   onTranscribe,
-  label = "Ask by voice",
+  label = "Speak",
+  onState,
 }: {
   studentId: string;
   language: LanguageCode;
@@ -36,12 +37,19 @@ export function VoiceInput({
   onError: (message: string | null) => void;
   onTranscribe?: (input: Recording) => Promise<{ text: string; language: string }>;
   label?: string;
+  onState?: (state: VoiceState, seconds: number) => void;
 }) {
-  const [state, setState] = useState<State>("idle");
+  const [state, setState] = useState<VoiceState>("idle");
   const [seconds, setSeconds] = useState(0);
   const recorder = useRef<MediaRecorder | null>(null);
   const stream = useRef<MediaStream | null>(null);
   const live = useRef(true);
+
+  const report = useRef(onState);
+  useEffect(() => {
+    report.current = onState;
+  });
+  useEffect(() => report.current?.(state, seconds), [state, seconds]);
 
   const release = useCallback(() => {
     stream.current?.getTracks().forEach((t) => t.stop());
@@ -125,23 +133,26 @@ export function VoiceInput({
       type="button"
       disabled={waiting || (disabled && !recording)}
       onClick={() => (recording ? recorder.current?.stop() : void start())}
-      aria-label={recording ? "Stop recording" : state === "sending" ? "Writing down what you said" : label}
-      title={recording ? "Stop recording" : label}
-      className={`flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-field border px-3 font-bold disabled:opacity-50 ${
-        recording ? "border-danger bg-danger-wash text-danger" : "border-rule hover:border-ink"
-      }`}
+      className={
+        "inline-flex min-h-11 shrink-0 items-center justify-center gap-1 rounded-full px-4 text-label disabled:opacity-60 " +
+        (recording ? "bg-danger-wash text-danger" : "bg-panel text-ink hover:bg-panel-hover")
+      }
     >
       {waiting ? (
-        <span aria-hidden className="size-5 animate-spin rounded-full border-2 border-line border-t-ink" />
+        <>
+          <span aria-hidden className="size-[18px] animate-spin rounded-full border-2 border-rule border-t-ink" />
+          {state === "sending" ? "Transcribing…" : "Starting…"}
+        </>
       ) : recording ? (
         <>
-          <StopIcon />
-          <span className="text-[0.8125rem] tabular-nums">{MAX_SECONDS - seconds}s</span>
+          <StopSymbol className="size-[18px]" />
+          Stop<span className="sr-only"> recording</span>
+          <span className="tabular-nums">({MAX_SECONDS - seconds}s left)</span>
         </>
       ) : (
         <>
-          <MicIcon />
-          {onTranscribe && <span>{label}</span>}
+          <MicSymbol className="size-[18px]" />
+          {label}
         </>
       )}
     </button>

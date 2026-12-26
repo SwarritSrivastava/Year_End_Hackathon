@@ -4,10 +4,11 @@ import { useEffect, useRef, useState } from "react";
 import { chatApi } from "@/lib/api";
 import type { LanguageCode } from "@/lib/languages";
 import { SpeakerIcon, StopIcon } from "@/components/ui/icons";
+import { StopSymbol, VolumeSymbol } from "@/components/ui/symbols";
 
 let stopCurrent: (() => void) | null = null;
 
-export function ListenButton({ studentId, text, language }: { studentId: string; text: string; language: LanguageCode }) {
+export function ListenButton({ studentId, text, language, pill = false }: { studentId: string; text: string; language: LanguageCode; pill?: boolean }) {
   const [state, setState] = useState<"idle" | "loading" | "playing">("idle");
   const [error, setError] = useState<string | null>(null);
   const player = useRef<HTMLAudioElement | null>(null);
@@ -69,13 +70,23 @@ export function ListenButton({ studentId, text, language }: { studentId: string;
   }
 
   return (
-    <div className="mt-2">
+    <div className={pill ? "" : "mt-2"}>
       <button
         type="button"
         onClick={() => (state === "idle" ? void listen() : stop())}
-        className="inline-flex h-8 items-center gap-1.5 rounded-field border border-line px-2.5 text-[0.8125rem] font-bold hover:border-ink"
+        className={
+          pill
+            ? "inline-flex min-h-10 items-center gap-1 rounded-full bg-sage-container px-4 text-label-sm text-on-sage hover:bg-sage"
+            : "inline-flex h-8 items-center gap-1.5 rounded-field border border-line px-2.5 text-[0.8125rem] font-bold hover:border-ink"
+        }
       >
-        {state === "idle" ? <SpeakerIcon className="size-4" /> : <StopIcon className="size-4" />}
+        {pill ? (
+          state === "idle" ? <VolumeSymbol className="size-4" /> : <StopSymbol className="size-4" />
+        ) : state === "idle" ? (
+          <SpeakerIcon className="size-4" />
+        ) : (
+          <StopIcon className="size-4" />
+        )}
         {state === "idle" ? "Listen" : state === "loading" ? "Preparing…" : "Stop"}
       </button>
       {error && (
