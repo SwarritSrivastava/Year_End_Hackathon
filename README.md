@@ -34,6 +34,7 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 1. Create an account, pick **Software Developer**, and complete the starting assessment to get a study plan.
 2. Open **Ask Manabi**, pick Hindi or Tamil, and record a question about abstraction. Check the transcript,
    send it, then select **Listen** to hear the reply in that language. You can switch to any of the other listed languages.
+   Open a cited lesson under **Based on** to read the source and try its self-checks.
 3. Open a recommended lesson and answer a Practice question. Check your feedback and progress. Manabi uses unseen
    questions to check mastery, and asks before applying a suggested schedule change.
 4. With the optional features enabled, open **Today → Study notes**. Dictate a note or import a short PDF,
@@ -45,7 +46,8 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 ## What it does
 
 - **Assess:** a short adaptive test finds what you know and where the gaps are.
-- **Plan:** you get an ordered skill path, basics first, with lessons, free resources and daily tasks.
+- **Plan:** you get an ordered skill path, basics first, with lessons, free resources and daily tasks. Every goal skill has
+  an in-app lesson, including probability and statistics, calculus, and linear algebra.
 - **Practise:** questions match the parts you haven't got yet, and topic tests update your path.
 - **Ask Manabi:** ask by voice or text. Answers use the app's own lessons and your plan.
 - **Prove it:** a skill counts as mastered only after a check on questions you haven't seen.
@@ -195,7 +197,7 @@ which is installed in the backend container.
 
 ```bash
 (cd backend && npm ci && npm test)
-(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs && node --test scripts/check-live-tutor-audio.mjs)
+(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs && node --test scripts/check-live-tutor-audio.mjs scripts/check-lesson-topics.mjs)
 (cd student_intelligence && uv run --no-project --with-requirements requirements.txt --with pytest pytest)
 ```
 
@@ -207,6 +209,5 @@ docker compose exec backend npm run eval
 
 ## Limits
 
-- Statistics, calculus and linear algebra have questions, topics and free resources, but no lessons yet.
 - The level each goal needs is our own estimate.
 - Translations have not been checked by native speakers.
