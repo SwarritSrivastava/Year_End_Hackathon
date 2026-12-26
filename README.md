@@ -31,6 +31,8 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 
 ### Reviewer walkthrough
 
+0. **Fastest look (no account):** on the sign-in page, open a sample student under “Reviewing Manabi?”. You land on a
+   ready-made plan — use **Integrations** in the left menu to see which Sarvam features this server has ready.
 1. Create an account, pick **Software Developer**, and complete the starting assessment to get a study plan.
 2. Open **Ask Manabi**, pick Hindi or Tamil, and record a question about abstraction. Check the transcript,
    send it, then select **Listen** to hear the reply in that language. You can switch to any of the other listed languages.
@@ -109,9 +111,12 @@ You need Docker with Compose v2 and a [Sarvam API key](https://dashboard.sarvam.
 ```bash
 git clone https://github.com/SwarritSrivastava/Year_End_Hackathon.git
 cd Year_End_Hackathon
-cp .env.example .env      # then set SARVAM_API_KEY in .env
-docker compose up
+./scripts/quickstart.sh   # creates .env if needed, builds, waits for the app, prints next steps
 ```
+
+Manual equivalent: `cp .env.example .env` (then set `SARVAM_API_KEY` in `.env`), then `docker compose up`.
+Check your setup any time with `node scripts/doctor.mjs` — it reports which Sarvam integrations are ready without
+printing any secret values.
 
 The first start takes a few minutes. Then open http://localhost:3000, create an account and select **Ask Manabi**.
 If your key lives in another checkout, pass its `.env` with `docker compose --env-file /path/to/project/.env up --build`.
@@ -140,8 +145,11 @@ sample accounts are shared. Keep credentials in the ignored `.env` file.
 | `SARVAM_REVIEW_QUESTIONS_ENABLED` | Generate review questions from a note or lesson. |
 | `SARVAM_PRISM_ENABLED` | Review an already-submitted short answer in Practice. It does not change the grade. |
 | `SARVAM_DUBBING_ENABLED` | Set `ADMIN_PASSWORD`. In Admin → Recordings, upload an original, single-speaker English PCM WAV (mono, 16-bit, 1–20 seconds). Check status, preview the audio and captions, then publish. |
-| `SARVAM_LIVE_TUTOR_ENABLED` | Create and commit a read-only [Samvaad web agent](https://docs.sarvam.ai/voice-agents/deploy/deploy-with-code) using the Abstraction and program structure lesson. Set `SARVAM_VOICE_API_KEY`, `SARVAM_VOICE_ORG_ID`, `SARVAM_VOICE_WORKSPACE_ID`, `SARVAM_VOICE_APP_ID`, and `SARVAM_VOICE_APP_VERSION`. Cap sessions at three minutes in the deployment, and leave write tools disconnected. |
-| `SARVAM_WEEKLY_REVIEW_ENABLED` | Set `SARVAM_WEEKLY_REVIEW_AGENT_ID` to a deployed [Managed Agent](https://docs.sarvam.ai/managed-agents/quickstart) with no connectors or write tools. Instruct it to use only the supplied summary and return JSON with a `summary` string and exactly three strings in `next_steps`. |
+| `SARVAM_LIVE_TUTOR_ENABLED` | Deploy the read-only [Samvaad web agent](https://docs.sarvam.ai/voice-agents/deploy/deploy-with-code) from [`agents/live-tutor-samvaad.md`](agents/live-tutor-samvaad.md) (3-minute cap, no write tools), then set `SARVAM_VOICE_API_KEY`, `SARVAM_VOICE_ORG_ID`, `SARVAM_VOICE_WORKSPACE_ID`, `SARVAM_VOICE_APP_ID`, and `SARVAM_VOICE_APP_VERSION`. |
+| `SARVAM_WEEKLY_REVIEW_ENABLED` | Deploy [`agents/weekly-review-managed-agent.md`](agents/weekly-review-managed-agent.md) as a [Managed Agent](https://docs.sarvam.ai/managed-agents/quickstart) with no connectors or write tools, then set `SARVAM_WEEKLY_REVIEW_AGENT_ID`. |
+
+`node scripts/check-agents.mjs` checks both agent configurations and names anything missing. Inside the app, the
+**Integrations** page shows the same readiness for all eleven products.
 
 If Content Studio rejects a job before creating it, upload again from Admin → Recordings. If the job exists but
 was never started, choose **Resume existing dub** to use the same job. If the upload is missing, check the job
