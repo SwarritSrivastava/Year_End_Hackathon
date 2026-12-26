@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { pillPanel } from "@/components/studio/styles";
 import { post, request } from "@/lib/api/http";
 
 type Draft = { summary: string; next_steps: string[] };
@@ -35,10 +36,10 @@ export function WeeklyReview() {
   if (!enabled) return null;
   return (
     <section className="rounded-panel border border-line bg-surface p-4">
-      <h2 className="font-extrabold">Weekly review</h2>
-      <p className="mt-1 text-sm text-graphite">Get three suggestions based on your plan and the last seven days of practice.</p>
+      <h2 className="text-headline-sm">Weekly review</h2>
+      <p className="mt-1 text-body-sm text-graphite">Get three suggestions based on your plan and the last seven days of practice.</p>
       <button type="button" disabled={busy} onClick={() => void generate()}
-        className="mt-2 min-h-9 rounded-field border border-rule px-3 text-sm font-bold hover:border-ink disabled:opacity-50">
+        className={pillPanel + " mt-3"}>
         {busy ? "Drafting…" : "Draft my weekly review"}
       </button>
       {error && <p role="alert" className="mt-2 text-sm text-danger">{error}</p>}

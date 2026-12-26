@@ -45,10 +45,10 @@ export function ChangesView() {
   return (
     <div>
       <section aria-labelledby="ver-h">
-        <h2 id="ver-h" className="text-xl font-extrabold">
+        <h2 id="ver-h" className="text-headline">
           Plan versions
         </h2>
-        <p className="mt-1 text-graphite">
+        <p className="mt-1 text-body-sm text-graphite">
           A new version is saved every time something changes the plan. Newest
           first. Open a version to see what changed.
         </p>

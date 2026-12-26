@@ -3,20 +3,22 @@
 import { useMemo, useState } from "react";
 import type { ScheduleDay } from "@/lib/api";
 import { ErrorNote } from "@/components/ui/states";
-import { useDashboard, useScreenContext } from "../context";
+import { useScreenContext } from "../context";
 import { addDays, isoDay, mins, mondayOf, parseDay } from "../format";
-import { splitTitle, useSchedule } from "../use-schedule";
-import { WeeklyReview } from "./weekly-review";
+import { isLevelCheck, splitTitle, taskName, useSchedule } from "../use-schedule";
+import { ChevronLeftSymbol, ChevronRightSymbol } from "@/components/ui/symbols";
+import { pillOutline, roundButton } from "@/components/studio/styles";
 
 const BLOCK = {
-  new: "border-l-accent bg-surface",
-  revision: "border-l-graphite/50 bg-soft",
+  new: "bg-pastel-rose",
+  revision: "bg-pastel-peach",
+  check: "bg-pastel-peach",
 } as const;
-const LABEL = { new: "Learn", revision: "Revision" } as const;
+const kindOf = (t: ScheduleDay["tasks"][number]) => (isLevelCheck(t.title) ? "check" : t.type);
+const LABEL = { new: "Lesson", revision: "Revision", check: "Level check" } as const;
 
 export function WeekView() {
   const schedule = useSchedule();
-  const { openChat } = useDashboard();
   const [offset, setOffset] = useState(0);
   const today = isoDay(new Date());
   const start = addDays(mondayOf(new Date()), offset * 7);
@@ -43,17 +45,17 @@ export function WeekView() {
       <section aria-label="This week" className="min-w-0">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <button type="button" onClick={() => setOffset((o) => o - 1)} className="flex size-8 items-center justify-center rounded-field border border-line bg-surface hover:border-ink" aria-label="Previous week">
-              ‹
+            <button type="button" onClick={() => setOffset((o) => o - 1)} className={roundButton} aria-label="Previous week">
+              <ChevronLeftSymbol />
             </button>
-            <button type="button" onClick={() => setOffset((o) => o + 1)} className="flex size-8 items-center justify-center rounded-field border border-line bg-surface hover:border-ink" aria-label="Next week">
-              ›
+            <button type="button" onClick={() => setOffset((o) => o + 1)} className={roundButton} aria-label="Next week">
+              <ChevronRightSymbol />
             </button>
-            <p className="ml-1 font-bold">{range}</p>
-            <p className="text-[0.9375rem] text-graphite">· {mins(total)} planned</p>
+            <p className="ml-1 text-headline-sm">{range}</p>
+            <p className="text-label text-graphite">· {mins(total)} planned</p>
           </div>
           {offset !== 0 && (
-            <button type="button" onClick={() => setOffset(0)} className="text-[0.9375rem] font-bold text-accent">
+            <button type="button" onClick={() => setOffset(0)} className={pillOutline}>
               This week
             </button>
           )}
@@ -68,21 +70,12 @@ export function WeekView() {
         </div>
         <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-[0.8125rem] text-graphite">
           <li className="flex items-center gap-2">
-            <span aria-hidden className="h-3 w-[3px] bg-accent" /> Learn
+            <span aria-hidden className="size-3 rounded-full bg-pastel-rose" /> Lesson
           </li>
           <li className="flex items-center gap-2">
-            <span aria-hidden className="h-3 w-[3px] bg-graphite/50" /> Revision
+            <span aria-hidden className="size-3 rounded-full bg-pastel-peach" /> Revision and level checks
           </li>
         </ul>
-      </section>
-
-      <WeeklyReview />
-      <section className="rounded-panel border border-line bg-surface p-4">
-        <h2 className="font-extrabold">Exams and breaks</h2>
-        <p className="mt-1 text-[0.9375rem] text-graphite">Tell Manabi about a busy stretch and your plan gets lighter for those days.</p>
-        <button type="button" onClick={() => openChat("I have exams from ")} className="mt-2 text-[0.9375rem] font-bold text-accent" aria-controls="buddy-panel">
-          Add one
-        </button>
       </section>
     </div>
   );
@@ -91,18 +84,18 @@ export function WeekView() {
 function DayColumn({ date, day, today }: { date: string; day?: ScheduleDay; today: boolean }) {
   const dt = parseDay(date);
   return (
-    <div className={"flex min-h-64 flex-col rounded-panel border bg-surface p-2 " + (today ? "border-accent" : "border-line")}>
+    <div className={"relative flex min-h-64 flex-col rounded-panel border bg-surface p-2 " + (today ? "border-2 border-ink" : "border-line")}>
       <p className="px-1 pb-2 text-[0.8125rem] text-graphite">
-        {dt.toLocaleDateString("en-IN", { weekday: "short" })} <b className={"text-[0.9375rem] " + (today ? "text-accent" : "text-ink")}>{dt.getDate()}</b>
+        {dt.toLocaleDateString("en-IN", { weekday: "short" })} <b className="text-[0.9375rem] text-ink">{dt.getDate()}</b>{today && <span className="sr-only"> (today)</span>}
       </p>
       {day?.tasks.length ? (
         <ul className="space-y-1.5">
           {day.tasks.map((t, i) => {
-            const k = t.type;
+            const k = kindOf(t);
             return (
-              <li key={`${t.item_id}-${i}`} className={`rounded-[4px] border border-line border-l-[3px] px-2 py-1.5 ${BLOCK[k]}`}>
-                <p className="line-clamp-3 text-[0.8125rem] leading-snug font-bold">{splitTitle(t.title).text}</p>
-                <p className="text-[0.75rem] text-graphite">{t.minutes} min</p>
+              <li key={`${t.item_id}-${i}`} className={`rounded-field p-2 ${BLOCK[k]}`}>
+                <p className="line-clamp-3 text-[0.8125rem] leading-snug font-bold">{taskName(t.title)}</p>
+                <p className="mt-1 text-[0.75rem]">{LABEL[k]} · {t.minutes} min</p>
               </li>
             );
           })}

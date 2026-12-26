@@ -36,17 +36,17 @@ export function TestStrip({ schedule }: { schedule: Schedule | null }) {
   const today = isoDay(new Date());
   if (!tests.length) return null;
   return (
-    <section aria-labelledby="tests-strip" className="rounded-panel border border-rule bg-surface p-5">
-      <h2 id="tests-strip" className="font-extrabold">
+    <section aria-labelledby="tests-strip" className="rounded-panel border border-line bg-surface p-5">
+      <h2 id="tests-strip" className="text-headline-sm">
         Topic tests in this plan
       </h2>
-      <p className="mt-1 text-[0.9375rem] text-graphite">
+      <p className="mt-1 text-body-sm text-graphite">
         A short timed test when you finish a topic. Your answers update your path.
       </p>
-      <ul className="mt-3 divide-y divide-rule">
+      <ul className="mt-3 divide-y divide-line">
         {tests.map((t) => (
           <li key={t.test_id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-2.5">
-            <span className="w-28 shrink-0 text-[0.9375rem] text-graphite">{shortDate(parseDay(t.date))}</span>
+            <span className="w-full shrink-0 sm:w-28 text-[0.9375rem] text-graphite">{shortDate(parseDay(t.date))}</span>
             <span className="min-w-0 flex-1 font-bold">{t.title}</span>
             {t.record?.ended_at ? (
               <Link href={testHref(t)} className="text-[0.9375rem] font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
