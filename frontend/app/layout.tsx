@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./indic-fonts";
+import "./studio-fonts";
 import "./globals.css";
 
 const atkinson = localFont({
@@ -16,6 +17,8 @@ export const metadata: Metadata = {
   title: "Manabi",
   description: "A skill path for any goal, with lessons, practice and a tutor in your language.",
 };
+
+export const viewport: Viewport = { interactiveWidget: "resizes-content" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

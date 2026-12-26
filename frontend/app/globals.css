@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@theme inline {
+@theme static {
   --color-chalk: #f7f7f7;
   --color-line: #e6e6e6;
   --color-soft: #f1f1f1;
@@ -31,6 +31,56 @@
 
   --radius-field: 6px;
   --radius-panel: 8px;
+
+  --color-sage: #9ebab0;
+  --color-sage-container: #e2efea;
+  --color-on-sage: #163028;
+  --color-pastel-rose: #f7c5c8;
+  --color-pastel-peach: #fadcb8;
+  --color-pastel-lavender: #ddd4fc;
+  --color-pastel-mint: #c3f0d9;
+  --color-panel: #f3ece6;
+  --color-panel-hover: #ebe4dd;
+  --color-success: #1b6e42;
+  --color-success-container: #dcf2e6;
+  --color-on-success: #0f4528;
+  --color-warning: #8f5300;
+  --color-info: #1e4e79;
+
+  --radius-card: 20px;
+  --radius-hero: 24px;
+
+  --text-display: 2.375rem;
+  --text-display--line-height: 2.75rem;
+  --text-display--letter-spacing: -0.75px;
+  --text-display--font-weight: 700;
+  --text-display-sm: 1.75rem;
+  --text-display-sm--line-height: 2.125rem;
+  --text-display-sm--letter-spacing: -0.25px;
+  --text-display-sm--font-weight: 700;
+  --text-headline: 1.25rem;
+  --text-headline--line-height: 1.75rem;
+  --text-headline--letter-spacing: -0.1px;
+  --text-headline--font-weight: 700;
+  --text-headline-sm: 1.0625rem;
+  --text-headline-sm--line-height: 1.5rem;
+  --text-headline-sm--font-weight: 700;
+  --text-body-lg: 1rem;
+  --text-body-lg--line-height: 1.625rem;
+  --text-body-sm: 0.8125rem;
+  --text-body-sm--line-height: 1.25rem;
+  --text-label-lg: 0.9375rem;
+  --text-label-lg--line-height: 1.25rem;
+  --text-label-lg--font-weight: 600;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.125rem;
+  --text-label--font-weight: 600;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--letter-spacing: 0.2px;
+  --text-label-sm--font-weight: 600;
+  --text-indic: 0.9375rem;
+  --text-indic--line-height: 1.625rem;
 
   --font-sans: var(--font-atkinson), "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
 }
@@ -89,6 +139,48 @@ body {
 .lb-fade-in { animation: lb-fade-in 0.3s ease both; }
 .lb-fade-out { animation: lb-fade-out 0.25s ease both; }
 
-[class*="rounded-full"][class*="px-2"] { border-radius: 4px; }
+[class*="rounded-full"][class*="px-2"]:not(.studio *) { border-radius: 4px; }
 
 @keyframes lb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@layer base {
+  .studio {
+    --color-chalk: #fbf9f7;
+    --color-line: #e5ddd5;
+    --color-soft: #f3ece6;
+    --color-ink: #18181b;
+    --color-graphite: #57534e;
+    --color-rule: #cfc5bb;
+    --color-accent: #18181b;
+    --color-accent-strong: #27272a;
+    --color-accent-wash: #f3ece6;
+    --color-pen: #18181b;
+    --color-pen-wash: #f3ece6;
+    --color-good: #1b6e42;
+    --color-good-wash: #dcf2e6;
+    --color-night: #18181b;
+    --radius-field: 12px;
+    --radius-panel: 16px;
+    --radius-button: 9999px;
+    --font-weight-extrabold: 700;
+    --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+    --font-mono: "Fira Code", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", ui-monospace, monospace;
+    background-color: var(--color-chalk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-variant-numeric: normal;
+  }
+}
+
+@layer base {
+  .studio :is(code, pre) { font-family: var(--font-mono); }
+}
+
+html:has(.studio-page) {
+  background: #fbf9f7;
+  scrollbar-gutter: auto;
+}
+
+@media (min-width: 80rem) {
+  .lb-drawer-in, .lb-drawer-out { animation: none; }
+}
