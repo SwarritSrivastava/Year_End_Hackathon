@@ -4,6 +4,7 @@ export const up = (pgm) => {
 };
 
 export const down = (pgm) => {
+    pgm.sql("DELETE FROM students WHERE demo_expires_at IS NOT NULL");
     pgm.dropIndex("students", "demo_expires_at");
     pgm.dropColumn("students", "demo_expires_at");
 };

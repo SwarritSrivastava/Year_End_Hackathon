@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import http from "node:http";
+import express from "express";
+import { demoLoginLimit } from "../middleware/sarvamLimits.middleware.js";
 import * as demos from "../services/student.service.js";
 
 test("opening a sample twice creates a different student with the same seeded starting profile", async () => {
@@ -34,4 +37,19 @@ test("cleanup retains the database account when the skill engine cannot remove i
         return { ok: true };
     });
     assert.deepEqual(deleted, ["expired-two"]);
+});
+
+test("anonymous sample creation has a short shared budget behind a frontend proxy", async () => {
+    const app = express();
+    app.get("/", demoLoginLimit, (_req, res) => res.json({ ok: true }));
+    const server = http.createServer(app).listen(0, "127.0.0.1");
+    await new Promise((resolve) => server.once("listening", resolve));
+    try {
+        const response = await fetch(`http://127.0.0.1:${server.address().port}/`);
+        assert.equal(response.status, 200);
+        assert.match(response.headers.get("ratelimit-policy"), /\bw=60\b/);
+    } finally {
+        server.closeAllConnections();
+        server.close();
+    }
 });
