@@ -1,0 +1,163 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Manabi on one EC2 server with Docker Compose and automatic HTTPS
+
+Parameters:
+  DomainName:
+    Type: String
+    Default: ""
+    AllowedPattern: "^([a-z0-9-]+(\\.[a-z0-9-]+)+)?$"
+    Description: Optional. Your domain, without https. Leave empty to get a free sslip.io address.
+  AdminEmail:
+    Type: String
+    AllowedPattern: "^[^@\\s']+@[^@\\s']+\\.[^@\\s']+$"
+    Description: The email you will use to sign in at /admin
+  SarvamDailyLimit:
+    Type: Number
+    Default: 200
+    MinValue: 1
+    Description: Daily limit on chat and voice requests for all users together
+  InstanceType:
+    Type: String
+    Default: c7i-flex.large
+    AllowedValues: [c7i-flex.large, m7i-flex.large, t3.medium, t3.large]
+    Description: The AWS free plan only allows the two flex types
+  RepositoryUrl:
+    Type: String
+    Default: https://github.com/SwarritSrivastava/Year_End_Hackathon.git
+  UbuntuImage:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Conditions:
+  HasDomain: !Not [!Equals [!Ref DomainName, ""]]
+
+Resources:
+  Address:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+
+  AddressAssociation:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt Address.AllocationId
+      InstanceId: !Ref Server
+
+  WebTraffic:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Public web traffic for Manabi
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0 }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0 }
+
+  ServerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: ec2.amazonaws.com }
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - !Sub arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore
+
+  ServerProfile:
+    Type: AWS::IAM::InstanceProfile
+    Properties:
+      Roles: [!Ref ServerRole]
+
+  ReadSecrets:
+    Type: AWS::IAM::Policy
+    Properties:
+      PolicyName: read-manabi-secrets
+      Roles: [!Ref ServerRole]
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Action: ssm:GetParameter
+            Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/manabi/*
+
+  Server:
+    Type: AWS::EC2::Instance
+    DependsOn: ReadSecrets
+    DeletionPolicy: Delete
+    UpdateReplacePolicy: Retain
+    Properties:
+      ImageId: !Ref UbuntuImage
+      InstanceType: !Ref InstanceType
+      IamInstanceProfile: !Ref ServerProfile
+      SecurityGroupIds: [!GetAtt WebTraffic.GroupId]
+      MetadataOptions:
+        HttpTokens: required
+        HttpPutResponseHopLimit: 1
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, Encrypted: true, DeleteOnTermination: false }
+      Tags:
+        - { Key: Name, Value: manabi }
+      UserData:
+        Fn::Base64: !Sub
+          - |
+            #!/bin/bash
+            set -euxo pipefail
+            for _ in $(seq 60); do
+              token=$(curl -s -X PUT -H "X-aws-ec2-metadata-token-ttl-seconds: 60" http://169.254.169.254/latest/api/token || true)
+              ip=$(curl -s -H "X-aws-ec2-metadata-token: $token" http://169.254.169.254/latest/meta-data/public-ipv4 || true)
+              [ "$ip" = "${Address}" ] && break
+              sleep 5
+            done
+            fallocate -l 4G /swapfile
+            chmod 600 /swapfile
+            mkswap /swapfile
+            swapon /swapfile
+            echo "/swapfile none swap sw 0 0" >> /etc/fstab
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get -o Acquire::Retries=5 update
+            apt-get -o Acquire::Retries=5 install -y docker.io docker-buildx docker-compose-v2 git
+            snap install aws-cli --classic
+            export PATH=$PATH:/snap/bin
+            git clone ${RepositoryUrl} /opt/manabi
+            cat > /etc/manabi.env <<'SETTINGS'
+            DOMAIN='${Host}'
+            ADMIN_EMAIL='${AdminEmail}'
+            SARVAM_DAILY_LIMIT='${SarvamDailyLimit}'
+            AWS_DEFAULT_REGION='${AWS::Region}'
+            SETTINGS
+            cat > /usr/local/bin/manabi-update <<'UPDATE'
+            #!/bin/bash
+            set -euo pipefail
+            export PATH=$PATH:/snap/bin HOME=/root
+            set -a
+            . /etc/manabi.env
+            set +a
+            cd /opt/manabi
+            git pull --ff-only
+            exec ./deploy/aws-setup.sh
+            UPDATE
+            chmod 755 /usr/local/bin/manabi-update
+            /usr/local/bin/manabi-update
+          - Host: !If
+              - HasDomain
+              - !Ref DomainName
+              - !Sub
+                - ${Dashed}.sslip.io
+                - Dashed: !Join ["-", !Split [".", !Ref Address]]
+
+Outputs:
+  Website:
+    Value: !Sub
+      - https://${Host}
+      - Host: !If
+          - HasDomain
+          - !Ref DomainName
+          - !Sub
+            - ${Dashed}.sslip.io
+            - Dashed: !Join ["-", !Split [".", !Ref Address]]
+  ServerAddress:
+    Description: Point your domain's A record here
+    Value: !Ref Address
+  ServerId:
+    Value: !Ref Server
