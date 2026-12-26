@@ -124,3 +124,13 @@ def test_level_checks_are_short(svc):
 def test_goals_use_known_skills_and_lessons_match(svc):
     assert set(svc.lib.lessons) <= set(svc.kn.skills) and set(svc.lib.concepts) == set(svc.kn.skills)
     assert all(svc.lib.pick(s) for s in svc.kn.skills)
+
+
+@pytest.mark.parametrize("skill_id", ["probability_statistics", "math_calculus", "linear_algebra_odes"])
+def test_math_topics_keep_their_schedule_slots_and_link_to_lessons(svc, skill_id):
+    earlier = svc.lib.concepts[skill_id]
+    planned = svc.lib.topics(skill_id, skill_id)
+    assert [(topic.title, topic.minutes) for topic in planned] == [
+        (topic.title, topic.minutes) for topic in earlier
+    ]
+    assert all(topic.topic_id for topic in planned)

@@ -19,6 +19,15 @@ test("every goal skill has questions for each stage", () => {
     }
 });
 
+test("every goal skill has an in-app lesson", () => {
+    const lessonSkills = new Set(lessons.map((lesson) => lesson.skill_id));
+    for (const goal of goals) {
+        for (const { skill_id } of goalSkills(goal.goal_id)) {
+            assert.ok(lessonSkills.has(skill_id), `${goal.goal_id}: missing a lesson for ${skill_id}`);
+        }
+    }
+});
+
 test("goals are matched without the chat model", () => {
     assert.equal(matchGoals("I want to become a data scientist", goals), "data_scientist");
     assert.equal(matchGoals("backend developer job", goals), "software_developer");

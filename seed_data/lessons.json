@@ -4297,9 +4297,444 @@
     ],
     "links": []
    }
-  ]
- },
- "tasks": {
+   ],
+   "probability_statistics": [
+    {
+     "topic_id": "STAT_01",
+     "title": "Basic probability and counting",
+     "objective": "Count equally likely outcomes and use a complement to find the probability of at least one event.",
+     "minutes": 30,
+     "explanation": "Write down what a single outcome means before counting. If all outcomes are equally likely, the probability of an event is the number of outcomes in the event divided by the total. Multiply the number of choices at successive stages when every earlier choice leaves the same number of later choices. When an event is easier to count by what it excludes, use P(at least one) = 1 − P(none).",
+     "example": {
+      "problem": "Two fair six-sided dice are rolled. What is the chance of at least one six?",
+      "steps": [
+       "Treat the rolls as ordered pairs. There are 6 × 6 = 36 equally likely pairs.",
+       "Without a six, each die has five choices, so 25 pairs contain no six.",
+       "Subtract from one: 1 − 25/36 = 11/36."
+      ],
+      "result": "The probability is 11/36, about 31%."
+     },
+     "mistake": "Adding 1/6 + 1/6 counts the pair (6, 6) twice. A complement avoids the overlap.",
+     "questions": [
+      {
+       "id": "STAT_01_1",
+       "q": "A fair coin is flipped three times. What is the probability that none of the flips is heads?",
+       "answer": "There are eight equally likely ordered sequences. Only tails, tails, tails qualifies, so the probability is 1/8.",
+       "points": ["Eight ordered outcomes", "One qualifying sequence"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "STAT_01_2",
+       "q": "Two different badges are picked in order from four badges, without replacement. How many ordered pairs are possible?",
+       "answer": "There are four choices for the first badge and three left for the second, giving 4 × 3 = 12 pairs.",
+       "points": ["The second choice has one fewer badge", "Multiply successive choices"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "STAT_02",
+     "title": "Conditional probability and Bayes",
+     "objective": "Use base rates and conditional probabilities to estimate what an alert actually means.",
+     "minutes": 30,
+     "explanation": "P(A given B) is the fraction of outcomes in B that also belong to A. Reversing the condition gives a different question. Bayes' rule uses P(B given A) and the base rate P(A) to find P(A given B). A table of expected counts often makes the calculation simpler than starting with the formula.",
+     "example": {
+      "problem": "Among 1,000 parcels, 20 are damaged. A scanner flags 90% of damaged parcels and 5% of undamaged parcels. Of the flagged parcels, how many are expected to be damaged?",
+      "steps": [
+       "Among the 20 damaged parcels, the expected number flagged is 18.",
+       "Among the 980 undamaged parcels, the expected number flagged is 49.",
+       "There are 67 expected flags, of which 18 come from damaged parcels."
+      ],
+      "result": "About 18/67, or 27% of flags, are expected to indicate damage."
+     },
+     "mistake": "The 90% figure answers how often a damaged parcel is flagged. It does not answer how often a flagged parcel is damaged.",
+     "questions": [
+      {
+       "id": "STAT_02_1",
+       "q": "Of 80 orders, 16 were express and 4 of the express orders were late. What proportion of express orders were late?",
+       "answer": "Conditioning on express orders leaves 16 orders. The fraction is 4/16 = 25%.",
+       "points": ["The denominator is express orders only"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "STAT_02_2",
+       "q": "An alert is equally likely whether a machine is faulty or not. If 3% of machines are faulty, what does observing an alert do to that estimate?",
+       "answer": "It leaves the estimate at 3%. The alert has the same likelihood in both groups, so it gives no evidence that a particular machine is faulty.",
+       "points": ["The two likelihoods are equal", "The base rate stays at 3%"],
+       "minutes": 5,
+       "level": "intermediate"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "STAT_03",
+     "title": "Distributions",
+     "objective": "Choose a distribution based on what is measured and on the assumptions behind the measurement.",
+     "minutes": 30,
+     "explanation": "A probability distribution describes how likely different values of a random variable are. One yes-or-no outcome is Bernoulli. The count of successes in a fixed number of independent trials with the same success probability is binomial. A normal distribution is continuous and symmetric; it can be useful for some measurements or approximations, but those assumptions must fit the data.",
+     "example": {
+      "problem": "Each of five independent requests fails with probability 0.2. What is the probability exactly one fails?",
+      "steps": [
+       "Pick the failed request. There are five possible positions.",
+       "One particular sequence with a failure and four successes has probability 0.2 × 0.8^4.",
+       "The five sequences are disjoint, so multiply by five."
+      ],
+      "result": "The probability is 5 × 0.2 × 0.8^4 = 0.4096."
+     },
+     "mistake": "A fixed number of trials alone does not make the count binomial. A shared outage can make request failures dependent.",
+     "questions": [
+      {
+       "id": "STAT_03_1",
+       "q": "Which model fits the outcome of a single randomly selected component passing or failing a test?",
+       "answer": "A Bernoulli distribution describes the single pass/fail outcome. Use a binomial model only for a count across suitable repeated trials.",
+       "points": ["One binary outcome is Bernoulli"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "STAT_03_2",
+       "q": "The same power failure can stop all six machines in a room. Why might a binomial model for the number stopped fail?",
+       "answer": "The power failure gives the machine outcomes a shared cause, so the independence assumption is not credible.",
+       "points": ["Shared event makes outcomes dependent"],
+       "minutes": 5,
+       "level": "intermediate"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "STAT_04",
+     "title": "Centre and spread",
+     "objective": "Compare typical values and variability without letting an unusual observation hide the difference.",
+     "minutes": 30,
+     "explanation": "The mean uses every value; the median uses the middle of the sorted data. Two samples can have the same centre and very different spreads. The range is the maximum minus the minimum. The interquartile range describes the spread of the middle half. Standard deviation describes spread around the mean in the same units as the observations.",
+     "example": {
+      "problem": "Four page loads take 2, 3, 3, and 12 seconds. Which summaries distinguish the typical wait from the slowest wait?",
+      "steps": [
+       "The median is (3 + 3)/2 = 3 seconds.",
+       "The mean is 20/4 = 5 seconds.",
+       "The range is 12 − 2 = 10 seconds. The slowest load pulls the mean upward."
+      ],
+      "result": "Report a typical wait of 3 seconds and mention the 12-second slow load."
+     },
+     "mistake": "A mean of five seconds does not imply that most users waited around five seconds.",
+     "questions": [
+      {
+       "id": "STAT_04_1",
+       "q": "Compare the spread of A = [3, 5, 7] and B = [4, 5, 6] if you describe it with the range.",
+       "answer": "Both means are 5, but A has range 7 − 3 = 4 and B has range 6 − 4 = 2. A has the larger range.",
+       "points": ["Equal centres do not imply equal spreads", "A has the larger range"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "STAT_04_2",
+       "q": "How do the mean and median of [2, 4, 6] change when 6 is replaced by 60?",
+       "answer": "The mean rises from 4 to 22, while the median stays at 4 because the middle value did not change.",
+       "points": ["New mean is 22", "Median stays at 4"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "STAT_05",
+     "title": "Inference: standard error, intervals, p-values",
+     "objective": "Distinguish variation in data from uncertainty in an estimate, and interpret an interval or p-value correctly.",
+     "minutes": 30,
+     "explanation": "Standard deviation describes variation across observations; standard error describes how much an estimate would vary across repeated samples. For an independent sample mean, the estimated standard error is s/√n. A 95% confidence procedure produces intervals that cover the true parameter in about 95% of repeated samples under its assumptions. A p-value measures how unusual the observed test statistic, or one more extreme, would be under the null hypothesis.",
+     "example": {
+      "problem": "For 100 independent deliveries, the mean delay is 12 minutes and the sample standard deviation is 10 minutes. Form a rough 95% interval for the mean.",
+      "steps": [
+       "Divide the sample standard deviation by the square root of 100. The standard error is 1 minute.",
+       "For this large sample, use approximately 1.96 standard errors on each side.",
+       "Compute 12 − 1.96 and 12 + 1.96."
+      ],
+      "result": "The approximate interval is 10.04 to 13.96 minutes for the population mean."
+     },
+     "mistake": "A p-value of 0.04 does not mean there is a 4% chance the null hypothesis is true.",
+     "questions": [
+      {
+       "id": "STAT_05_1",
+       "q": "If the sample standard deviation stays the same, what happens to the standard error when the sample size rises from 25 to 100?",
+       "answer": "It halves because √100 is twice √25.",
+       "points": ["Standard error scales with the inverse square root of sample size"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "STAT_05_2",
+       "q": "Does a 95% confidence interval for the mean describe where 95% of individual observations fall?",
+       "answer": "No. It describes uncertainty about a population mean. The variation among individual observations is a different quantity.",
+       "points": ["The interval targets a parameter rather than individual values"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    }
+   ],
+   "math_calculus": [
+    {
+     "topic_id": "CALC_01",
+     "title": "Differentiation",
+     "objective": "Use a derivative to calculate and interpret an instantaneous rate of change.",
+     "minutes": 30,
+     "explanation": "A derivative is the limit of the average rate of change as the interval shrinks to zero. On a graph it gives the slope of the tangent, where the derivative exists. Differentiate x^n as n x^(n−1), and use the chain rule for a function inside another function. The units are output units divided by input units.",
+     "example": {
+      "problem": "A cart's position is s(t) = t² + 2t metres, with time in seconds. Find its velocity at t = 3.",
+      "steps": [
+       "Differentiate the position: s′(t) = 2t + 2.",
+       "Substitute t = 3 into the derivative rather than the position function."
+      ],
+      "result": "The cart's instantaneous velocity is 8 metres per second."
+     },
+     "mistake": "A derivative of zero tells you the slope is flat at that point. Check how the slope changes before calling it a maximum or minimum.",
+     "questions": [
+      {
+       "id": "CALC_01_1",
+       "q": "Find the slope of y = x³ at x = 2.",
+       "answer": "The derivative is 3x², so the slope is 3 × 2² = 12.",
+       "points": ["Apply the power rule first", "Slope is 12"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "CALC_01_2",
+       "q": "Why is the derivative of (2x + 1)² equal to 4(2x + 1) instead of 2(2x + 1)?",
+       "answer": "The outer derivative is 2(2x + 1). The chain rule multiplies it by the inner derivative, 2.",
+       "points": ["Multiply by the derivative of the inner function"],
+       "minutes": 5,
+       "level": "intermediate"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "CALC_02",
+     "title": "Integration",
+     "objective": "Recover total accumulated change from a rate and distinguish it from a final value.",
+     "minutes": 30,
+     "explanation": "A definite integral adds up signed contributions over an interval. If f is a rate, integrating f gives the change between the endpoints. If an antiderivative F is known, use F(end) − F(start). To recover a final value from that change, add the initial value.",
+     "example": {
+      "problem": "Water enters a tank at a rate of 2t litres per minute from t = 1 through t = 4. How much enters?",
+      "steps": [
+       "An antiderivative of 2t is t².",
+       "Evaluate at 4 and 1, then subtract: 16 − 1 = 15."
+      ],
+      "result": "Fifteen litres enter the tank during that interval."
+     },
+     "mistake": "If the tank already held water at t = 1, the integral gives what was added, not the final volume.",
+     "questions": [
+      {
+       "id": "CALC_02_1",
+       "q": "Power is constant at 50 watts for 8 seconds. How much energy is delivered?",
+       "answer": "Integrate the constant rate: 50 × 8 = 400 joules.",
+       "points": ["A constant rate times elapsed time gives the total", "Unit is joules"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "CALC_02_2",
+       "q": "A robot moves at 2 m/s for 3 seconds, then at −1 m/s for 2 seconds. What is its net displacement?",
+       "answer": "The signed displacements are +6 m and −2 m, so the net displacement is +4 m.",
+       "points": ["The second interval contributes negatively", "Net displacement is +4 m"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "CALC_03",
+     "title": "Linear algebra",
+     "objective": "Read the columns of a matrix as the transformed coordinate directions.",
+     "minutes": 30,
+     "explanation": "A vector gives coordinates relative to a basis. For a matrix A, its first column is A applied to the first basis vector, its second column is A applied to the second, and so on. For any input vector, take the linear combination of the columns weighted by those input coordinates.",
+     "example": {
+      "problem": "Let A have rows [2, 1] and [0, 1]. Where does the vector [3, 2] go?",
+      "steps": [
+       "The first column is [2, 0] and the second is [1, 1].",
+       "Compute 3 × [2, 0] + 2 × [1, 1]."
+      ],
+      "result": "The output is [8, 2]."
+     },
+     "mistake": "Use columns for this interpretation. Reading off rows describes the separate dot products, not the images of the basis vectors.",
+     "questions": [
+      {
+       "id": "CALC_03_1",
+       "q": "Find A[0, 1] if A has rows [4, 3] and [2, −1].",
+       "answer": "Only the second column is selected, giving [3, −1].",
+       "points": ["The input is the second basis vector"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "CALC_03_2",
+       "q": "What transformation has columns [0, 1] and [1, 0]?",
+       "answer": "It swaps coordinates: [x, y] maps to [y, x].",
+       "points": ["The columns exchange the two basis directions"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "CALC_04",
+     "title": "First-order ODEs",
+     "objective": "Use an initial value to determine a solution of a first-order differential equation.",
+     "minutes": 30,
+     "explanation": "A first-order ordinary differential equation relates an unknown function to its first derivative. An initial condition picks out a particular solution. For y′ = ky with constant k, the solutions have the form y(t) = C exp(kt). Check a proposed solution both by differentiating it and by substituting the initial time.",
+     "example": {
+      "problem": "A quantity decreases at a rate proportional to itself: y′ = −2y, with y(0) = 6. Find y(t).",
+      "steps": [
+       "A solution of y′ = −2y takes the form C exp(−2t).",
+       "At t = 0 the exponential is 1, so C = 6.",
+       "Differentiating 6 exp(−2t) gives −12 exp(−2t), which is −2y(t)."
+      ],
+      "result": "The solution is y(t) = 6 exp(−2t)."
+     },
+     "mistake": "The solution must match the whole differential equation, not just the starting value.",
+     "questions": [
+      {
+       "id": "CALC_04_1",
+       "q": "Find a solution of z′ = 4 with z(0) = 5.",
+       "answer": "Integrating gives z(t) = 4t + C. The initial value sets C = 5.",
+       "points": ["The rate is constant", "The solution is 4t + 5"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "CALC_04_2",
+       "q": "Does y(t) = 3 exp(2t) solve y′ = 2y if the initial condition is y(0) = 4?",
+       "answer": "It solves the differential equation but violates the initial condition: y(0) is 3, not 4.",
+       "points": ["Check the equation and the initial condition separately"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    }
+   ],
+   "linear_algebra_odes": [
+    {
+     "topic_id": "LINALG_01",
+     "title": "Matrix operations and products",
+     "objective": "Check when a matrix product is defined and compute it in the correct order.",
+     "minutes": 30,
+     "explanation": "A matrix with m rows and n columns maps an n-dimensional input to an m-dimensional output. In AB, the number of columns in A must match the number of rows in B. The entry at row i, column j is the dot product of row i of A with column j of B. When matrices represent transformations, AB applies B first and then A.",
+     "example": {
+      "problem": "A has rows [1, 2] and [0, 1]. B has one column [3, 4]. Find AB.",
+      "steps": [
+       "The sizes are 2 × 2 and 2 × 1. The inner sizes agree, and the output is 2 × 1.",
+       "The first dot product is 1 × 3 + 2 × 4 = 11.",
+       "The second is 0 × 3 + 1 × 4 = 4."
+      ],
+      "result": "AB has column [11, 4]."
+     },
+     "mistake": "AB and BA are different operations. Swapping the order may yield a different answer or an undefined product.",
+     "questions": [
+      {
+       "id": "LINALG_01_1",
+       "q": "What size is AB if A is 3 × 2 and B is 2 × 5? Is BA defined?",
+       "answer": "AB is 3 × 5. BA is undefined because B's 5 columns do not match A's 3 rows.",
+       "points": ["Check the inner dimensions", "Keep the outer dimensions for the result"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "LINALG_01_2",
+       "q": "B doubles the horizontal coordinate. A then swaps horizontal and vertical coordinates. Which product performs this sequence?",
+       "answer": "Use AB. B acts on the input first, then A acts on the result.",
+       "points": ["The right-hand matrix acts first"],
+       "minutes": 5,
+       "level": "intermediate"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "LINALG_02",
+     "title": "Linear systems, determinants and invertibility",
+     "objective": "Classify the solutions of a small linear system and explain what a zero determinant tells you.",
+     "minutes": 30,
+     "explanation": "Write a linear system as Ax = b, then eliminate variables using row operations. For a square matrix, a nonzero determinant guarantees one solution for every right-hand side. If its determinant is zero, check the augmented system: a contradiction means no solution, and a consistent system has free variables and infinitely many solutions.",
+     "example": {
+      "problem": "Solve 2x + y = 7 and x − y = 2.",
+      "steps": [
+       "Add the equations to eliminate y, giving 3x = 9.",
+       "Set x = 3. The second equation gives y = 1.",
+       "Substitute into the first equation: 2 × 3 + 1 = 7."
+      ],
+      "result": "The unique solution is x = 3 and y = 1."
+     },
+     "mistake": "A zero determinant rules out a unique solution; it does not by itself tell you whether any solution exists.",
+     "questions": [
+      {
+       "id": "LINALG_02_1",
+       "q": "Do x + y = 4 and 2x + 2y = 9 have a common solution?",
+       "answer": "No. Doubling the first equation gives 2x + 2y = 8, which contradicts the second equation.",
+       "points": ["The same left-hand side cannot equal both 8 and 9"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "LINALG_02_2",
+       "q": "A 2 × 2 coefficient matrix has determinant −3. How many solutions does Ax = b have for any b?",
+       "answer": "Exactly one. The determinant is nonzero, so the square matrix is invertible.",
+       "points": ["Any nonzero determinant gives invertibility"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    },
+    {
+     "topic_id": "LINALG_03",
+     "title": "First-order linear ODEs and stability",
+     "objective": "Find a scalar linear system's equilibrium and decide whether a small perturbation decays.",
+     "minutes": 30,
+     "explanation": "An equilibrium makes the derivative zero. In y′ = a(y − y*), the equilibrium is y*, and the deviation e = y − y* obeys e′ = ae. A negative a makes the deviation shrink exponentially; a positive a makes a nonzero deviation grow. The sign of the deviation tells you which side of equilibrium the system starts on.",
+     "example": {
+      "problem": "A room's temperature follows T′ = −0.1(T − 20), and starts at 30 degrees. What does it approach?",
+      "steps": [
+       "At T = 20 the rate is zero, so 20 is the equilibrium.",
+       "The initial deviation is 10. It evolves as 10 exp(−0.1t).",
+       "The deviation tends to zero, so the temperature approaches 20 from above."
+      ],
+      "result": "The 20-degree equilibrium is stable and attracts nearby temperatures."
+     },
+     "mistake": "A negative derivative at one starting point does not establish stability. Check whether deviations on both sides move toward equilibrium.",
+     "questions": [
+      {
+       "id": "LINALG_03_1",
+       "q": "Is the equilibrium of x′ = 3(x − 2) stable?",
+       "answer": "No. The equilibrium is x = 2 and a nonzero deviation grows like exp(3t).",
+       "points": ["Equilibrium is 2", "A positive coefficient means growth away from equilibrium"],
+       "minutes": 5,
+       "level": "introductory"
+      },
+      {
+       "id": "LINALG_03_2",
+       "q": "For x′ = −(x − 5), does x increase or decrease immediately if it starts at 3?",
+       "answer": "It increases: the derivative at 3 is −(3 − 5) = 2. This moves it toward 5.",
+       "points": ["The initial rate is positive", "The state moves toward the equilibrium"],
+       "minutes": 5,
+       "level": "introductory"
+      }
+     ],
+     "links": []
+    }
+   ]
+  },
+  "tasks": {
   "probability_statistics": [
    {
     "id": "G_ASSESS_007",
