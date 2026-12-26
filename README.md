@@ -2,6 +2,8 @@
 
 **An AI tutor you can talk to in your own language.**
 
+**[Try Manabi live](https://13-234-94-74.sslip.io)**. Open a sample student to look around without an account.
+
 Pick a goal, such as data scientist or software developer. Manabi tests what you already know, puts the missing
 skills in the right order, and plans your study day by day. You can ask questions by voice in 11 languages, including
 Hindi, Tamil and Bengali, and hear the answer spoken back.
@@ -15,7 +17,7 @@ voice tutor that understands their language with an adaptive plan that changes a
 | Item | Where to find it |
 |---|---|
 | Public GitHub repository | [Manabi source](https://github.com/SwarritSrivastava/Year_End_Hackathon) |
-| Working app | [Local setup](#run-it); public live link pending |
+| Working app | [Live site](https://13-234-94-74.sslip.io) or [local setup](#run-it) |
 | Demo video | [Watch the demo](#demo-video) |
 | Sarvam products | [Product checklist, app entry points and code](#how-it-uses-sarvam) |
 | Indian languages | [Ten supported languages](#what-it-does) |
@@ -204,7 +206,7 @@ Each student can send 40 chats, 30 voice questions and 20 listen requests an hou
 | `student_intelligence/` | Python service that estimates skill levels and builds the path and schedule |
 | `litellm/` | Proxy that sends chat and embedding calls to Sarvam |
 | `seed_data/` | Goals, skills, lessons, questions, free resources and sample students |
-| `docs/` | [How skill levels are decided](docs/mastery_engine.md) |
+| `docs/` | [How skill levels are decided](docs/mastery_engine.md), [AWS deployment](docs/deploy-aws.md) |
 
 ## Tests
 
