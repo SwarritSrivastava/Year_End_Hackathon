@@ -328,7 +328,15 @@
     "objective": "Represent a small collection of data and expose operations without relying on its internal representation.",
     "minutes": 20,
     "explanation": "Choose a data structure to match the operations you need. A list stores an ordered collection, a dictionary maps keys to values, and a set represents distinct elements. Names can refer to the same mutable object: assigning one list to another variable does not copy its contents. A change through either reference is then visible through both. Encapsulation gives callers operations that preserve a representation invariant. A stack supports push and pop under last-in, first-out behaviour. Its implementation can use a list, but callers should rely on stack operations instead of directly editing the list. In Python an underscore is a convention for internal attributes, not an access-security mechanism. Returning a copy from a snapshot method prevents callers from editing the stack through that returned list. Here the copy is shallow: mutable elements would still be shared.",
-    "example": null,
+    "example": {
+     "problem": "Keep rainfall readings in arrival order and show a separate sorted list. Start with readings = [8, 3, 5].",
+     "steps": [
+      "alias = readings creates another name for the same list, so alias.sort() would also reorder readings.",
+      "readings.sort() changes that list in place and returns None. Assigning its result does not create a new list.",
+      "Use ranked = sorted(readings) to build a sorted list without changing the original."
+     ],
+     "result": "readings stays [8, 3, 5]; ranked is [3, 5, 8]."
+    },
     "mistake": "Returning self._items directly would let a caller change the representation without using stack operations.",
     "questions": [
      {
