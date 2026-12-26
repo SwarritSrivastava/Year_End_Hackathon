@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
+import coachingRoutes from "./coaching.routes.js";
 import studyNotesRoutes from "./studyNotes.routes.js";
 import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
 import liveTutorRoutes from "./liveTutor.routes.js";
@@ -27,6 +28,7 @@ import { llmRubricPoints, withLlmPoints } from "../utils/openAnswerLLM.js";
 import { clearTokenCookie, setTokenCookie, signAccessToken } from "../utils/token.util.js";
 
 const router = express.Router();
+router.use("/me/coaching", coachingRoutes);
 router.use("/me/notes", studyNotesRoutes);
 router.use("/me/review-questions", reviewQuestionsRoutes);
 router.use("/me/live-tutor", liveTutorRoutes);

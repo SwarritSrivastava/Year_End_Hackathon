@@ -1,0 +1,72 @@
+{
+  "lesson": "MOD_001_05",
+  "starter": {
+    "id": "sort-without-changing",
+    "stem": "You need a sorted version of `readings`. The original list must stay in its current order. Which line works?",
+    "code": "readings = [18, 12, 16]",
+    "options": [
+      { "text": "`ordered = readings; ordered.sort()`", "misconception": "M-PY-ALIAS" },
+      { "text": "`ordered = sorted(readings)`" },
+      { "text": "`ordered = readings.sort()`", "misconception": "M-PY-INPLACE" }
+    ],
+    "answer": 1
+  },
+  "paths": {
+    "M-PY-ALIAS": {
+      "text": "`ordered = readings` gives the same list two names. It does not copy anything. Sorting through either name changes that one list. To keep the original, use `sorted(readings)` or make a copy before editing.",
+      "prompt": "In your own words, why does editing `ordered` also change `readings` after `ordered = readings`?",
+      "criterion": "The two names refer to the same list; assignment did not create a new list.",
+      "next": "copy-before-edit"
+    },
+    "M-PY-INPLACE": {
+      "text": "`readings.sort()` changes the original list and returns `None`, so assigning its result does not give you a sorted list. `sorted(readings)` creates and returns a new sorted list.",
+      "prompt": "In your own words, what happens to `readings` and to `ordered` after `ordered = readings.sort()`?",
+      "criterion": "The original list is sorted in place and the result assigned to ordered is None.",
+      "next": "sort-return-value"
+    },
+    "transfer": {
+      "text": "`sorted(readings)` returns a new list in sorted order. The original order stays intact. That differs from `readings.sort()`, which changes the original list and returns no list.",
+      "prompt": "In your own words, why is `sorted(readings)` a better fit when the original order matters?",
+      "criterion": "The sorted function creates a new sorted list and leaves the original list unchanged.",
+      "next": "transfer-to-queues"
+    }
+  },
+  "practice": [
+    {
+      "id": "copy-before-edit",
+      "stem": "A shop wants a second list of prices to edit separately. What should it do before changing a price?",
+      "code": "prices = [100, 150, 200]",
+      "options": [
+        { "text": "`sale = prices.copy()`" },
+        { "text": "`sale = prices`" },
+        { "text": "`sale = prices.reverse()`" }
+      ],
+      "answer": 0,
+      "explanation": "`prices.copy()` makes a separate list. Replacing a price in `sale` no longer replaces it in `prices`."
+    },
+    {
+      "id": "sort-return-value",
+      "stem": "After this runs, what are `scores` and `result`?",
+      "code": "scores = [3, 1, 2]\nresult = scores.sort()",
+      "options": [
+        { "text": "`scores = [3, 1, 2]`, `result = [1, 2, 3]`" },
+        { "text": "`scores = [1, 2, 3]`, `result = None`" },
+        { "text": "`scores = [1, 2, 3]`, `result = [1, 2, 3]`" }
+      ],
+      "answer": 1,
+      "explanation": "The list changes in place, and `.sort()` returns `None`."
+    },
+    {
+      "id": "transfer-to-queues",
+      "stem": "A clinic must preserve the order of arrivals and also display a separate alphabetical list. Which line keeps both?",
+      "code": "arrivals = ['Tara', 'Asha', 'Dev']",
+      "options": [
+        { "text": "`display = arrivals.sort()`" },
+        { "text": "`display = arrivals; display.sort()`" },
+        { "text": "`display = sorted(arrivals)`" }
+      ],
+      "answer": 2,
+      "explanation": "`sorted(arrivals)` returns the display list without touching the order in `arrivals`."
+    }
+  ]
+}

@@ -28,14 +28,13 @@ export async function practiceFeedbackInput(studentId, questionId, attemptId, qu
     return { question, answer: submitted.response.slice(0, MAX_TEXT) };
 }
 
-export async function practiceFeedback({ question, answer }, call = sarvamRequest) {
-    const points = question.rubric.points.map((point) => point.text);
+export async function rubricRevisit({ stem, points, answer }, call = sarvamRequest) {
     const result = await call("/v2/systemone", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
             model: "sarvam-prism",
-            state: { question: question.stem, answer },
+            state: { question: stem, answer },
             questions: Object.fromEntries(points.map((point, index) => [
                 `rubric_${index}`, { type: "noul", instructions: `Does the learner's answer correctly explain this point? ${point}` }
             ]))
@@ -45,5 +44,11 @@ export async function practiceFeedback({ question, answer }, call = sarvamReques
     if (!probabilities.every((p) => Number.isFinite(p) && p >= 0 && p <= 1)) {
         throw invalid("Extra feedback was unavailable. Your regular feedback is still here.", 502);
     }
-    return { revisit: points.filter((_point, index) => probabilities[index] < 0.35) };
+    return probabilities.flatMap((probability, index) => probability < 0.35 ? [index] : []);
+}
+
+export async function practiceFeedback({ question, answer }, call = sarvamRequest) {
+    const points = question.rubric.points.map((point) => point.text);
+    const indexes = await rubricRevisit({ stem: question.stem, points, answer }, call);
+    return { revisit: indexes.map((index) => points[index]) };
 }

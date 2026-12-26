@@ -12,6 +12,7 @@ export const goals = read("goals.json").goals;
 export const resources = read("resources.json").resources;
 export const demoStudents = read("demo_students.json").students;
 export const lessonFile = read("lessons.json");
+export const coaching = read("coaching.json");
 const bank = read("mastery/items.json");
 export const questions = bank.items;
 
