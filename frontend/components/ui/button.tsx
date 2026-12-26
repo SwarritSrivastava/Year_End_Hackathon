@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes } from "react";
 type Variant = "primary" | "quiet";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-field font-bold transition-colors " +
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-button,var(--radius-field))] font-bold transition-colors " +
   "disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
