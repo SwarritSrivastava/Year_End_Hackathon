@@ -14,6 +14,8 @@ import * as M from "@/lib/mastery/client";
 import type { CheckDecision } from "@/lib/mastery/types";
 import { MasteryDecisionCard } from "@/components/mastery/skill-card";
 import { masteryEvidenceLines } from "@/lib/content/share-evidence";
+import { codeExercisesApi } from "@/lib/api/code-exercises";
+import { completedCapstoneStages, expenseTracker } from "@/lib/content/capstone";
 
 const STATUS: Record<string, string> = {
   demonstrated: "At goal level",
@@ -178,8 +180,12 @@ function ProgressView({ p }: { p: Progress }) {
 }
 
 function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }) {
-  const { data } = useDashboard();
+  const { data, studentId } = useDashboard();
   const [status, setStatus] = useState<string | null>(null);
+  const coding = useAsync(codeExercisesApi.list, [studentId]);
+  const passed = coding.data?.progress.map(({ exercise_id }) => exercise_id) ?? [];
+  const exercises = passed.filter((id) => !expenseTracker.stages.includes(id)).length;
+  const project = completedCapstoneStages(passed);
   const atGoal = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status));
   const building = p.skills.filter((s) => !(s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)));
   const mastered = masteryEvidenceLines(p.skills, checks?.skills ?? []);
@@ -189,6 +195,8 @@ function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }
     ...(mastered.length ? ["Passed an unseen mastery check:", ...mastered] : []),
     atGoal.length ? `At goal level (tested): ${atGoal.map((s) => s.name).join(", ")}` : "At goal level (tested): none yet",
     building.length ? `Still building: ${building.map((s) => s.name).join(", ")}` : "All goal skills are at goal level.",
+    ...(exercises ? [`Runnable practice completed: ${exercises} ${exercises === 1 ? "exercise" : "exercises"}`] : []),
+    ...(project > 0 ? [`Practice project: ${expenseTracker.title} — ${project} of ${expenseTracker.stages.length} stages complete`] : []),
     "Skill levels come from tested answers; mastery is checked on questions I have not seen.",
     `Summary generated ${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
   ].join("\n");
