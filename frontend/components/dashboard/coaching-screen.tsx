@@ -11,6 +11,7 @@ import { useAsync } from "@/lib/use-async";
 import { ErrorNote } from "@/components/ui/states";
 import { pillDark, studioCard } from "@/components/studio/styles";
 import { BuddyMarkdown } from "./buddy-markdown";
+import { useScreenContext } from "./context";
 import { ListenButton } from "./listen-button";
 import { PageHeader, PageSkeleton } from "./page-bits";
 
@@ -107,6 +108,15 @@ async function withEnglishFallback<T>(run: () => Promise<T>, fallback: () => Pro
     if (error instanceof ApiError && error.status === 429) return fallback();
     throw error;
   }
+}
+
+export function DashboardCoachingScreen() {
+  useScreenContext({
+    screen: "guided practice on Python lists",
+    facts: "This is ungraded coaching. Offer hints and explain list copying and sorting when asked.",
+    suggestions: [],
+  });
+  return <CoachingScreen />;
 }
 
 export function CoachingScreen() {

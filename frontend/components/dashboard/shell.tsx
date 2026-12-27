@@ -18,7 +18,7 @@ import { pct, triggerLabel } from "./format";
 const NAV = [
   { href: "/dashboard/today", label: "Today", Icon: HomeSymbol, also: ["/dashboard/practice", "/dashboard/lesson"] },
   { href: "/dashboard/plan", label: "Plan", Icon: CalendarSymbol, also: [] as string[] },
-  { href: "/coaching", label: "Coaching", Icon: QuizSymbol, also: [] as string[] },
+  { href: "/dashboard/coaching", label: "Coaching", Icon: QuizSymbol, also: [] as string[] },
   { href: "/dashboard/progress", label: "Progress", Icon: FactCheckSymbol, also: [] as string[] },
   { href: "/dashboard/goal", label: "Goal", Icon: FlagSymbol, also: [] as string[] },
 ];

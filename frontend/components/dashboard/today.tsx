@@ -228,7 +228,7 @@ function TodayView({
       {isToday && <CapstoneCard />}
 
       {isToday && (
-        <Link href="/coaching" className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-surface p-4 hover:border-rule">
+        <Link href="/dashboard/coaching" className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-surface p-4 hover:border-rule">
           <span>
             <span className="block text-label-lg">Two names, one list?</span>
             <span className="block text-body-sm text-graphite">Try a Python question and get coaching in English, Hindi or Tamil.</span>
