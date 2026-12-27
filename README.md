@@ -300,8 +300,3 @@ With the app running, this asks Manabi 20 real questions and checks the answers.
 ```bash
 docker compose exec backend npm run eval
 ```
-
-## Limits
-
-- The level each goal needs is our own estimate.
-- Translations have not been checked by native speakers.
