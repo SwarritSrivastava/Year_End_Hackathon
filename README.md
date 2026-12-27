@@ -48,6 +48,7 @@ The clip opens a sample student without signing up, asks Manabi a question in Hi
 0. **Fastest look (no account):** choose **Kavya** on the sign-in page for a fresh sample session. Pick Hindi or Tamil,
    then try answering the Python question. Read or listen to the explanation, explain it back, and see how Prism
    changes the next practice question. This exercise does not affect mastery. The other sample students open their study plans.
+   Then open **Today → Expense tracker** to build and download a Python program in four stages.
 1. Create an account, pick **Software Developer**, and complete the starting assessment to get a study plan.
 2. Open **Ask Manabi**, pick Hindi or Tamil, and record a question about abstraction. Check the transcript,
    send it, then select **Listen** to hear the reply in that language. You can switch to any of the other listed languages.
@@ -55,7 +56,8 @@ The clip opens a sample student without signing up, asks Manabi a question in Hi
 3. Open a recommended lesson and answer a Practice question. Check your feedback and progress. Manabi uses unseen
    questions to check mastery, and asks before applying a suggested schedule change.
 4. With the optional features enabled, open **Today → Study notes**. Dictate a note or import a short PDF,
-   review and save the text, then translate it or generate self-study questions. In a short-answer Practice item,
+   review and save the text, then choose **Study this text in sections** for a reading checklist and unverified
+   questions from each section. In a short-answer Practice item,
    you can request Prism feedback after submitting. A published dubbed lesson has Hindi and Tamil audio and captions.
 5. With the agent features enabled, choose **Ask Manabi → Start live tutor** and ask about abstraction. Then open
    **Plan → Week → Draft my weekly review** to see a summary and three suggestions without changing your plan.
@@ -65,13 +67,17 @@ The clip opens a sample student without signing up, asks Manabi a question in Hi
 - **Assess:** a short adaptive test finds what you know and where the gaps are.
 - **Plan:** you get an ordered skill path, basics first, with lessons, free resources and daily tasks. Every goal skill has
   an in-app lesson, including probability and statistics, calculus, and linear algebra.
-- **Practise:** questions match the parts you haven't got yet, and topic tests update your path. Some programming lessons
-  also include runnable Python exercises that execute in a sandbox in the browser and check themselves — they are for
-  learning, and never count towards mastery.
+- **Practise:** questions match the parts you haven't got yet, and topic tests update your path. Twelve lessons include
+  runnable Python exercises in programming, data structures, data analysis, ML, and numerical methods. The Software
+  Developer path adds a four-stage expense tracker you can download as a `.py` file. Passed coding checks are saved as
+  practice and never count towards mastery.
+- **Review:** Today shows how many spaced reviews are due and takes you to the first unfinished one.
 - **Ask Manabi:** ask by voice or text. Answers use the app's own lessons and your plan.
 - **Coach me:** a guided Python exercise (in the main navigation) branches on the misconception behind a wrong answer, asks you to explain it back, then checks a transfer question.
-- **Hear it in your language:** every lesson and practice explanation can be translated and read aloud in any of the 11 tutoring languages, not just in chat.
-- **Prove it:** a skill counts as mastered only after a check on questions you haven't seen. Progress can be copied as a short shareable summary.
+- **Hear it in your language:** translate and listen to lessons, worked examples, practice feedback, and the starting
+  assessment summary. In supported multiple-choice practice, you can translate the prompt and choices before answering.
+- **Prove it:** a skill counts as mastered only after a check on questions you haven't seen. Copy a shareable summary
+  with mastery-check dates and evidence where available, plus a separate record of coding practice.
 
 There are 4 goals and 9 skills: programming, data structures, statistics, data science and machine learning, calculus,
 linear algebra, databases, optimisation and numerical methods.
@@ -95,6 +101,13 @@ Frames from the [demo video](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_F
 ![Study plan with ordered skills and topic tests](docs/screenshots/study-plan.jpg)
 
 *The study plan: ordered skill path first, then scheduled topic tests that update mastery.*
+
+![A browser-run Python exercise after passing its practice checks](docs/screenshots/try-code.jpg)
+
+*Run Python in a lesson, see which checks pass, and save the result as practice.*
+
+![The Spaced reviews due card links directly to the next revision](docs/screenshots/due-today.jpg)
+![A copyable progress summary with the completed expense tracker project listed as practice](docs/screenshots/share-card.jpg)
 
 ## How it uses Sarvam
 
@@ -287,11 +300,11 @@ to Sarvam · Postgres — all wired together by `docker-compose.yml` (see [Step 
 ## Tests
 
 Run each line from the project root. The backend PDF tests need `pdfinfo` from Poppler (`poppler-utils`),
-which is installed in the backend container.
+which is installed in the backend container. The frontend exercise checks use `uv` to run the Python starters and reference solutions.
 
 ```bash
 (cd backend && npm ci && npm test)
-(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs && node --test scripts/check-live-tutor-audio.mjs scripts/check-lesson-topics.mjs)
+(cd frontend && npm ci && npm run typecheck && npm run lint && node --test scripts/check-*.mjs)
 (cd student_intelligence && uv run --no-project --with-requirements requirements.txt --with pytest pytest)
 ```
 
