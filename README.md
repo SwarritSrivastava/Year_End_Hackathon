@@ -110,7 +110,7 @@ cp .env.example .env        # then set SARVAM_API_KEY in .env
 ./scripts/quickstart.sh
 ```
 
-Open http://localhost:3000. The first start takes a few minutes.
+Open http://localhost:3000. The first start takes a few minutes while Docker builds the app.
 
 - [Full setup, settings and troubleshooting](docs/setup.md)
 - [Deploy on AWS with HTTPS and automatic updates](docs/deploy-aws.md)
