@@ -4,6 +4,10 @@
 
 **[Try Manabi live](https://13-234-94-74.sslip.io)**. Open a sample student to look around without an account.
 
+![Manabi demo video — 78-second walkthrough: sample student, Hindi voice tutor, study plan](docs/demo.mp4)
+
+▶ [Watch the demo on Google Drive](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing) if the player above doesn't load.
+
 Pick a goal, such as data scientist or software developer. Manabi tests what you already know, puts the missing
 skills in the right order, and plans your study day by day. You can ask questions by voice in 11 languages, including
 Hindi, Tamil and Bengali, and hear the answer spoken back.
