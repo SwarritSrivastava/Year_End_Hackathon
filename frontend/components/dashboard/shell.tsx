@@ -9,7 +9,7 @@ import { useAsync } from "@/lib/use-async";
 import { StudioHeader } from "@/components/studio/header";
 import { StudioNavigation } from "@/components/studio/navigation";
 import { ErrorNote } from "@/components/ui/states";
-import { CalendarSymbol, CloseSymbol, FactCheckSymbol, FlagSymbol, ForumSymbol, GridSymbol, HomeSymbol } from "@/components/ui/symbols";
+import { CalendarSymbol, CloseSymbol, FactCheckSymbol, FlagSymbol, ForumSymbol, GridSymbol, HomeSymbol, QuizSymbol } from "@/components/ui/symbols";
 import { DashboardProvider, useDashboard } from "./context";
 import { BuddyPanel } from "./buddy-panel";
 import { ReadinessRing } from "./readiness-ring";
@@ -18,9 +18,9 @@ import { pct, triggerLabel } from "./format";
 const NAV = [
   { href: "/dashboard/today", label: "Today", Icon: HomeSymbol, also: ["/dashboard/practice", "/dashboard/lesson"] },
   { href: "/dashboard/plan", label: "Plan", Icon: CalendarSymbol, also: [] as string[] },
+  { href: "/coaching", label: "Coaching", Icon: QuizSymbol, also: [] as string[] },
   { href: "/dashboard/progress", label: "Progress", Icon: FactCheckSymbol, also: [] as string[] },
   { href: "/dashboard/goal", label: "Goal", Icon: FlagSymbol, also: [] as string[] },
-  { href: "/dashboard/integrations", label: "Integrations", Icon: GridSymbol, also: [] as string[] },
 ];
 
 const STUDIO = ["/dashboard/today", "/dashboard/plan"];
@@ -174,18 +174,29 @@ function Layout({ children }: { children: React.ReactNode }) {
         homeHref="/dashboard/today"
         items={NAV.map((item) => ({ ...item, active: isActive(pathname, item) }))}
         footer={
-          <button
-            type="button"
-            data-ask
-            title="Ask Manabi"
-            aria-label="Ask Manabi"
-            aria-controls="buddy-panel"
-            aria-expanded={chatOpen}
-            onClick={() => openChat()}
-            className={"size-11 shrink-0 items-center justify-center rounded-full bg-sage text-ink hover:bg-sage-container " + (chatOpen ? "hidden" : "flex")}
-          >
-            <ForumSymbol />
-          </button>
+          <div className="flex flex-col items-center gap-2">
+            <Link
+              href="/dashboard/integrations"
+              title="Integrations"
+              aria-label="Integrations"
+              aria-current={pathname.startsWith("/dashboard/integrations") ? "page" : undefined}
+              className={"size-11 shrink-0 items-center justify-center rounded-full border " + (pathname.startsWith("/dashboard/integrations") ? "border-ink bg-ink text-white" : "border-line bg-surface text-ink hover:bg-panel-hover") + " hidden lg:flex"}
+            >
+              <GridSymbol />
+            </Link>
+            <button
+              type="button"
+              data-ask
+              title="Ask Manabi"
+              aria-label="Ask Manabi"
+              aria-controls="buddy-panel"
+              aria-expanded={chatOpen}
+              onClick={() => openChat()}
+              className={"size-11 shrink-0 items-center justify-center rounded-full bg-sage text-ink hover:bg-sage-container " + (chatOpen ? "hidden" : "flex")}
+            >
+              <ForumSymbol />
+            </button>
+          </div>
         }
       />
 

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { GoogleAccount } from "@/components/auth/google-account";
@@ -129,6 +130,14 @@ export function GoalScreen() {
         </div>
         <SaveResult save={time.save} />
       </section>
+
+      <Link href="/dashboard/integrations" className={studioCard + " flex flex-wrap items-center justify-between gap-2 p-5 hover:border-rule sm:p-6"}>
+        <span>
+          <span className="block text-headline-sm">Sarvam integrations</span>
+          <span className="mt-1 block text-body-sm text-graphite">Which voice, translation and model features are switched on.</span>
+        </span>
+        <span aria-hidden className="font-bold text-accent">View</span>
+      </Link>
 
       <GoogleAccount key={studentId} />
       <button type="button" onClick={() => void signOut()} className={pillOutline}>
