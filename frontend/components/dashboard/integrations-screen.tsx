@@ -39,7 +39,12 @@ export function IntegrationsScreen() {
               <p className="mt-1 text-[0.9375rem]">
                 <span className="font-bold">Try it:</span> {i.where}
               </p>
-              {i.status === "setup" && i.hint && <p className="mt-1 text-[0.9375rem] text-graphite">{i.hint}</p>}
+              {i.status === "setup" && i.hint && (
+                <details className="mt-1 text-[0.9375rem] text-graphite">
+                  <summary className="cursor-pointer">Not switched on here yet. Setup steps for the site owner</summary>
+                  <p className="mt-1 break-words">{i.hint}</p>
+                </details>
+              )}
             </div>
             <span
               className={chip + (i.status === "ready" ? " border border-good/25" : " border border-line")}

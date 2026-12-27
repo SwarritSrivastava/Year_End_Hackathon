@@ -4,8 +4,14 @@ import "./studio-fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Manabi",
-  description: "A skill path for any goal, with lessons, practice and a tutor in your language.",
+  title: "Manabi: an AI tutor you can talk to in your own language",
+  description: "Pick a career goal, get a day-by-day plan, ask questions by voice in 10 Indian languages and English, and prove each skill on questions you have never seen.",
+  openGraph: {
+    title: "Manabi: an AI tutor you can talk to in your own language",
+    description: "A daily study plan, a voice tutor in 10 Indian languages and English, and skills you prove instead of tick off.",
+    siteName: "Manabi",
+    type: "website",
+  },
 };
 
 export const viewport: Viewport = { interactiveWidget: "resizes-content" };
