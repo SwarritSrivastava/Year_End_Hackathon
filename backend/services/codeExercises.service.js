@@ -1,6 +1,10 @@
 import pool from "../config/db.js";
 
-export const exerciseIds = new Set(["withdraw", "distinction", "stack-peek", "factorial"]);
+const exerciseIds = new Set([
+    "withdraw", "distinction", "stack-peek", "factorial", "count-words", "queue-dequeue",
+    "summarise-sales", "clean-scores", "train-test-split", "accuracy-at-threshold",
+    "euler-step", "binary-search"
+]);
 const queryPool = (...args) => pool.query(...args);
 const invalid = (message) => Object.assign(new Error(message), { statusCode: 400 });
 
