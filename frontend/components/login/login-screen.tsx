@@ -19,7 +19,7 @@ export function LoginScreen() {
     saveSession(session, remember);
     if (!sample && session.name && !loadDraft(session.student_id)) saveDraft(session.student_id, newDraft(session.name));
     setSignedInAs({ name, guidedPractice });
-    router.push(guidedPractice ? "/coaching" : "/dashboard");
+    router.push(guidedPractice ? "/dashboard/coaching" : "/dashboard");
   }
 
   return (
