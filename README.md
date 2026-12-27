@@ -67,7 +67,9 @@ The clip opens a sample student without signing up, asks Manabi a question in Hi
   an in-app lesson, including probability and statistics, calculus, and linear algebra.
 - **Practise:** questions match the parts you haven't got yet, and topic tests update your path.
 - **Ask Manabi:** ask by voice or text. Answers use the app's own lessons and your plan.
-- **Prove it:** a skill counts as mastered only after a check on questions you haven't seen.
+- **Coach me:** a guided Python exercise (in the main navigation) branches on the misconception behind a wrong answer, asks you to explain it back, then checks a transfer question.
+- **Hear it in your language:** every lesson and practice explanation can be translated and read aloud in any of the 11 tutoring languages, not just in chat.
+- **Prove it:** a skill counts as mastered only after a check on questions you haven't seen. Progress can be copied as a short shareable summary.
 
 There are 4 goals and 9 skills: programming, data structures, statistics, data science and machine learning, calculus,
 linear algebra, databases, optimisation and numerical methods.
@@ -76,8 +78,9 @@ The AI can only *suggest* a plan change, such as fewer hours in exam week. The s
 rebuild the path.
 
 **Tutoring languages:** Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi and Odia,
-plus English. Ask Manabi accepts typed and recorded questions and can read replies in all 11. The navigation is in
-English; the languages available in the optional live voice mode depend on the Samvaad deployment.
+plus English. Ask Manabi accepts typed and recorded questions and can read replies in all 11, and lessons and practice
+explanations offer the same translate-and-listen button. The navigation is in English; the languages available in the
+optional live voice mode depend on the Samvaad deployment.
 
 ### Screenshots
 
@@ -180,7 +183,7 @@ node scripts/doctor.mjs
 ```
 
 It reports which Sarvam integrations are ready, without printing any secret values. The in-app
-**Integrations** page shows the same readiness for all eleven products.
+**Integrations** page (Goal → Sarvam integrations) shows the same readiness for all eleven products.
 
 | Page | Address |
 |---|---|
@@ -221,7 +224,7 @@ account; sample sessions expire after 12 hours. Keep credentials in the ignored 
 | `SARVAM_WEEKLY_REVIEW_ENABLED` | Deploy [`agents/weekly-review-managed-agent.md`](agents/weekly-review-managed-agent.md) as a [Managed Agent](https://docs.sarvam.ai/managed-agents/quickstart) with no connectors or write tools, then set `SARVAM_WEEKLY_REVIEW_AGENT_ID`. |
 
 `node scripts/check-agents.mjs` checks both agent configurations and names anything missing. Inside the app, the
-**Integrations** page shows the same readiness for all eleven products.
+**Integrations** page (Goal → Sarvam integrations) shows the same readiness for all eleven products.
 
 If Content Studio rejects a job before creating it, upload again from Admin → Recordings. If the job exists but
 was never started, choose **Resume existing dub** to use the same job. If the upload is missing, check the job
