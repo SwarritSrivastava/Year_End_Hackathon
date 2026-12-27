@@ -102,6 +102,7 @@ services:
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@manabi.local}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
       COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       OPEN_ANSWER_LLM: ${OPEN_ANSWER_LLM:-0}
     volumes:
       - ./seed_data:/seed_data:ro

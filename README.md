@@ -184,10 +184,16 @@ uv run --no-project --with sarvamai --env-file .env python scripts/sarvam_hello.
 | `ADMIN_EMAIL` | `admin@manabi.local` | Admin account; keep your existing value on upgrades |
 | `ADMIN_PASSWORD` | none | Set at least 8 characters to create the admin account |
 | `COOKIE_SECURE` | `0` | Set to `1` when served over https |
+| `GOOGLE_CLIENT_ID` | none | Enables Google sign-in with a Google web client |
 
 Each student can send 40 chats, 30 voice questions and 20 listen requests an hour.
 
 </details>
+
+To enable Google sign-in, set `GOOGLE_CLIENT_ID` in `.env` and register the website under the Google web client's
+**Authorized JavaScript origins**. For local use, add `http://localhost` and `http://localhost:3000` and open the app
+at `http://localhost:3000`. The popup flow needs no client secret or redirect URI. Existing learners can sign in
+with their password and connect Google under **Goal** using the same email.
 
 <details>
 <summary><b>Reset the data</b></summary>
