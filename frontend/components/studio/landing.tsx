@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -10,8 +9,6 @@ import { StudioPublicHeader } from "./header";
 import { chip, pillDark, pillOutline, pillPanel, studioCard } from "./styles";
 
 const SAMPLE = "/login#sample-students";
-const DEMO_VIDEO = "https://github.com/SwarritSrivastava/Year_End_Hackathon/raw/main/docs/demo.mp4";
-const DEMO_DRIVE = "https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing";
 
 const PATHS = [
   { name: "Software Developer", text: "Programming, data structures, algorithms and databases.", tone: "bg-pastel-rose" },
@@ -25,11 +22,6 @@ const STEPS = [
   { title: "Plan", text: "Missing skills are ordered basics-first into a calm day-by-day plan that fits the hours you actually have." },
   { title: "Practise & ask", text: "Lessons, practice questions and a tutor you can talk to by voice in Hindi, Tamil, Bengali and 8 more languages." },
   { title: "Prove it", text: "A skill only counts as mastered after a check on questions you have never seen — not on practice scores." },
-];
-
-const SHOTS = [
-  { src: "/screenshots/ask-in-hindi.jpg", alt: "Ask Manabi answering a question in Hindi, with lesson sources cited", caption: "Ask Manabi answers in Hindi, grounded in the app's own lessons." },
-  { src: "/screenshots/study-plan.jpg", alt: "A Manabi study plan showing the ordered skill path and topic tests", caption: "The study plan: ordered skills first, then topic tests that update mastery." },
 ];
 
 const PRODUCTS = [
@@ -96,36 +88,6 @@ export function Landing() {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section aria-labelledby="demo-heading" className="flex flex-col gap-4">
-          <h2 id="demo-heading" className="text-headline">
-            Watch it teach, in Hindi, by voice
-          </h2>
-          <video
-            src={DEMO_VIDEO}
-            controls
-            muted
-            playsInline
-            preload="metadata"
-            poster="/screenshots/ask-in-hindi.jpg"
-            className={studioCard + " aspect-video w-full object-cover"}
-          />
-          <p className="text-body-sm text-graphite">
-            A 78-second walkthrough: a sample student asks Manabi a question in Hindi, hears the spoken answer, then opens the study plan.{" "}
-            <a href={DEMO_DRIVE} target="_blank" rel="noreferrer" className="font-bold text-accent underline">
-              Watch on Google Drive
-            </a>{" "}
-            if the player above does not load.
-          </p>
-          <div className="grid gap-4 md:grid-cols-2">
-            {SHOTS.map((shot) => (
-              <figure key={shot.src} className={studioCard + " overflow-hidden"}>
-                <Image src={shot.src} alt={shot.alt} width={1100} height={688} className="h-auto w-full" />
-                <figcaption className="p-4 text-body-sm text-graphite">{shot.caption}</figcaption>
-              </figure>
-            ))}
-          </div>
         </section>
 
         <section aria-labelledby="paths-heading" className="flex flex-col gap-4">
