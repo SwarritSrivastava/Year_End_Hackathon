@@ -1,5 +1,7 @@
 "use client";
 
+import { studioCard } from "@/components/studio/styles";
+import { ReadinessRing } from "./readiness-ring";
 import Link from "next/link";
 import { dashboardApi, type Progress, type SkillMastery } from "@/lib/api";
 import { useAsync } from "@/lib/use-async";
@@ -73,29 +75,28 @@ function ProgressView({ p }: { p: Progress }) {
   const first = p.readiness_history[0]?.readiness;
   const delta = first !== undefined ? Math.round((p.readiness - first) * 100) : 0;
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader title="Progress" subtitle="Based on your test results" />
-      <div className="mt-6 border-t border-line" />
 
-      <section aria-labelledby="ready-h" className="mt-6 grid gap-6 rounded-panel border border-line bg-surface p-5 sm:p-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
+      <section aria-labelledby="ready-h" className="grid gap-6 rounded-card bg-sage-container p-5 sm:p-6 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
         <div className="flex items-center gap-5">
-          <BigRing value={p.readiness} />
+          <ReadinessRing value={p.readiness} size={84} strokeWidth={8} />
           <div>
-            <h2 id="ready-h" className="text-[0.9375rem] text-graphite">
+            <h2 id="ready-h" className="text-label text-on-sage">
               Ready for your goal
             </h2>
-            <p className="text-[1.75rem] leading-tight font-extrabold">{pct(p.readiness)}</p>
+            <p className="text-display-sm tabular-nums">{pct(p.readiness)}</p>
             {delta !== 0 && <p className="text-[0.875rem] text-graphite">{delta > 0 ? `+${delta}` : delta} points since your first plan</p>}
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-3 lg:border-l lg:border-line lg:pl-6">
+        <div className="grid grid-cols-3 gap-3 lg:border-l lg:border-on-sage/20 lg:pl-6">
           {[
-            [met, "at goal level", "bg-ink"],
+            [met, "at goal level", "bg-good"],
             [learning, "learning", "bg-accent"],
             [untested, "not tested", "bg-rule"],
           ].map(([n, label, dot]) => (
             <div key={label as string}>
-              <p className="text-[1.75rem] leading-tight font-extrabold">{n}</p>
+              <p className="text-display-sm tabular-nums">{n}</p>
               <p className="flex items-center gap-1.5 text-[0.875rem] text-graphite">
                 <span aria-hidden className={`size-2 rounded-full ${dot}`} />
                 {label}
@@ -105,9 +106,9 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <section aria-labelledby="skills-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
+      <section aria-labelledby="skills-h" className={studioCard + " p-5 sm:p-6"}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <h2 id="skills-h" className="text-lg font-extrabold">
+          <h2 id="skills-h" className="text-headline">
             Skills for your goal
           </h2>
           <p className="flex items-center gap-2 text-[0.875rem] text-graphite">
@@ -121,8 +122,8 @@ function ProgressView({ p }: { p: Progress }) {
         </ul>
       </section>
 
-      <section aria-labelledby="hist-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-        <h2 id="hist-h" className="text-lg font-extrabold">
+      <section aria-labelledby="hist-h" className={studioCard + " p-5 sm:p-6"}>
+        <h2 id="hist-h" className="text-headline">
           Readiness over time
         </h2>
         <div className="mt-3">
@@ -132,8 +133,8 @@ function ProgressView({ p }: { p: Progress }) {
 
       <MasterySection />
 
-      <section aria-labelledby="tests-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-        <h2 id="tests-h" className="text-lg font-extrabold">
+      <section aria-labelledby="tests-h" className={studioCard + " p-5 sm:p-6"}>
+        <h2 id="tests-h" className="text-headline">
           Tests
         </h2>
         {p.tests.length === 0 ? (
@@ -169,21 +170,10 @@ function ProgressView({ p }: { p: Progress }) {
   );
 }
 
-function BigRing({ value }: { value: number }) {
-  const r = 34;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg width="84" height="84" viewBox="0 0 84 84" aria-hidden className="shrink-0 -rotate-90">
-      <circle cx="42" cy="42" r={r} fill="none" stroke="#f3d4d4" strokeWidth="8" />
-      <circle cx="42" cy="42" r={r} fill="none" stroke="var(--color-accent)" strokeWidth="8" strokeLinecap="round" strokeDasharray={`${c * value} ${c}`} />
-    </svg>
-  );
-}
-
 function SkillRow({ s }: { s: SkillMastery }) {
   const met = s.mastery >= s.required_level;
   const unconfirmed = UNCONFIRMED.has(s.status);
-  const dot = met && !unconfirmed ? "bg-ink" : unconfirmed ? "bg-rule" : "bg-accent";
+  const dot = met && !unconfirmed ? "bg-good" : unconfirmed ? "bg-rule" : "bg-ink";
   const label = met && !unconfirmed ? "At goal level" : statusLabel(s.status);
   return (
     <li className="grid gap-x-6 gap-y-2 py-3.5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)_6.5rem] sm:items-center">
@@ -203,7 +193,7 @@ function SkillRow({ s }: { s: SkillMastery }) {
         </p>
       </div>
       <div className="relative h-2 rounded-full bg-soft" role="img" aria-label={`${s.name}: ${pct(s.mastery)}, goal needs ${pct(s.required_level)}`}>
-        <div className={"absolute inset-y-0 left-0 rounded-full " + (met ? "bg-ink" : "bg-accent")} style={{ width: pct(s.mastery) }} />
+        <div className={"absolute inset-y-0 left-0 rounded-full " + (met ? "bg-good" : "bg-ink")} style={{ width: pct(s.mastery) }} />
         <div className="absolute -top-1 h-4 w-0.5 bg-ink" style={{ left: pct(s.required_level) }} />
       </div>
       <p className="text-[0.9375rem] sm:text-right">
@@ -262,9 +252,9 @@ function MasterySection() {
   const done = m.data.skills.filter((k) => k.evidence.practice > 0 || k.last_check);
   const mastered = m.data.skills.filter((k) => k.status === "mastered").length;
   return (
-    <section aria-labelledby="mastery-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
+    <section aria-labelledby="mastery-h" className={studioCard + " p-5 sm:p-6"}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
-        <h2 id="mastery-h" className="text-lg font-extrabold">
+        <h2 id="mastery-h" className="text-headline">
           Skill checks
         </h2>
         {mastered > 0 && (

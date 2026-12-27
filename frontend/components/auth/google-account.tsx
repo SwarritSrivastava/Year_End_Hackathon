@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { post, request } from "@/lib/api/http";
 import { useAsync } from "@/lib/use-async";
+import { studioCard } from "@/components/studio/styles";
 import { ErrorNote } from "@/components/ui/states";
 import { GoogleButton, type GoogleCredential } from "./google-button";
 
@@ -12,8 +13,8 @@ export function GoogleAccount() {
 
   if (status.error) {
     return (
-      <section aria-labelledby="google-account-heading" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-        <h2 id="google-account-heading" className="text-lg font-extrabold">Google sign-in</h2>
+      <section aria-labelledby="google-account-heading" className={studioCard + " p-5 sm:p-6"}>
+        <h2 id="google-account-heading" className="text-headline">Google sign-in</h2>
         <div className="mt-3">
           <ErrorNote message="Couldn't check Google sign-in status." onRetry={status.retry} />
         </div>
@@ -29,8 +30,8 @@ export function GoogleAccount() {
   }
 
   return (
-    <section aria-labelledby="google-account-heading" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-      <h2 id="google-account-heading" className="text-lg font-extrabold">Google sign-in</h2>
+    <section aria-labelledby="google-account-heading" className={studioCard + " p-5 sm:p-6"}>
+      <h2 id="google-account-heading" className="text-headline">Google sign-in</h2>
       {connected ? (
         <p className="mt-2 text-graphite" role="status">Google is connected.</p>
       ) : (

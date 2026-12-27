@@ -4,6 +4,7 @@ import { useId, useState } from "react";
 import { onboardingApi, type Goal } from "@/lib/api";
 import { useAsync } from "@/lib/use-async";
 import { ErrorNote, Loading } from "@/components/ui/states";
+import { pillDark } from "@/components/studio/styles";
 import { StepHeading } from "../onboarding-shell";
 import type { StepProps } from "./types";
 
@@ -58,7 +59,7 @@ export function StepGoal({ draft, update }: StepProps) {
           <button
             type="submit"
             disabled={reading || draft.goal_text.trim().length < 3}
-            className="h-12 rounded-field bg-ink px-5 font-bold text-white hover:bg-graphite disabled:opacity-50"
+            className={pillDark}
           >
             {reading ? "Reading…" : "Find my goal"}
           </button>
@@ -72,7 +73,7 @@ export function StepGoal({ draft, update }: StepProps) {
       {goals.loading && <Loading label="Loading goals…" />}
       {goals.error && <ErrorNote message="Couldn't load the goals." onRetry={goals.retry} />}
       <fieldset className="mt-3">
-        <legend className="mb-3 text-lg font-extrabold">Goals</legend>
+        <legend className="mb-3 text-headline">Goals</legend>
         <div className="grid gap-3 sm:grid-cols-2">
           {goals.data?.map((g) => <GoalCard key={g.goal_id} goal={g} checked={draft.goal_id === g.goal_id} onPick={() => update({ goal_id: g.goal_id })} />)}
         </div>
@@ -85,14 +86,14 @@ function GoalCard({ goal, checked, onPick }: { goal: Goal; checked: boolean; onP
   return (
     <label
       className={
-        "flex cursor-pointer flex-col rounded-panel border bg-surface p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-accent " +
-        (checked ? "border-accent shadow-[inset_0_0_0_1px_var(--color-accent)]" : "border-line hover:border-graphite")
+        "flex cursor-pointer flex-col rounded-card border p-4 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink " +
+        (checked ? "border-ink bg-sage-container" : "border-line bg-surface hover:bg-panel")
       }
     >
       <span className="flex items-start gap-3">
         <input type="radio" name="goal" aria-label={goal.name} className="mt-1 size-[1.125rem] accent-accent" checked={checked} onChange={onPick} />
         <span>
-          <span className="block text-lg leading-snug font-extrabold">{goal.name}</span>
+          <span className="block text-headline-sm">{goal.name}</span>
           <span className="text-graphite">{goal.description}</span>
         </span>
       </span>

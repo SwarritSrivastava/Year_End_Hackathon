@@ -16,6 +16,7 @@ import { diagnosticTimeUp } from "@/lib/mastery/client";
 import { Countdown, clock, useNow } from "@/components/tests/timers";
 import { clearSession, getSession } from "@/lib/session";
 import { Loading, ErrorNote } from "@/components/ui/states";
+import { pageTitle, pillDark, studioCard } from "@/components/studio/styles";
 import { DiagnosticShell } from "./diagnostic-shell";
 import { DiagnosticIntro } from "./diagnostic-intro";
 import { QuestionCard, type SubmitExtra } from "./question-card";
@@ -250,11 +251,11 @@ export function DiagnosticFlow() {
 
       {phase.kind === "start_error" && (
         <section aria-labelledby="start-error-heading">
-          <h1 id="start-error-heading" className="mb-4 text-[1.875rem] leading-tight font-extrabold tracking-tight">
+          <h1 id="start-error-heading" className={pageTitle + " mb-4"}>
             The test couldn&apos;t open
           </h1>
           {phase.needsProfile ? (
-            <div className="rounded-panel border border-rule bg-surface p-5">
+            <div className={studioCard + " p-5"}>
               <p>{phase.message}</p>
               <Link href="/onboarding" className="mt-3 inline-block font-bold text-accent underline underline-offset-4 hover:text-accent-strong">
                 Go to setup
@@ -290,7 +291,7 @@ export function DiagnosticFlow() {
           feedbackView={
             <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-field border border-line bg-surface px-4 py-3">
               <p className="text-[0.9375rem] text-graphite">{phase.skipped ? "You marked this one as \u201cI don\u2019t know\u201d." : "Answered. Answers can\u2019t be changed in this test."}</p>
-              <button type="button" onClick={() => void loadQuestion()} className="h-10 rounded-field bg-accent px-4 font-bold text-white hover:bg-accent-strong">
+              <button type="button" onClick={() => void loadQuestion()} className={pillDark}>
                 Back to current question
               </button>
             </div>

@@ -9,6 +9,7 @@ import { describeResponse, isTyped } from "@/components/diagnostic/answer-inputs
 import type { AnswerValue } from "@/lib/api";
 import { clock } from "@/components/tests/timers";
 import { EstimateBar, KcBars, MasteryDecisionCard, MisconceptionCards, StatusChip } from "@/components/mastery/skill-card";
+import { pillDark, pillOutline, studioCard } from "@/components/studio/styles";
 import { ErrorNote, Loading } from "@/components/ui/states";
 import { useDashboard, useScreenContext } from "./context";
 import { DiffView, PageHeader, PageSkeleton } from "./page-bits";
@@ -226,7 +227,7 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
         {none && <p className="rounded-panel border border-dashed border-rule px-5 py-6 text-graphite">{none}</p>}
         {!item && !error && !none && <Loading label="Picking a question for you…" />}
         {item && (
-          <div className="rounded-panel bg-surface p-5 border border-line sm:p-7">
+          <div className={studioCard + " p-5 sm:p-7"}>
             <QuestionCard
               key={`${item.question.question_id}-${count}`}
               question={item.question}
@@ -277,8 +278,8 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
           </div>
         )}
 
-        <div className="mt-6 rounded-panel border border-rule bg-surface p-5">
-          <h2 className="font-bold">Done practising?</h2>
+        <div className={studioCard + " mt-6 p-5"}>
+          <h2 className="text-headline-sm">Done practising?</h2>
           <p className="mt-1 text-[0.9375rem] text-graphite">
             {count ? `${count} answer${count === 1 ? "" : "s"} this session.` : "Answer a few questions first."}
           </p>
@@ -287,16 +288,16 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
             {plan?.state === "error" && <ErrorNote message={plan.message} />}
             {plan?.state === "done" && (plan.diff ? <DiffView diff={plan.diff} skills={data.skills} /> : <p className="text-graphite">No new answers to add.</p>)}
           </div>
-          <button type="button" disabled={!count || plan?.state === "saving"} onClick={() => void updatePlan()} className="mt-3 h-11 rounded-field border border-ink px-5 font-bold hover:bg-chalk disabled:opacity-50">
+          <button type="button" disabled={!count || plan?.state === "saving"} onClick={() => void updatePlan()} className={pillOutline + " mt-3"}>
             Finish practice
           </button>
         </div>
       </div>
 
       <aside className="space-y-4" aria-label={`${skill.name} progress`}>
-        <section className="rounded-panel border border-rule bg-surface p-5">
+        <section className={studioCard + " p-5"}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="font-bold">{skill.name}</h2>
+            <h2 className="text-headline-sm">{skill.name}</h2>
             <StatusChip status={live.status} />
           </div>
           <EstimateBar s={live} />
@@ -316,8 +317,8 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
             </ul>
           )}
         </section>
-        <section className="rounded-panel border-2 border-ink bg-surface p-5">
-          <h2 className="font-bold">Mastery check</h2>
+        <section className="rounded-card bg-sage-container p-5">
+          <h2 className="text-headline-sm">Mastery check</h2>
           {skill.status === "mastered" ? (
             <p className="mt-1 text-graphite">Done: this skill is mastered.</p>
           ) : canCheck.ok ? (
@@ -325,7 +326,7 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
               <p className="mt-1 text-[0.9375rem] text-graphite">
                 {canCheck.round && canCheck.round > 1 ? canCheck.reason : "Unlocked. 6–12 questions you have never seen; no hints. Four conditions must all hold."}
               </p>
-              <button type="button" onClick={onStartCheck} className="mt-3 h-11 rounded-field bg-accent px-5 font-bold text-white hover:bg-accent-strong">
+              <button type="button" onClick={onStartCheck} className={pillDark + " mt-3"}>
                 {canCheck.round && canCheck.round > 1 ? "Take the second round" : "Start the mastery check"}
               </button>
             </>
@@ -347,8 +348,8 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
     .map((k) => ({ k, before: a.before.kcs.find((b) => b.kc_id === k.kc_id)?.p_learned ?? 0 }))
     .filter(({ k, before }) => Math.abs(k.p_learned - before) >= 0.005);
   return (
-    <div className="mt-6 rounded-panel border-2 border-ink bg-surface p-5" aria-live="polite">
-      <h2 id="feedback-heading" tabIndex={-1} className="text-[1.25rem] font-extrabold focus:outline-none">
+    <div className={studioCard + " mt-6 p-5"} aria-live="polite">
+      <h2 id="feedback-heading" tabIndex={-1} className="text-headline focus:outline-none">
         {a.skipped ? "Noted." : g.correct ? (g.score !== undefined && g.score < 1 ? "Right, mostly." : "Right.") : g.score && g.score > 0 ? "Partly right." : "Not this one."}
       </h2>
       {g.rubric && (
@@ -397,11 +398,11 @@ function PracticeFeedback({ a, q, onNext, onExplain, onCheck }: { a: Answered; q
         <p className="mt-3 rounded-field border-l-4 border-good bg-chalk px-4 py-2.5 font-bold">Every part of this skill is now learned. The mastery check is unlocked.</p>
       )}
       <div className="mt-5 flex flex-wrap items-center gap-4">
-        <button type="button" onClick={onNext} className="h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+        <button type="button" onClick={onNext} className={pillDark}>
           Next question
         </button>
         {onCheck && (
-          <button type="button" onClick={onCheck} className="h-12 rounded-field border border-ink px-5 font-bold hover:bg-chalk">
+          <button type="button" onClick={onCheck} className={pillOutline}>
             Start the mastery check
           </button>
         )}
@@ -507,7 +508,7 @@ function CheckRun({ skill, onDone, onBack }: { skill: M.SkillView; onDone: () =>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-1 rounded-field border border-rule bg-surface px-4 py-2.5 text-[0.9375rem]">
         <span className="font-bold">{skill.name}</span>
         <span className="text-graphite">Held-out questions · no hints · no chat help</span>
-        <span role="timer" className={"ml-auto font-mono font-bold tabular-nums " + (left <= 60 ? "text-accent" : "text-ink")} aria-label={`Time left: ${Math.floor(Math.max(0, left) / 60)} minutes`}>
+        <span role="timer" className={"ml-auto font-mono font-bold tabular-nums " + (left <= 60 ? "text-danger" : "text-ink")} aria-label={`Time left: ${Math.floor(Math.max(0, left) / 60)} minutes`}>
           {clock(left)} left
         </span>
       </div>
@@ -523,7 +524,7 @@ function CheckRun({ skill, onDone, onBack }: { skill: M.SkillView; onDone: () =>
           </div>
         )}
         {phase.kind === "question" && (
-          <div className="rounded-panel bg-surface p-5 border border-line sm:p-7">
+          <div className={studioCard + " p-5 sm:p-7"}>
             <QuestionCard
               key={phase.question.question_id}
               question={phase.question}
@@ -539,13 +540,13 @@ function CheckRun({ skill, onDone, onBack }: { skill: M.SkillView; onDone: () =>
         {phase.kind === "done" && (
           <div className="space-y-5">
             <MasteryDecisionCard decision={phase.decision} certifiedBy={phase.certifiedBy} />
-            <div aria-live="polite" className="rounded-panel border border-rule bg-surface p-5">
-              <h2 className="font-bold">Your plan</h2>
+            <div aria-live="polite" className={studioCard + " p-5"}>
+              <h2 className="text-headline-sm">Your plan</h2>
               {plan?.state === "saving" && <Loading label="Updating your plan…" />}
               {plan?.state === "error" && <ErrorNote message={plan.message} />}
               {plan?.state === "done" && (plan.diff ? <DiffView diff={plan.diff} skills={data.skills} /> : <p className="text-graphite">No plan change from this check.</p>)}
             </div>
-            <button type="button" onClick={onBack} className="h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+            <button type="button" onClick={onBack} className={pillDark}>
               {phase.decision.outcome === "mastered" ? "Back to practice" : phase.decision.outcome === "almost" ? "Back (second round is ready)" : "Back to practice on what's missing"}
             </button>
           </div>

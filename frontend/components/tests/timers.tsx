@@ -34,16 +34,16 @@ export function Countdown({ leftSec, totalSec, label = "Time left" }: { leftSec:
         <span
           role="timer"
           aria-label={`${label}: ${Math.floor(left / 60)} minutes ${Math.round(left % 60)} seconds`}
-          className={"font-mono text-[1.375rem] font-bold tabular-nums " + (low ? "text-accent" : "text-ink")}
+          className={"font-mono text-[1.375rem] font-bold tabular-nums " + (low ? "text-danger" : "text-ink")}
         >
           {clock(left)}
         </span>
       </p>
       <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-rule" aria-hidden>
-        <div className={"h-full transition-[width] duration-1000 ease-linear " + (low ? "bg-accent" : "bg-ink")} style={{ width: `${share * 100}%` }} />
+        <div className={"h-full transition-[width] duration-1000 ease-linear " + (low ? "bg-danger" : "bg-ink")} style={{ width: `${share * 100}%` }} />
       </div>
       {low && left > 0 && (
-        <p className="mt-1 text-[0.8125rem] font-bold text-accent" aria-live="assertive">
+        <p className="mt-1 text-body-sm font-bold text-danger" aria-live="assertive">
           Less than a minute left
         </p>
       )}
@@ -60,7 +60,7 @@ export function QuestionTimer({ sinceMs, expectedSec, now }: { sinceMs: number; 
     <span
       className={
         "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[0.8125rem] font-bold tabular-nums " +
-        (slow ? "border-accent text-accent" : over ? "border-ink text-ink" : "border-rule text-graphite")
+        (slow ? "border-warning text-warning" : over ? "border-ink text-ink" : "border-rule text-graphite")
       }
       title={exp ? `Most students answer this in about ${aim(exp)}.` : undefined}
     >

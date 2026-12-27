@@ -9,12 +9,12 @@ import { LANGUAGES, loadLanguage } from "@/lib/languages";
 import { clearSession, getSession } from "@/lib/session";
 import { useAsync } from "@/lib/use-async";
 import { ErrorNote } from "@/components/ui/states";
+import { pillDark, studioCard } from "@/components/studio/styles";
 import { BuddyMarkdown } from "./buddy-markdown";
 import { ListenButton } from "./listen-button";
 import { PageHeader, PageSkeleton } from "./page-bits";
 
 const languages = LANGUAGES.filter((entry) => isCoachingLanguage(entry.code));
-const primary = "min-h-11 rounded-field bg-ink px-4 py-2 font-bold text-white hover:bg-accent-strong disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 const textLink = "font-bold text-accent-strong underline underline-offset-4";
 
 function isCoachingLanguage(value: string): value is CoachingLanguage {
@@ -52,7 +52,7 @@ function Quiz({ question, language, busy, onAnswer, action }: {
           </label>
         ))}
       </fieldset>
-      <button disabled={busy} className={primary}>{busy ? "Checking…" : action}</button>
+      <button disabled={busy} className={pillDark}>{busy ? "Checking…" : action}</button>
     </form>
   );
 }
@@ -89,9 +89,9 @@ function Explanation({ value, studentId, busy, onContinue }: {
           </>
         )}
         <div className="flex flex-wrap items-center gap-4">
-          {value.prism_available && <button className={primary} disabled={busy || !answer.trim()}>{busy ? "Choosing a question…" : "Get feedback and practise"}</button>}
+          {value.prism_available && <button className={pillDark} disabled={busy || !answer.trim()}>{busy ? "Choosing a question…" : "Get feedback and practise"}</button>}
           <button type="button" onClick={() => onContinue()} disabled={busy}
-            className={value.prism_available ? `${textLink} min-h-11 disabled:opacity-50` : primary}>
+            className={value.prism_available ? `${textLink} min-h-11 disabled:opacity-50` : pillDark}>
             {value.prism_available ? "Skip to practice" : "Continue to practice"}
           </button>
         </div>
@@ -239,8 +239,8 @@ export function CoachingScreen() {
           </li>
         ))}
       </ol>
-      <section className="space-y-3 rounded-panel border border-line bg-surface p-4 sm:p-6" aria-labelledby="coaching-step">
-        <h2 id="coaching-step" className="text-xl font-extrabold focus:outline-none" ref={heading} tabIndex={-1}>
+      <section className={studioCard + " space-y-3 p-5 sm:p-6"} aria-labelledby="coaching-step">
+        <h2 id="coaching-step" className="text-headline focus:outline-none" ref={heading} tabIndex={-1}>
           {step.kind === "done" ? (step.grade.correct ? "That’s right" : "Here’s what to revisit") : titles[current]}
         </h2>
         {error && <ErrorNote message={error} />}

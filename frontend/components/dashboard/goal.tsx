@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { GoogleAccount } from "@/components/auth/google-account";
+import { pillDark, pillOutline, studioCard } from "@/components/studio/styles";
 import { ApiError, dashboardApi, onboardingApi, type PlanDiff, type PlanVersion } from "@/lib/api";
 import { post } from "@/lib/api/http";
 import { clearSession } from "@/lib/session";
@@ -71,30 +72,33 @@ export function GoalScreen() {
   }
 
   return (
-    <div>
+    <div className="space-y-6">
       <PageHeader title="Goal" subtitle="What you're working towards, and the time you have for it" />
-      <div className="mt-6 border-t border-line" />
 
-      <section aria-labelledby="goal-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-        <h2 id="goal-h" className="text-[0.9375rem] text-graphite">
-          Your goal
-        </h2>
-        <p className="mt-1 text-2xl font-extrabold">{o.goal_name}</p>
-        {o.goal_text && <p className="mt-2 text-graphite italic">&ldquo;{o.goal_text}&rdquo;</p>}
-        <h3 className="mt-5 font-bold">What this goal needs</h3>
-        <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
-          {data.goal_requirements.map((g) => (
-            <li key={g.skill_id} className="flex justify-between gap-3 border-b border-line py-2">
-              <span>{g.name}</span>
-              <span className="whitespace-nowrap text-graphite">needs {pct(g.required_level)}</span>
-            </li>
-          ))}
-        </ul>
-        <ChangeGoal />
+      <section aria-labelledby="goal-h" className={studioCard + " overflow-hidden"}>
+        <div className="bg-sage-container p-5 sm:p-6">
+          <h2 id="goal-h" className="text-label text-on-sage">
+            Your goal
+          </h2>
+          <p className="mt-1 text-headline">{o.goal_name}</p>
+          {o.goal_text && <p className="mt-2 text-graphite italic">&ldquo;{o.goal_text}&rdquo;</p>}
+        </div>
+        <div className="p-5 sm:p-6">
+          <h3 className="text-headline-sm">What this goal needs</h3>
+          <ul className="mt-2 grid gap-x-6 gap-y-1 sm:grid-cols-2">
+            {data.goal_requirements.map((g) => (
+              <li key={g.skill_id} className="flex justify-between gap-3 border-b border-line py-2">
+                <span>{g.name}</span>
+                <span className="shrink-0 text-graphite">needs {pct(g.required_level)}</span>
+              </li>
+            ))}
+          </ul>
+          <ChangeGoal />
+        </div>
       </section>
 
-      <section aria-labelledby="time-h" className="mt-6 rounded-panel border border-line bg-surface p-5 sm:p-6">
-        <h2 id="time-h" className="text-lg font-extrabold">
+      <section aria-labelledby="time-h" className={studioCard + " p-5 sm:p-6"}>
+        <h2 id="time-h" className="text-headline">
           Study time
         </h2>
         <div className="mt-4 flex flex-wrap items-center gap-4">
@@ -118,7 +122,7 @@ export function GoalScreen() {
             type="button"
             disabled={hours === o.hours_per_week || time.save.state === "saving"}
             onClick={() => void time.run(() => dashboardApi.updateHours(studentId, hours))}
-            className="h-11 rounded-field bg-accent px-5 font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+            className={pillDark}
           >
             {time.save.state === "saving" ? "Updating…" : "Save"}
           </button>
@@ -127,7 +131,7 @@ export function GoalScreen() {
       </section>
 
       <GoogleAccount key={studentId} />
-      <button type="button" onClick={() => void signOut()} className="mt-8 h-11 rounded-field border border-rule bg-surface px-5 font-bold hover:border-ink">
+      <button type="button" onClick={() => void signOut()} className={pillOutline}>
         Sign out
       </button>
     </div>
@@ -148,7 +152,7 @@ function ChangeGoal() {
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
-        className="h-10 rounded-field border border-rule px-4 text-[0.9375rem] font-bold hover:border-ink"
+        className={pillOutline}
       >
         {open ? "Keep this goal" : "Change goal"}
       </button>
@@ -177,7 +181,7 @@ function ChangeGoal() {
             type="button"
             disabled={picked === current || save.state === "saving"}
             onClick={() => void run(() => dashboardApi.updateGoal(studentId, picked)).then((ok) => ok && setOpen(false))}
-            className="mt-3 h-11 rounded-field bg-accent px-5 font-bold text-white hover:bg-accent-strong disabled:opacity-50"
+            className={pillDark + " mt-3"}
           >
             {save.state === "saving" ? "Updating…" : "Switch to this goal"}
           </button>

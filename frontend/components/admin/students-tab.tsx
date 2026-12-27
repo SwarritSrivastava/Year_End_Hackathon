@@ -15,6 +15,7 @@ import {
 import { useAsync } from "@/lib/use-async";
 import { EmptyNote, ErrorNote, Loading } from "@/components/ui/states";
 import { pct, stamp } from "@/components/dashboard/format";
+import { selectedTab, studioCard, tabControl, tabGroup, unselectedTab } from "@/components/studio/styles";
 import { AuditList, btnPrimary, btnQuiet, btnSecondary, Card, Field, inputCls, Pill, PlanChange, Readiness, trigger } from "./ui";
 
 type Names = Record<string, string>;
@@ -38,7 +39,7 @@ export function StudentsTab({ focus }: { focus: string | null }) {
     <div className="grid gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.6fr)]">
       <section aria-labelledby="st-h">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 id="st-h" className="text-xl font-extrabold">
+          <h2 id="st-h" className="text-headline">
             Students
           </h2>
           <span className="text-[0.875rem] text-graphite">{list.data ? `${list.data.length} with a profile` : ""}</span>
@@ -51,14 +52,14 @@ export function StudentsTab({ focus }: { focus: string | null }) {
         {list.error && <ErrorNote message={list.error} onRetry={list.retry} />}
         {list.data?.length === 0 && <EmptyNote>No student has finished setup yet.</EmptyNote>}
         {rows.length > 0 && (
-          <ul className="mt-3 max-h-[44rem] divide-y divide-rule overflow-y-auto rounded-panel bg-surface border border-line">
+          <ul className={studioCard + " mt-3 max-h-[44rem] divide-y divide-line overflow-y-auto"}>
             {rows.map((s) => (
               <li key={s.student_id}>
                 <button
                   type="button"
                   onClick={() => setOpen(s.student_id)}
                   aria-current={open === s.student_id ? "true" : undefined}
-                  className={"w-full px-4 py-3 text-left hover:bg-chalk " + (open === s.student_id ? "bg-chalk shadow-[inset_3px_0_0_var(--color-accent)]" : "")}
+                  className={"w-full px-4 py-3 text-left hover:bg-panel-hover " + (open === s.student_id ? "bg-panel" : "")}
                 >
                   <span className="flex items-baseline justify-between gap-2">
                     <span className="font-bold">{s.name}</span>
@@ -111,21 +112,21 @@ function StudentPanel({ id, content, onChanged }: { id: string; content: AdminCo
 
   return (
     <div className="space-y-4">
-      <div className="rounded-panel bg-surface p-5 border border-line">
+      <div className={studioCard + " p-5"}>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="text-2xl font-extrabold">{d.name}</h2>
-            <p className="text-graphite">
+          <div className="min-w-0">
+            <h2 className="text-headline break-words">{d.name}</h2>
+            <p className="break-words text-graphite">
               {d.email} · {goalName}
             </p>
           </div>
           <div className="text-right">
             <p className="text-[0.875rem] text-graphite">Ready for the goal</p>
-            <p className="text-2xl font-extrabold">{pct(d.progress.readiness)}</p>
+            <p className="text-display-sm tabular-nums">{pct(d.progress.readiness)}</p>
             <p className="text-[0.8125rem] text-graphite">plan v{d.plan.version}</p>
           </div>
         </div>
-        <div role="tablist" aria-label="Student sections" className="mt-4 flex gap-1 overflow-x-auto border-b border-rule">
+        <div role="tablist" aria-label="Student sections" className={tabGroup + " mt-4 flex-wrap rounded-card sm:rounded-full"}>
           {(
             [
               ["profile", "Profile"],
@@ -140,7 +141,7 @@ function StudentPanel({ id, content, onChanged }: { id: string; content: AdminCo
               role="tab"
               aria-selected={sub === k}
               onClick={() => setSub(k)}
-              className={"-mb-px h-10 shrink-0 border-b-[3px] px-3 text-[0.9375rem] font-bold whitespace-nowrap " + (sub === k ? "border-accent" : "border-transparent text-graphite hover:text-ink")}
+              className={tabControl + (sub === k ? selectedTab : unselectedTab)}
             >
               {label}
             </button>

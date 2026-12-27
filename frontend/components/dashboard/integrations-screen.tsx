@@ -3,6 +3,7 @@
 import { dashboardApi } from "@/lib/api";
 import { useAsync } from "@/lib/use-async";
 import { ErrorNote } from "@/components/ui/states";
+import { chip, studioCard } from "@/components/studio/styles";
 import { useScreenContext } from "./context";
 import { PageHeader, PageSkeleton } from "./page-bits";
 
@@ -29,11 +30,11 @@ export function IntegrationsScreen() {
         title="Integrations"
         subtitle={`${data.data.ready} of ${data.data.total} Sarvam integrations are ready on this server. Core tutoring needs only an API key; the rest are optional extras.`}
       />
-      <ul className="mt-6 divide-y divide-line rounded-panel border border-line bg-surface px-5 sm:px-6">
+      <ul className={studioCard + " mt-6 divide-y divide-line px-5 sm:px-6"}>
         {data.data.items.map((i) => (
           <li key={i.id} className="flex flex-wrap items-start justify-between gap-3 py-4">
             <div className="min-w-0 max-w-xl">
-              <p className="font-extrabold">{i.name}</p>
+              <p className="text-headline-sm">{i.name}</p>
               <p className="text-[0.9375rem] text-graphite">{i.purpose}</p>
               <p className="mt-1 text-[0.9375rem]">
                 <span className="font-bold">Try it:</span> {i.where}
@@ -41,11 +42,9 @@ export function IntegrationsScreen() {
               {i.status === "setup" && i.hint && <p className="mt-1 text-[0.9375rem] text-graphite">{i.hint}</p>}
             </div>
             <span
-              className={
-                "shrink-0 rounded-full px-2.5 py-1 text-[0.8125rem] font-extrabold " +
-                (i.status === "ready" ? "bg-good/10 text-good" : "bg-rule/60 text-graphite")
-              }
+              className={chip + (i.status === "ready" ? " border border-good/25" : " border border-line")}
             >
+              <span aria-hidden className={"size-2 rounded-full " + (i.status === "ready" ? "bg-good" : "bg-warning")} />
               {i.status === "ready" ? "Ready" : "Needs setup"}
             </span>
           </li>

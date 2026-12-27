@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { DubAudio } from "@/components/dashboard/dubbed-lesson";
+import { studioCard } from "@/components/studio/styles";
+import { ErrorNote, Loading } from "@/components/ui/states";
 import { lessonDubApi, type DubStatus } from "@/lib/api/lesson-dub";
 import { readBase64 } from "@/lib/read-base64";
 import { useAsync } from "@/lib/use-async";
-import { btnPrimary } from "./ui";
+import { btnPrimary, btnSecondary } from "./ui";
 
 export function LessonDubTab() {
   const current = useAsync(lessonDubApi.status, []);
@@ -37,14 +39,14 @@ export function LessonDubTab() {
   }
 
   return (
-    <section className="max-w-2xl space-y-3 rounded-panel border border-line bg-surface p-5">
-      <h2 className="text-lg font-extrabold">Abstraction and program structure</h2>
+    <section className={studioCard + " max-w-2xl space-y-3 p-5 sm:p-6"}>
+      <h2 className="text-headline">Abstraction and program structure</h2>
       <p className="text-sm text-graphite">
         Generate the lesson’s English intro with Bulbul and dub it into Hindi and Tamil, or upload your own original
         recording instead. This uses Sarvam credits.
       </p>
-      {current.loading && !state && <p role="status">Loading the dubbing job…</p>}
-      {current.error && !updated && <p role="alert">{current.error}</p>}
+      {current.loading && !state && <Loading label="Loading the dubbing job…" />}
+      {current.error && !updated && <ErrorNote message={current.error} onRetry={current.retry} />}
       {state && !state.enabled && <p>Lesson dubbing is off.</p>}
       {state?.enabled && <>
         <p role="status">Status: {state.published ? "published" : state.status.replaceAll("_", " ")}</p>
@@ -67,9 +69,9 @@ export function LessonDubTab() {
             onClick={() => void run("publish")}>Publish recordings</button>}
         </div>
       </>}
-      <button type="button" className="font-bold text-accent underline" disabled={busy}
+      <button type="button" className={btnSecondary} disabled={busy}
         onClick={() => void run("check")}>{busy ? "Working…" : "Check status"}</button>
-      {error && <p role="alert" className="text-danger">{error}</p>}
+      {error && <ErrorNote message={error} />}
     </section>
   );
 }

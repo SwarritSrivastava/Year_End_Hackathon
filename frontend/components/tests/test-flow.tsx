@@ -7,7 +7,8 @@ import { dashboardApi, type PlanDiff } from "@/lib/api";
 import * as M from "@/lib/mastery/client";
 import * as T from "@/lib/mastery/scheduled-tests";
 import { clearSession, getSession } from "@/lib/session";
-import { Wordmark } from "@/components/brand/logo-mark";
+import { StudioHeader } from "@/components/studio/header";
+import { pageTitle, pillDark, pillOutline, pillQuiet, studioCard } from "@/components/studio/styles";
 import { QuestionCard, type SubmitExtra } from "@/components/diagnostic/question-card";
 import { Kbd } from "@/components/diagnostic/diagnostic-intro";
 import { DiffView } from "@/components/dashboard/page-bits";
@@ -263,39 +264,30 @@ export function TestFlow() {
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-rule bg-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-          <Wordmark />
-          <div className="flex items-center gap-4 text-[0.9375rem]">
-            <button type="button" onClick={exit} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
-              {running ? (
-                <>
-                  Save<span className="hidden sm:inline"> and exit</span>
-                </>
-              ) : (
-                "Back to my plan"
-              )}
+      <StudioHeader>
+        <div className="flex flex-wrap items-center gap-1">
+          <button type="button" onClick={exit} className={pillQuiet}>
+            {running ? "Save and exit" : "Back to my plan"}
+          </button>
+          {!running && (
+            <button
+              type="button"
+              onClick={() => {
+                clearSession();
+                router.replace("/login");
+              }}
+              className={pillOutline}
+            >
+              Sign out
             </button>
-            {!running && (
-              <button
-                type="button"
-                onClick={() => {
-                  clearSession();
-                  router.replace("/login");
-                }}
-                className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink"
-              >
-                Sign out
-              </button>
-            )}
-          </div>
+          )}
         </div>
-      </header>
+      </StudioHeader>
 
       {running && record && left !== null ? (
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-5 pb-16 sm:px-8 lg:grid-cols-[17rem_1fr] lg:gap-14 lg:pt-12">
-          <aside aria-label="Test progress">
-            <p className="font-bold">Topic test</p>
+          <aside aria-label="Test progress" className="self-start rounded-card bg-panel p-4">
+            <p className="text-headline-sm">Topic test</p>
             <p className="mt-1 text-[0.9375rem] text-graphite">
               {answeredCount} of {record.item_ids.length} answered
             </p>
@@ -321,8 +313,8 @@ export function TestFlow() {
                             aria-current={here ? "step" : undefined}
                             aria-label={`Question ${numberOf(qid)}, ${answered ? "answered" : "not answered"}`}
                             className={
-                              "size-10 rounded-[8px] border text-[0.9375rem] font-bold tabular-nums " +
-                              (here ? "border-accent bg-accent text-white" : answered ? "border-ink bg-ink text-white" : "border-[#e6e6e6] bg-white hover:border-ink")
+                              "size-10 rounded-full border text-label tabular-nums " +
+                              (here ? "border-ink bg-ink text-white" : answered ? "border-good/20 bg-good-wash text-good" : "border-line bg-surface hover:border-ink")
                             }
                           >
                             {numberOf(qid)}
@@ -336,14 +328,14 @@ export function TestFlow() {
             </nav>
             <p className="mt-4 flex gap-4 text-[0.8125rem] text-graphite">
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="size-3 rounded-[3px] bg-ink" /> Answered
+                <span aria-hidden className="size-3 rounded-full border border-good/20 bg-good-wash" /> Answered
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span aria-hidden className="size-3 rounded-[3px] border border-[#cfcfcf] bg-white" /> Not answered
+                <span aria-hidden className="size-3 rounded-full border border-rule bg-surface" /> Not answered
               </span>
             </p>
             {phase.kind === "question" && (
-              <button type="button" onClick={goReview} className="mt-6 h-11 w-full rounded-field border border-ink font-bold hover:bg-chalk">
+              <button type="button" onClick={goReview} className={pillOutline + " mt-6 w-full"}>
                 Review and submit
               </button>
             )}
@@ -356,7 +348,7 @@ export function TestFlow() {
                   {sections.length > 1 ? ` · Section ${sectionOf(phase.question.question_id)}` : ""}
                 </p>
                 {saved.drafts[phase.question.question_id] && (
-                  <p className="mb-4 rounded-[8px] border border-[#e6e6e6] bg-white px-4 py-3 text-[0.9375rem]">
+                  <p className="mb-4 rounded-field bg-panel px-4 py-3 text-body-sm">
                     You answered this one already. Answer again to change it, or pick another question.
                   </p>
                 )}
@@ -373,7 +365,7 @@ export function TestFlow() {
               </>
             ) : (
               <section aria-labelledby="review-heading-live">
-                <h1 id="review-heading-live" tabIndex={-1} className="text-[1.875rem] leading-tight font-extrabold tracking-tight focus:outline-none">
+                <h1 id="review-heading-live" tabIndex={-1} className={pageTitle + " focus:outline-none"}>
                   Ready to submit?
                 </h1>
                 <p className="mt-2 text-graphite">
@@ -381,19 +373,19 @@ export function TestFlow() {
                   {answeredCount < record.item_ids.length ? " Questions left blank are not counted. Pick a number on the left to go back to any question." : " You can still go back to any question and change your answer."}
                 </p>
                 {confirming ? (
-                  <div className="mt-6 rounded-[8px] border border-[#e6e6e6] bg-white p-5">
+                  <div className={studioCard + " mt-6 p-5"}>
                     <p className="font-bold">Submit the test now? You can&apos;t change answers after this.</p>
                     <div className="mt-4 flex flex-wrap gap-3">
-                      <button type="button" onClick={() => void finish("finished")} className="h-11 rounded-field bg-accent px-5 font-bold text-white hover:bg-accent-strong">
+                      <button type="button" onClick={() => void finish("finished")} className={pillDark}>
                         Yes, submit
                       </button>
-                      <button type="button" onClick={() => setConfirming(false)} className="h-11 rounded-field border border-ink px-5 font-bold hover:bg-chalk">
+                      <button type="button" onClick={() => setConfirming(false)} className={pillOutline}>
                         Not yet
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setConfirming(true)} className="mt-6 h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+                  <button type="button" onClick={() => setConfirming(true)} className={pillDark + " mt-6"}>
                     Submit test
                   </button>
                 )}
@@ -425,7 +417,7 @@ function Intro({ spec, names, onStart }: { spec: Spec; names: Record<string, str
   return (
     <section aria-labelledby="intro-heading">
       <p className="font-bold text-accent">Topic test</p>
-      <h1 id="intro-heading" tabIndex={-1} className="mt-1 text-[1.875rem] leading-tight font-extrabold tracking-tight focus:outline-none sm:text-[2.125rem]">
+      <h1 id="intro-heading" tabIndex={-1} className={pageTitle + " mt-1 focus:outline-none"}>
         {spec.skill_ids.map((s) => names[s] ?? s).join(" + ") || spec.title}
       </h1>
       <p className="mt-2 max-w-[38rem] text-graphite">You just studied this topic. This short test checks how much of it stuck. Only tests like this one change your skill %, and your plan adjusts to the result.</p>
@@ -437,7 +429,7 @@ function Intro({ spec, names, onStart }: { spec: Spec; names: Record<string, str
         <Rule title="Save and exit if you must.">Your answers and the time used stay saved. When time runs out, the test is submitted as it is.</Rule>
       </ul>
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <button type="button" onClick={onStart} className="h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+        <button type="button" onClick={onStart} className={pillDark}>
           Start the test
         </button>
         <p className="hidden text-[0.9375rem] text-graphite sm:block">
@@ -472,7 +464,7 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
   return (
     <article aria-labelledby="result-heading">
       <p className="font-bold text-accent">Topic test result</p>
-      <h1 id="result-heading" tabIndex={-1} className="mt-1 text-[1.875rem] leading-tight font-extrabold tracking-tight focus:outline-none sm:text-[2.125rem]">
+      <h1 id="result-heading" tabIndex={-1} className={pageTitle + " mt-1 focus:outline-none"}>
         {r.correct} of {rec.item_ids.length} right
       </h1>
       <p className="mt-2 text-graphite">
@@ -482,7 +474,7 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
       </p>
 
       <section aria-labelledby="skills-heading" className="mt-8">
-        <h2 id="skills-heading" className="text-[1.375rem] font-extrabold">
+        <h2 id="skills-heading" className="text-headline">
           What it changed
         </h2>
         {r.skills.length === 0 ? (
@@ -492,7 +484,7 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
             {r.skills.map((s) => {
               const speedPts = Math.round((s.after - s.without_speed) * 100);
               return (
-                <li key={s.skill_id} className="rounded-panel border border-rule bg-surface px-5 py-4">
+                <li key={s.skill_id} className={studioCard + " px-5 py-4"}>
                   <p className="font-bold">{s.name}</p>
                   <p className="mt-1">
                     Estimate {pct(s.before)} → <span className="font-bold">{pct(s.after)}</span>{" "}
@@ -512,10 +504,10 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
 
       {r.by_kc.length > 0 && (
         <section aria-labelledby="concepts-heading" className="mt-10">
-          <h2 id="concepts-heading" className="text-[1.375rem] font-extrabold">
+          <h2 id="concepts-heading" className="text-headline">
             Concept by concept
           </h2>
-          <ul className="mt-3 divide-y divide-rule rounded-[8px] border border-[#e6e6e6] bg-white">
+          <ul className={studioCard + " mt-3 divide-y divide-line"}>
             {r.by_kc.map((k) => (
               <li key={`${k.skill_id}|${k.kc_id}`} className="flex items-center justify-between gap-4 px-5 py-3">
                 <span>{k.name}</span>
@@ -530,18 +522,18 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
 
       {(r.sure_wrong > 0 || r.mistakes.length > 0) && (
         <section aria-labelledby="watch-heading" className="mt-10">
-          <h2 id="watch-heading" className="text-[1.375rem] font-extrabold">
+          <h2 id="watch-heading" className="text-headline">
             What to work on
           </h2>
           <div className="mt-3 space-y-3">
             {r.sure_wrong > 0 && (
-              <p className="rounded-[8px] border border-[#e6e6e6] bg-white px-5 py-4">
+              <p className={studioCard + " px-5 py-4"}>
                 You were sure on {r.sure_wrong} {r.sure_wrong === 1 ? "answer" : "answers"} that turned out wrong. These are the ones to look at first:
                 being sure and wrong usually means a rule was learnt the wrong way, not just forgotten.
               </p>
             )}
             {r.mistakes.map((mm) => (
-              <p key={mm.misconception_id} className="rounded-[8px] border border-[#e6e6e6] bg-white px-5 py-4">
+              <p key={mm.misconception_id} className={studioCard + " px-5 py-4"}>
                 <span className="font-bold">{mm.text}.</span>{" "}
                 <span className="text-graphite">
                   Came up {mm.count === 1 ? "once" : `${mm.count} times`} in this test. Your plan adds a short revision on it.
@@ -554,12 +546,12 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
 
       {r.review.length > 0 && (
         <section aria-labelledby="review-heading" className="mt-10">
-          <h2 id="review-heading" className="text-[1.375rem] font-extrabold">
+          <h2 id="review-heading" className="text-headline">
             Review each question
           </h2>
           <ol className="mt-3 space-y-3">
             {r.review.map((a, i) => (
-              <li key={a.item_id} className="rounded-[8px] border border-[#e6e6e6] bg-white px-5 py-4">
+              <li key={a.item_id} className={studioCard + " px-5 py-4"}>
                 <p className="text-[0.9375rem] text-graphite">
                   Question {i + 1} · {a.kc_names.join(", ")}
                 </p>
@@ -578,10 +570,10 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
       )}
 
       <section aria-labelledby="answers-heading" className="mt-10">
-        <h2 id="answers-heading" className="text-[1.375rem] font-extrabold">
+        <h2 id="answers-heading" className="text-headline">
           Time and speed
         </h2>
-        <div className="mt-3 overflow-x-auto rounded-panel border border-rule bg-surface">
+        <div className={studioCard + " mt-3 overflow-x-auto"}>
           <table className="w-full text-left text-[0.9375rem]">
             <thead className="border-b border-rule bg-chalk text-graphite">
               <tr>
@@ -625,7 +617,7 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
         </p>
       </section>
 
-      <section aria-labelledby="plan-heading" aria-live="polite" className="mt-10 rounded-panel border border-rule bg-surface p-5">
+      <section aria-labelledby="plan-heading" aria-live="polite" className={studioCard + " mt-10 p-5"}>
         <h2 id="plan-heading" className="font-bold">
           Your plan
         </h2>
@@ -645,10 +637,10 @@ function Result({ r, names, plan, onRetryPlan }: { r: T.TestResult; names: Recor
       </section>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/dashboard" className="inline-flex h-12 items-center rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+        <Link href="/dashboard" className={pillDark}>
           Back to today
         </Link>
-        <Link href="/dashboard/plan?view=changes" className="inline-flex h-12 items-center rounded-field border border-ink px-5 font-bold hover:bg-chalk">
+        <Link href="/dashboard/plan?view=changes" className={pillOutline}>
           See plan changes
         </Link>
       </div>

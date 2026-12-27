@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { phi } from "@/lib/mastery/irt";
 import { SPEED_EXPLAINER } from "@/components/tests/timers";
+import { pageTitle, pillDark, studioCard } from "@/components/studio/styles";
 import { diagnosticApi, type DiagnosticResult, type PlanStep, type SkillResult, type SkillResultStatus } from "@/lib/api";
 
 const pct = (x: number) => `${Math.min(99, Math.round(x * 100))}%`;
@@ -61,7 +62,7 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
 
   return (
     <article aria-labelledby="result-heading">
-      <h1 id="result-heading" tabIndex={-1} className="text-[1.875rem] leading-tight font-extrabold tracking-tight focus:outline-none sm:text-[2.125rem]">
+      <h1 id="result-heading" tabIndex={-1} className={pageTitle + " focus:outline-none"}>
         Here&apos;s where you stand
       </h1>
       <p className="mt-2 text-graphite">
@@ -75,14 +76,14 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
       <BuddyNote studentId={studentId} result={result} />
 
       <section aria-labelledby="skills-heading" className="mt-10">
-        <h2 id="skills-heading" className="text-[1.375rem] font-extrabold">
+        <h2 id="skills-heading" className="text-headline">
           Skill by skill
         </h2>
         <p className="mt-1 text-[0.9375rem] text-graphite">
           The filled bar is your estimate after the test and the light band is how unsure it still is. The red line is what the goal needs. The small notch is
           the starting guess from your own rating, which never counts as proof.
         </p>
-        <ul className="mt-4 divide-y divide-rule rounded-panel border border-rule bg-surface">
+        <ul className={studioCard + " mt-4 divide-y divide-line"}>
           {result.skills.map((s) => (
             <SkillRow key={s.skill_id} s={s} names={Object.fromEntries(result.skills.map((x) => [x.skill_id, x.name]))} />
           ))}
@@ -95,12 +96,12 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
 
       {mismatches.length > 0 && (
         <section aria-labelledby="claims-heading" className="mt-10">
-          <h2 id="claims-heading" className="text-[1.375rem] font-extrabold">
+          <h2 id="claims-heading" className="text-headline">
             Your self-rating vs the test
           </h2>
           <ul className="mt-3 space-y-3">
             {mismatches.map((s) => (
-              <li key={s.skill_id} className="rounded-panel border border-rule bg-surface px-5 py-4">
+              <li key={s.skill_id} className={studioCard + " px-5 py-4"}>
                 <p className="font-bold">{s.name}</p>
                 <p className="mt-1 text-graphite">
                   You said &ldquo;{CLAIM_LABEL(s.claimed!)}&rdquo;; the test puts you at {pct(s.mastery)}.{" "}
@@ -118,7 +119,7 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
       )}
 
       <section aria-labelledby="plan-heading" className="mt-10">
-        <h2 id="plan-heading" className="text-[1.375rem] font-extrabold">
+        <h2 id="plan-heading" className="text-headline">
           Where your plan starts now
         </h2>
         {result.plan_changes.length > 0 ? (
@@ -137,7 +138,7 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
         )}
         <ol className="mt-4 space-y-3">
           {result.plan_start.map((p, i) => (
-            <li key={p.skill_id} className={"flex gap-4 rounded-panel border bg-surface px-5 py-4 " + (p.action === "skip" ? "border-dashed border-rule" : "border-rule")}>
+            <li key={p.skill_id} className={studioCard + " flex gap-4 px-5 py-4 " + (p.action === "skip" ? "border-dashed" : "")}>
               <span className={"text-[1.25rem] font-extrabold " + (p.action === "skip" ? "text-graphite" : "")}>{p.action === "skip" ? "–" : i + 1}</span>
               <div>
                 <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
@@ -152,7 +153,7 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
       </section>
 
       <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-rule pt-6">
-        <Link href="/dashboard" className="inline-flex h-12 items-center rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+        <Link href="/dashboard" className={pillDark}>
           Open my plan
         </Link>
       </div>
@@ -164,7 +165,7 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
 function Readiness({ before, after }: { before: number; after: number }) {
   const delta = Math.round((after - before) * 100);
   return (
-    <section aria-labelledby="readiness-heading" className="mt-8 rounded-panel border-2 border-ink bg-surface p-5 sm:p-6">
+    <section aria-labelledby="readiness-heading" className="mt-8 rounded-card bg-sage-container p-5 sm:p-6">
       <h2 id="readiness-heading" className="text-graphite">
         Ready for this goal
       </h2>
@@ -201,7 +202,7 @@ function BuddyNote({ studentId, result }: { studentId: string; result: Diagnosti
   }, [load]);
 
   return (
-    <section aria-labelledby="note-heading" aria-busy={state.kind === "loading"} className="mt-6 rounded-panel border border-rule bg-surface p-5">
+    <section aria-labelledby="note-heading" aria-busy={state.kind === "loading"} className={studioCard + " mt-6 p-5"}>
       <h2 id="note-heading" className="font-bold">
         From Manabi
       </h2>
@@ -234,7 +235,7 @@ export function SpeedNote({ speed, title = "Speed" }: { speed: NonNullable<Diagn
   if (!timed) return null;
   return (
     <section aria-labelledby="speed-heading" className="mt-10">
-      <h2 id="speed-heading" className="text-[1.375rem] font-extrabold">
+      <h2 id="speed-heading" className="text-headline">
         {title}
       </h2>
       <p className="mt-2">
@@ -261,7 +262,7 @@ function Patterns({ result }: { result: DiagnosticResult }) {
   if (!pats.length && (result.calibration === null || result.calibration === undefined)) return null;
   return (
     <section aria-labelledby="patterns-heading" className="mt-10">
-      <h2 id="patterns-heading" className="text-[1.375rem] font-extrabold">
+      <h2 id="patterns-heading" className="text-headline">
         Patterns in your answers
       </h2>
       {pats.length > 0 ? (
@@ -339,7 +340,7 @@ function SkillRow({ s, names }: { s: SkillResult; names: Record<string, string> 
           />
         )}
         <div className={"absolute inset-y-0 left-0 rounded-full " + (tested ? "bg-ink" : "bg-graphite/40")} style={{ width: pct(s.mastery) }} />
-        <div className="absolute -top-1.5 h-5.5 w-0.5 bg-accent" style={{ left: pct(s.required_level) }} />
+        <div className="absolute -top-1.5 h-5.5 w-0.5 bg-danger" style={{ left: pct(s.required_level) }} />
         <div className="absolute -bottom-2 size-0 -translate-x-1/2 border-x-[5px] border-b-[6px] border-x-transparent border-b-graphite" style={{ left: pct(s.prior) }} />
       </div>
       <p className="mt-3 flex flex-wrap gap-x-4 text-[0.875rem] text-graphite">

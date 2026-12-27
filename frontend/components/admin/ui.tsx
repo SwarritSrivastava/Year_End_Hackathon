@@ -3,19 +3,20 @@
 import type { AuditEntry, PipelineStep, PlanDiff, StepStatus } from "@/lib/api";
 import { pct, stamp, triggerLabel } from "@/components/dashboard/format";
 import { DiffView } from "@/components/dashboard/page-bits";
+import { chip, pillDark, pillOutline, pillQuiet, studioCard } from "@/components/studio/styles";
 
-export const inputCls = "h-10 w-full rounded-field border border-rule bg-surface px-3 text-[0.9375rem] focus:border-ink focus:outline-none";
-export const btnPrimary = "inline-flex h-10 items-center justify-center rounded-field bg-accent px-4 text-[0.9375rem] font-bold text-white hover:bg-accent-strong disabled:opacity-60";
-export const btnSecondary = "inline-flex h-10 items-center justify-center rounded-field border border-rule bg-surface px-4 text-[0.9375rem] font-bold hover:border-ink disabled:opacity-60";
-export const btnQuiet = "inline-flex h-10 items-center justify-center rounded-field px-3 font-bold hover:bg-chalk disabled:opacity-60";
+export const inputCls = "min-h-11 w-full rounded-field border border-rule bg-surface px-3 text-base focus:border-ink";
+export const btnPrimary = pillDark;
+export const btnSecondary = pillOutline;
+export const btnQuiet = pillQuiet;
 
 export function Field({ label, id, hint, children }: { label: string; id: string; hint?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-[0.875rem] font-bold">
+      <label htmlFor={id} className="block text-label">
         {label}
       </label>
-      {hint && <p className="text-[0.8125rem] text-graphite">{hint}</p>}
+      {hint && <p className="text-body-sm text-graphite">{hint}</p>}
       <div className="mt-1">{children}</div>
     </div>
   );
@@ -23,13 +24,13 @@ export function Field({ label, id, hint, children }: { label: string; id: string
 
 export function Card({ title, id, action, children, className = "" }: { title?: string; id?: string; action?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section aria-labelledby={id} className={"rounded-panel bg-surface p-5 border border-line " + className}>
+    <section aria-labelledby={id} className={studioCard + " p-5 sm:p-6 " + className}>
       {(title || action) && (
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           {title && (
-            <h3 id={id} className="font-extrabold">
+            <h2 id={id} className="text-headline-sm">
               {title}
-            </h3>
+            </h2>
           )}
           {action}
         </div>
@@ -40,8 +41,8 @@ export function Card({ title, id, action, children, className = "" }: { title?: 
 }
 
 const STATUS: Record<StepStatus, { label: string; cls: string; mark: string }> = {
-  ok: { label: "Done", cls: "bg-ink text-white", mark: "✓" },
-  warning: { label: "Needs attention", cls: "bg-accent text-white", mark: "!" },
+  ok: { label: "Done", cls: "bg-success-container text-on-success", mark: "✓" },
+  warning: { label: "Needs attention", cls: "bg-pastel-peach text-warning", mark: "!" },
   failed: { label: "Failed", cls: "bg-danger-wash text-danger", mark: "✕" },
 };
 
@@ -55,9 +56,9 @@ export function StatusMark({ status }: { status: StepStatus }) {
 }
 
 export function Pill({ tone = "neutral", children }: { tone?: "neutral" | "good" | "warn" | "bad" | "info"; children: React.ReactNode }) {
-  const dot = { neutral: "bg-rule", good: "bg-ink", warn: "bg-accent", bad: "bg-accent", info: "bg-graphite" }[tone];
+  const dot = { neutral: "bg-rule", good: "bg-success", warn: "bg-warning", bad: "bg-danger", info: "bg-info" }[tone];
   return (
-    <span className="inline-flex items-center gap-1.5 text-[0.8125rem] font-bold whitespace-nowrap">
+    <span className={chip + " border border-line"}>
       <span aria-hidden className={"size-2 rounded-full " + dot} />
       {children}
     </span>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { pillDark, pillOutline, studioCard } from "@/components/studio/styles";
 import type { AnswerResponse, AnswerValue, Confidence, DiagnosticProgress, DiagnosticSession, RenderedQuestion } from "@/lib/api";
 import { FORMAT_LABEL, TypedAnswer, initialResponse, isTyped, responseReady, stemWithGaps } from "./answer-inputs";
 import { Kbd } from "./diagnostic-intro";
@@ -129,7 +130,7 @@ export function QuestionCard({
       >
         <fieldset disabled={feedback !== null}>
           <legend className="contents">
-            <h1 id="question-stem" tabIndex={-1} className="text-[1.5rem] leading-snug font-extrabold focus:outline-none sm:text-[1.75rem]">
+            <h1 id="question-stem" tabIndex={-1} className="text-headline focus:outline-none sm:text-display-sm">
               {question.format === "fill_blank" ? stemWithGaps(question.stem) : question.stem}
             </h1>
           </legend>
@@ -241,10 +242,7 @@ export function QuestionCard({
                     type="button"
                     onClick={() => void send(selected, c.value)}
                     disabled={!ready || busy !== null}
-                    className={
-                      "h-12 rounded-field px-5 font-bold disabled:cursor-not-allowed disabled:opacity-50 " +
-                      (i === 0 ? "bg-accent text-white hover:bg-accent-strong" : "border border-ink bg-surface hover:bg-chalk")
-                    }
+                    className={i === 0 ? pillDark : pillOutline}
                   >
                     {busy === c.value ? "Checking…" : c.label}
                   </button>
@@ -253,7 +251,7 @@ export function QuestionCard({
                   type="button"
                   onClick={() => void send(null, null, true)}
                   disabled={busy !== null}
-                  className="h-12 rounded-field border border-rule bg-surface px-4 font-bold text-graphite hover:border-graphite disabled:opacity-50"
+                  className={pillOutline}
                 >
                   {busy === "skip" ? "Saving…" : (skipLabel ?? "I don't know")}
                 </button>
@@ -323,8 +321,8 @@ function Feedback({
   const label = answer.difficulty_change === "end" ? "See my results" : answer.difficulty_change === "new_skill" && nextSkill ? `Start ${names[nextSkill.skill_id]}` : "Next question";
 
   return (
-    <div className="mt-6 rounded-panel border-2 border-ink bg-surface p-5" aria-live="polite">
-      <h2 id="feedback-heading" tabIndex={-1} className="flex items-center gap-2 text-[1.25rem] font-extrabold focus:outline-none">
+    <div className={studioCard + " mt-6 p-5"} aria-live="polite">
+      <h2 id="feedback-heading" tabIndex={-1} className="flex items-center gap-2 text-headline focus:outline-none">
         <span
           aria-hidden
           className={
@@ -345,7 +343,7 @@ function Feedback({
       )}
       {answer.difficulty_change === "new_skill" && nextSkill && <p className="mt-2 text-graphite">Next up: {names[nextSkill.skill_id]}.</p>}
       <div className="mt-5 flex flex-wrap items-center gap-4">
-        <button type="button" onClick={onContinue} className="h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+        <button type="button" onClick={onContinue} className={pillDark}>
           {label}
         </button>
         <span className="hidden text-[0.875rem] text-graphite sm:inline">

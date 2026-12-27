@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { loadLearn, type LearnTask, type LearnTopic } from "@/lib/content/learn";
 import { pickTopic } from "@/lib/content/lesson-topics";
+import { pageTitle, pillDark, pillOutline } from "@/components/studio/styles";
 import { useDashboard } from "./context";
 import { ReviewQuestions } from "./review-questions";
 import { DubbedLesson } from "./dubbed-lesson";
@@ -70,7 +71,7 @@ export function LessonContent({ topic, standalone = false }: { topic: LearnTopic
         <p className="text-[0.875rem] text-graphite">
           About {topic.minutes} min
         </p>
-        <Title className={standalone ? "text-[2rem] leading-tight font-extrabold" : "text-lg font-extrabold"}>{topic.title}</Title>
+        <Title className={standalone ? pageTitle : "text-headline"}>{topic.title}</Title>
         <p className="mt-2 font-bold">{topic.objective}</p>
         <p className="mt-2">{topic.explanation}</p>
       </div>
@@ -139,7 +140,7 @@ function QuestionRow({ n, q, mark, onMark }: { n: number; q: LearnTopic["questio
       />
       <div className="mt-2 flex flex-wrap gap-2">
         {!shown && (
-          <button type="button" onClick={() => setShown(true)} className="min-h-11 rounded-field bg-ink px-4 font-bold text-white hover:opacity-90">
+          <button type="button" onClick={() => setShown(true)} className={pillDark}>
             Show answer
           </button>
         )}
@@ -147,7 +148,7 @@ function QuestionRow({ n, q, mark, onMark }: { n: number; q: LearnTopic["questio
           <button
             type="button"
             onClick={() => openChat(`Check my answer.\nQuestion: ${q.q}\nMy answer: ${answer.trim()}\nTell me what I got right and what I missed, without just giving the answer.`)}
-            className="min-h-11 rounded-field border border-ink px-4 font-bold text-ink hover:bg-chalk"
+            className={pillOutline}
           >
             Ask Manabi to check
           </button>
@@ -171,7 +172,7 @@ function QuestionRow({ n, q, mark, onMark }: { n: number; q: LearnTopic["questio
               type="button"
               aria-pressed={mark === "got"}
               onClick={() => onMark("got")}
-              className={`min-h-11 rounded-field px-4 font-bold ${mark === "got" ? "bg-good text-white" : "border-2 border-good text-good"}`}
+              className={mark === "got" ? pillDark : pillOutline}
             >
               I got it
             </button>
@@ -179,7 +180,7 @@ function QuestionRow({ n, q, mark, onMark }: { n: number; q: LearnTopic["questio
               type="button"
               aria-pressed={mark === "not"}
               onClick={() => onMark("not")}
-              className={`min-h-11 rounded-field px-4 font-bold ${mark === "not" ? "bg-ink text-white" : "border-2 border-ink text-ink"}`}
+              className={mark === "not" ? pillDark : pillOutline}
             >
               Not yet
             </button>
@@ -223,7 +224,7 @@ function TaskBody({ task }: { task: LearnTask }) {
             `Give me feedback on this written task.\nTask: ${task.prompt}\nA good answer: ${task.criteria.join(" ")}\nMy answer: ${text.trim()}\nSay which points I met, which I missed, and one thing to improve.`,
           )
         }
-        className="min-h-11 rounded-field bg-ink px-4 font-bold text-white hover:opacity-90 disabled:opacity-40"
+        className={pillDark}
       >
         Get feedback from Manabi
       </button>

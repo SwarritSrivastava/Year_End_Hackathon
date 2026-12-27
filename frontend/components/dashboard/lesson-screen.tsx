@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { ErrorNote } from "@/components/ui/states";
+import { pageTitle, pillOutline, studioCard } from "@/components/studio/styles";
+import { ChevronLeftSymbol } from "@/components/ui/symbols";
 import { loadLearn } from "@/lib/content/learn";
 import { findLessonTopic } from "@/lib/content/lesson-topics";
 import { useAsync } from "@/lib/use-async";
@@ -26,16 +28,17 @@ export function LessonScreen() {
 
   return (
     <div className="max-w-3xl space-y-4">
-      <Link href="/dashboard/today" className="inline-flex min-h-9 items-center font-bold text-accent underline underline-offset-4">
+      <Link href="/dashboard/today" className={pillOutline}>
+        <ChevronLeftSymbol />
         Back to Today
       </Link>
       {topic ? (
-        <article className="rounded-panel border border-line bg-surface p-4 sm:p-6">
+        <article className={studioCard + " p-5 sm:p-6"}>
           <LessonContent key={topic.topic_id} topic={topic} standalone />
         </article>
       ) : (
-        <div className="rounded-panel border border-line bg-surface p-5">
-          <h1 className="text-xl font-extrabold">Lesson not found</h1>
+        <div className={studioCard + " p-5"}>
+          <h1 className={pageTitle}>Lesson not found</h1>
           <p className="mt-2 text-graphite">Open a lesson from Today or from an Ask Manabi citation.</p>
         </div>
       )}

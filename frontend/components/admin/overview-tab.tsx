@@ -4,6 +4,7 @@ import { useState } from "react";
 import { adminApi, ApiError, type ResetResult } from "@/lib/api";
 import { useAsync } from "@/lib/use-async";
 import { ErrorNote, Loading } from "@/components/ui/states";
+import { studioCard } from "@/components/studio/styles";
 import type { AdminTab } from "./admin-screen";
 import { AuditList, btnPrimary, btnSecondary, Card, inputCls, Pill, StatusMark, StepsList } from "./ui";
 
@@ -128,10 +129,10 @@ const LLM_PURPOSE: Record<string, string> = {
 
 function Stat({ label, value, note, onClick }: { label: string; value: number | string; note: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className="rounded-panel border border-line bg-surface p-4 text-left hover:border-ink">
-      <p className="text-[0.875rem] font-bold text-graphite">{label}</p>
-      <p className="mt-1 text-3xl font-extrabold">{value}</p>
-      <p className="text-[0.8125rem] text-graphite">{note}</p>
+    <button type="button" onClick={onClick} className={studioCard + " p-4 text-left hover:bg-panel-hover"}>
+      <p className="text-label text-graphite">{label}</p>
+      <p className="mt-1 text-display-sm tabular-nums">{value}</p>
+      <p className="text-body-sm text-graphite">{note}</p>
     </button>
   );
 }

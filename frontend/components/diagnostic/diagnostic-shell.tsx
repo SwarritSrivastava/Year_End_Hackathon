@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { Wordmark } from "@/components/brand/logo-mark";
+import { StudioHeader } from "@/components/studio/header";
+import { pillOutline, pillQuiet } from "@/components/studio/styles";
 import type { DiagnosticProgress, DiagnosticSession } from "@/lib/api";
 import { SectionList } from "./progress";
 
@@ -30,21 +31,16 @@ export function DiagnosticShell({
 }) {
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-rule bg-surface">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8">
-          <Wordmark />
-          <div className="flex items-center gap-4 text-[0.9375rem]">
-            {progress && (
-              <button type="button" onClick={onExit} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
-                Pause<span className="hidden sm:inline"> and exit</span>
-              </button>
-            )}
-            <button type="button" onClick={onSignOut} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
-              Sign out
+      <StudioHeader>
+        <div className="flex flex-wrap items-center gap-1">
+          {progress && (
+            <button type="button" onClick={onExit} className={pillQuiet}>
+              Pause<span className="max-sm:sr-only">and exit</span>
             </button>
-          </div>
+          )}
+          <button type="button" onClick={onSignOut} className={pillOutline}>Sign out</button>
         </div>
-      </header>
+      </StudioHeader>
 
       {progress && session ? (
         <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-5 pb-16 sm:px-8 lg:grid-cols-[16rem_1fr] lg:gap-14 lg:pt-12">
@@ -70,8 +66,8 @@ export function DiagnosticShell({
             {clock}
           </div>
 
-          <aside aria-label="Test progress" className="hidden lg:block">
-            <p className="font-bold">Diagnostic test</p>
+          <aside aria-label="Test progress" className="hidden self-start rounded-card bg-panel p-4 lg:block">
+            <p className="text-headline-sm">Diagnostic test</p>
             <p className="mt-1 text-[0.9375rem] text-graphite">
               {progress.answered} of about {progress.estimated_total} answered
             </p>

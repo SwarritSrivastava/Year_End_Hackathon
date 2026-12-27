@@ -7,6 +7,7 @@ import { useAsync } from "@/lib/use-async";
 import { STEPS, type StepId } from "@/lib/onboarding/steps";
 import { validate } from "@/lib/onboarding/validate";
 import { ErrorNote } from "@/components/ui/states";
+import { pillDark, pillOutline, studioCard } from "@/components/studio/styles";
 import { StepActions, StepHeading } from "../onboarding-shell";
 import type { StepProps } from "./types";
 
@@ -49,7 +50,7 @@ export function StepReview({ draft, update, goTo }: StepProps) {
   return (
     <section aria-labelledby="step-heading">
       <StepHeading title="Check everything once" intro="This is what we build your skill path from." />
-      <dl className="divide-y divide-rule rounded-panel border border-rule bg-surface">
+      <dl className={studioCard + " divide-y divide-line"}>
         <Row label="Name" onEdit={() => goTo(indexOf("name"))}>
           {draft.name || "Not set"}
         </Row>
@@ -91,16 +92,16 @@ function Done({ name, onEdit }: { name: string; onEdit: () => void }) {
   return (
     <section aria-labelledby="step-heading">
       <StepHeading title={`You're set up, ${name.split(" ")[0] || "there"}`} intro="Your skill path is ready." />
-      <div className="rounded-panel border-2 border-ink bg-surface p-5 sm:p-6">
-        <p className="text-[1.375rem] leading-snug font-extrabold">One last thing: a 15-minute test</p>
+      <div className="rounded-card bg-sage-container p-5 sm:p-6">
+        <p className="text-headline">One last thing: a 15-minute test</p>
         <p className="mt-2 text-graphite">
           Questions get easier or harder based on your answers, so your path starts at your real level instead of a guess. You can pause and come back.
         </p>
         <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
-          <Link href="/diagnostic" className="inline-flex h-12 items-center rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong">
+          <Link href="/diagnostic" className={pillDark}>
             Start the test
           </Link>
-          <Link href="/dashboard/today" className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
+          <Link href="/dashboard/today" className={pillOutline}>
             Do it later
           </Link>
         </div>

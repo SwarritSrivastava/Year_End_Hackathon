@@ -1,4 +1,5 @@
 import type { DiagnosticProgress, DiagnosticSession } from "@/lib/api";
+import { pageTitle, pillDark, studioCard } from "@/components/studio/styles";
 
 export function DiagnosticIntro({
   session,
@@ -14,7 +15,7 @@ export function DiagnosticIntro({
   const untested = session.skills.filter((s) => !s.covered);
   return (
     <section aria-labelledby="intro-heading">
-      <h1 id="intro-heading" tabIndex={-1} className="text-[1.875rem] leading-tight font-extrabold tracking-tight focus:outline-none sm:text-[2.125rem]">
+      <h1 id="intro-heading" tabIndex={-1} className={pageTitle + " focus:outline-none"}>
         {resuming ? "Pick up where you left off" : "A short test, so your plan starts at your level"}
       </h1>
       <p className="mt-2 max-w-[38rem] text-graphite">
@@ -23,8 +24,8 @@ export function DiagnosticIntro({
           : `Up to ${progress.max_items} questions, ${Math.round(progress.budget_sec / 60)} minutes. Your answers decide where your plan starts.`}
       </p>
 
-      <div className="mt-8 rounded-panel border border-rule bg-surface">
-        <h2 className="border-b border-rule px-5 py-3 font-bold">The skills on the way to your goal</h2>
+      <div className={studioCard + " mt-8"}>
+        <h2 className="border-b border-line px-5 py-4 text-headline-sm">The skills on the way to your goal</h2>
         <ol className="divide-y divide-rule">
           {tested.map((s, i) => (
             <li key={s.skill_id} className="flex items-baseline gap-4 px-5 py-3">
@@ -53,7 +54,7 @@ export function DiagnosticIntro({
         <button
           type="button"
           onClick={onStart}
-          className="h-12 rounded-field bg-accent px-6 font-bold text-white hover:bg-accent-strong"
+          className={pillDark}
         >
           {resuming ? `Continue with question ${progress.answered + 1}` : "Start the test"}
         </button>
