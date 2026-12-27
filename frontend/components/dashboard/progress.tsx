@@ -13,6 +13,7 @@ import { pct, shortDate, parseDay, triggerLabel } from "./format";
 import * as M from "@/lib/mastery/client";
 import type { CheckDecision } from "@/lib/mastery/types";
 import { MasteryDecisionCard } from "@/components/mastery/skill-card";
+import { masteryEvidenceLines } from "@/lib/content/share-evidence";
 
 const STATUS: Record<string, string> = {
   demonstrated: "At goal level",
@@ -70,6 +71,9 @@ export function ProgressScreen() {
 }
 
 function ProgressView({ p }: { p: Progress }) {
+  const { studentId, data } = useDashboard();
+  const mastery = useAsync(() => M.summaries(studentId), [studentId, data.plan.version]);
+  const checks = mastery.data?.goal_id === data.overview.goal_id ? mastery.data : null;
   const met = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)).length;
   const untested = p.skills.filter((s) => UNCONFIRMED.has(s.status)).length;
   const learning = p.skills.length - met - untested;
@@ -107,7 +111,7 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <ShareSummary p={p} />
+      <ShareSummary p={p} checks={checks} />
 
       <section aria-labelledby="skills-h" className={studioCard + " p-5 sm:p-6"}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -134,7 +138,7 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <MasterySection />
+      {checks && <MasterySection checks={checks} />}
 
       <section aria-labelledby="tests-h" className={studioCard + " p-5 sm:p-6"}>
         <h2 id="tests-h" className="text-headline">
@@ -173,18 +177,20 @@ function ProgressView({ p }: { p: Progress }) {
   );
 }
 
-function ShareSummary({ p }: { p: Progress }) {
+function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }) {
   const { data } = useDashboard();
   const [status, setStatus] = useState<string | null>(null);
   const atGoal = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status));
   const building = p.skills.filter((s) => !(s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)));
+  const mastered = masteryEvidenceLines(p.skills, checks?.skills ?? []);
   const text = [
     `My progress on Manabi — learning to become a ${data.overview.goal_name}`,
-    `Readiness for this goal: ${pct(p.readiness)} (${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })})`,
+    `Readiness for this goal: ${pct(p.readiness)}`,
+    ...(mastered.length ? ["Passed an unseen mastery check:", ...mastered] : []),
     atGoal.length ? `At goal level (tested): ${atGoal.map((s) => s.name).join(", ")}` : "At goal level (tested): none yet",
     building.length ? `Still building: ${building.map((s) => s.name).join(", ")}` : "All goal skills are at goal level.",
     "Skill levels come from tested answers; mastery is checked on questions I have not seen.",
-    `Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
+    `Summary generated ${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
   ].join("\n");
 
   async function copy() {
@@ -292,12 +298,9 @@ function ReadinessLine({ history }: { history: Progress["readiness_history"] }) 
   );
 }
 
-function MasterySection() {
-  const { studentId } = useDashboard();
-  const m = useAsync(() => M.summaries(studentId), [studentId]);
-  if (m.error || !m.data) return null;
-  const done = m.data.skills.filter((k) => k.evidence.practice > 0 || k.last_check);
-  const mastered = m.data.skills.filter((k) => k.status === "mastered").length;
+function MasterySection({ checks }: { checks: M.Summaries }) {
+  const done = checks.skills.filter((k) => k.evidence.practice > 0 || k.last_check);
+  const mastered = checks.skills.filter((k) => k.status === "mastered").length;
   return (
     <section aria-labelledby="mastery-h" className={studioCard + " p-5 sm:p-6"}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
