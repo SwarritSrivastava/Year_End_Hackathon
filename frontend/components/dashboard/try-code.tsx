@@ -31,9 +31,16 @@ try {
 </script></body>`;
 }
 
-export function TryCode({ exercise, onSaved }: { exercise: CodeExercise; onSaved?: (progress: CodeProgress) => void }) {
+export function TryCode({ exercise, onSaved, draft, download }: {
+  exercise: CodeExercise;
+  onSaved?: (progress: CodeProgress) => void;
+  draft?: { code: string; onChange: (code: string) => void };
+  download?: { filename: string; appendix: string };
+}) {
   const id = useId();
-  const [code, setCode] = useState(exercise.starter);
+  const [localCode, setLocalCode] = useState(exercise.starter);
+  const code = draft?.code ?? localCode;
+  const setCode = draft?.onChange ?? setLocalCode;
   const [runningCode, setRunningCode] = useState<string | null>(null);
   const [output, setOutput] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -82,6 +89,16 @@ export function TryCode({ exercise, onSaved }: { exercise: CodeExercise; onSaved
     }, RUN_TIMEOUT_MS);
   }
 
+  function downloadCode() {
+    if (!download) return;
+    const url = URL.createObjectURL(new Blob([code.trimEnd(), download.appendix], { type: "text/plain" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = download.filename;
+    link.click();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   return (
     <section aria-labelledby={`${id}-title`} className="rounded-field border border-line bg-surface p-4">
       <h3 id={`${id}-title`} className="font-extrabold">Try it in Python: {exercise.title}</h3>
@@ -99,9 +116,12 @@ export function TryCode({ exercise, onSaved }: { exercise: CodeExercise; onSaved
         <button type="button" disabled={busy} onClick={run} className={pillDark}>
           {busy ? "Running…" : "Run my code"}
         </button>
-        <button type="button" disabled={busy} onClick={() => setCode(exercise.starter)} className={pillOutline}>
-          Reset starter
-        </button>
+        {!draft && (
+          <button type="button" disabled={busy} onClick={() => setCode(exercise.starter)} className={pillOutline}>
+            Reset starter
+          </button>
+        )}
+        {download && <button type="button" onClick={downloadCode} className={pillOutline}>Download .py</button>}
         <span className="text-[0.875rem] text-graphite">Runs in a sandbox in your browser. Not graded — mastery is still checked separately.</span>
       </div>
       {output !== null && (

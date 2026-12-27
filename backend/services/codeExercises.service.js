@@ -3,7 +3,7 @@ import pool from "../config/db.js";
 const exerciseIds = new Set([
     "withdraw", "distinction", "stack-peek", "factorial", "count-words", "queue-dequeue",
     "summarise-sales", "clean-scores", "train-test-split", "accuracy-at-threshold",
-    "euler-step", "binary-search"
+    "euler-step", "binary-search", "capstone-dev-1", "capstone-dev-2", "capstone-dev-3", "capstone-dev-4"
 ]);
 const queryPool = (...args) => pool.query(...args);
 const invalid = (message) => Object.assign(new Error(message), { statusCode: 400 });

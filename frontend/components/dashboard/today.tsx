@@ -22,6 +22,7 @@ import { chip, pillDark, pillLight, pillOutline, roundButton } from "@/component
 import { testHref, useScheduledTests, type DayTest } from "@/components/tests/scheduled";
 import { TEST_MAX_ITEMS } from "@/lib/mastery/scheduled-tests";
 import { AskCard, PathProgress, ProfileHeader } from "./companion";
+import { CapstoneCard } from "./capstone";
 import { useDashboard, useScreenContext } from "./context";
 import { StudyCard, TaskCard, taskKey, useTaskChecks } from "./day-tasks";
 import { DiagnosticBanner } from "./diagnostic-banner";
@@ -223,6 +224,8 @@ function TodayView({
       </section>
 
       {restDay && <NextStudyDay byDate={byDate} date={date} />}
+
+      {isToday && <CapstoneCard />}
 
       {isToday && (
         <Link href="/coaching" className="flex flex-wrap items-center justify-between gap-2 rounded-panel border border-line bg-surface p-4 hover:border-rule">

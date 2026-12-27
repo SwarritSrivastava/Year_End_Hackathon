@@ -1,3 +1,19 @@
+const addExpense = `def add_expense(expenses, category, amount):
+    if type(amount) is not int or amount <= 0:
+        raise ValueError("invalid amount")
+    expenses.append((category, amount))
+    return expenses`;
+
+const totalByCategory = `def total_by_category(expenses):
+    totals = {}
+    for category, amount in expenses:
+        totals[category] = totals.get(category, 0) + amount
+    return totals`;
+
+const largestCategory = `def largest_category(expenses):
+    totals = total_by_category(expenses)
+    return max(totals, key=totals.get)`;
+
 export const solutions = {
   withdraw: `def withdraw(balance, amount):
     if amount < 0 or amount > balance:
@@ -82,4 +98,13 @@ def split_indices(n, seed):
         else:
             high = middle - 1
     raise ValueError("target not found")`,
+  "capstone-dev-1": addExpense,
+  "capstone-dev-2": `${addExpense}\n\n${totalByCategory}`,
+  "capstone-dev-3": `${addExpense}\n\n${totalByCategory}\n\n${largestCategory}`,
+  "capstone-dev-4": `${addExpense}\n\n${totalByCategory}\n\n${largestCategory}
+
+def summarize(expenses):
+    totals = total_by_category(expenses)
+    top = largest_category(expenses) if totals else "none"
+    return f"Total: {sum(totals.values())}\\nTop category: {top} ({totals.get(top, 0)})\\nTransactions: {len(expenses)}"`,
 };

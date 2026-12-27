@@ -5,6 +5,7 @@ export type CodeExercise = {
   prompt: string;
   starter: string;
   tests: string;
+  project?: true;
 };
 
 export const CHECK_PREAMBLE = `
@@ -32,6 +33,41 @@ def _raises(label, fn, exc):
 
 export const CHECK_SUMMARY = `
 print("ALL PASS" if not _failures else "NOT YET - " + str(len(_failures)) + " check(s) failed")
+`;
+
+const expenseStarter = `def add_expense(expenses, category, amount):
+    pass
+
+def total_by_category(expenses):
+    pass
+
+def largest_category(expenses):
+    pass
+
+def summarize(expenses):
+    pass
+`;
+
+const addExpenseChecks = `
+cart = []
+_eq("append the first expense", add_expense(cart, "food", 25), [("food", 25)])
+_eq("add to the same list", cart, [("food", 25)])
+_eq("append a second expense", add_expense(cart, "books", 10), [("food", 25), ("books", 10)])
+_raises("reject zero", lambda: add_expense(cart, "food", 0), ValueError)
+_raises("reject a fractional amount", lambda: add_expense(cart, "food", 1.5), ValueError)
+`;
+
+const totalsChecks = `
+_eq("combine repeated categories", total_by_category([("food", 3), ("books", 10), ("food", 15)]), {"food": 18, "books": 10})
+_eq("a single expense", total_by_category([("food", 1)]), {"food": 1})
+_eq("empty totals", total_by_category([]), {})
+`;
+
+const largestChecks = `
+_eq("use the category total", largest_category([("food", 3), ("books", 10), ("food", 15)]), "food")
+_eq("break ties by first appearance", largest_category([("food", 3), ("books", 3)]), "food")
+_eq("single category", largest_category([("books", 3)]), "books")
+_raises("no categories", lambda: largest_category([]), ValueError)
 `;
 
 export const CODE_EXERCISES: readonly CodeExercise[] = [
@@ -239,8 +275,48 @@ _raises("absent value", lambda: binary_search([1, 3, 9], 5), ValueError)
 _raises("empty input", lambda: binary_search([], 5), ValueError)
 `,
   },
+  {
+    id: "capstone-dev-1",
+    topic_id: "MOD_001_03",
+    project: true,
+    title: "Add an expense",
+    prompt: "Implement add_expense. Append (category, amount) to the given list and return that list. Amount must be a positive integer in rupees; raise ValueError otherwise. Leave the other functions for later stages.",
+    starter: expenseStarter,
+    tests: addExpenseChecks,
+  },
+  {
+    id: "capstone-dev-2",
+    topic_id: "MOD_003_01",
+    project: true,
+    title: "Total each category",
+    prompt: "Implement total_by_category. Return a dictionary mapping each category to its total amount, in first-appearance order. An empty list gives an empty dictionary.",
+    starter: expenseStarter,
+    tests: totalsChecks,
+  },
+  {
+    id: "capstone-dev-3",
+    topic_id: "MOD_001_04",
+    project: true,
+    title: "Find the largest category",
+    prompt: "Implement largest_category using total_by_category. Return the category with the highest total; if tied, use the first one in the list. Raise ValueError when there are no expenses.",
+    starter: expenseStarter,
+    tests: largestChecks,
+  },
+  {
+    id: "capstone-dev-4",
+    topic_id: "MOD_001_07",
+    project: true,
+    title: "Write a report and download the program",
+    prompt: "Implement summarize using the functions you've written. Return three lines with no trailing newline: Total: X, Top category: Y (Z), Transactions: N. For an empty list, the top category line is Top category: none (0).",
+    starter: expenseStarter,
+    tests: `
+${addExpenseChecks}${totalsChecks}${largestChecks}
+_eq("three-line report", summarize([("food", 10), ("books", 5), ("food", 2)]), "Total: 17\\nTop category: food (12)\\nTransactions: 3")
+_eq("empty report", summarize([]), "Total: 0\\nTop category: none (0)\\nTransactions: 0")
+`,
+  },
 ];
 
 export function codeExerciseFor(topicId: string): CodeExercise | undefined {
-  return CODE_EXERCISES.find((e) => e.topic_id === topicId);
+  return CODE_EXERCISES.find((e) => !e.project && e.topic_id === topicId);
 }
