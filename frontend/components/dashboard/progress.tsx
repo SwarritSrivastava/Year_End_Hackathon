@@ -1,6 +1,7 @@
 "use client";
 
-import { studioCard } from "@/components/studio/styles";
+import { useState } from "react";
+import { pillDark, studioCard } from "@/components/studio/styles";
 import { ReadinessRing } from "./readiness-ring";
 import Link from "next/link";
 import { dashboardApi, type Progress, type SkillMastery } from "@/lib/api";
@@ -106,6 +107,8 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
+      <ShareSummary p={p} />
+
       <section aria-labelledby="skills-h" className={studioCard + " p-5 sm:p-6"}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
           <h2 id="skills-h" className="text-headline">
@@ -167,6 +170,50 @@ function ProgressView({ p }: { p: Progress }) {
         )}
       </section>
     </div>
+  );
+}
+
+function ShareSummary({ p }: { p: Progress }) {
+  const { data } = useDashboard();
+  const [status, setStatus] = useState<string | null>(null);
+  const atGoal = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status));
+  const building = p.skills.filter((s) => !(s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)));
+  const text = [
+    `My progress on Manabi — learning to become a ${data.overview.goal_name}`,
+    `Readiness for this goal: ${pct(p.readiness)} (${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })})`,
+    atGoal.length ? `At goal level (tested): ${atGoal.map((s) => s.name).join(", ")}` : "At goal level (tested): none yet",
+    building.length ? `Still building: ${building.map((s) => s.name).join(", ")}` : "All goal skills are at goal level.",
+    "Skill levels come from tested answers; mastery is checked on questions I have not seen.",
+    `Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
+  ].join("\n");
+
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(text);
+      setStatus("Copied — paste it into your profile, resume or a message.");
+    } catch {
+      setStatus("Copying didn't work here — select the text above and copy it manually.");
+    }
+  }
+
+  return (
+    <section aria-labelledby="share-h" className={studioCard + " p-5 sm:p-6"}>
+      <h2 id="share-h" className="text-headline">
+        Share your progress
+      </h2>
+      <p className="mt-1 text-body-sm text-graphite">A short summary you can paste into LinkedIn, your resume, or a message to a mentor. It lists skills, not your account details.</p>
+      <pre className="mt-3 overflow-x-auto rounded-field bg-panel p-3 text-[0.875rem] whitespace-pre-wrap">{text}</pre>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <button type="button" onClick={() => void copy()} className={pillDark}>
+          Copy summary
+        </button>
+        {status && (
+          <p role="status" className="text-[0.9375rem] text-graphite">
+            {status}
+          </p>
+        )}
+      </div>
+    </section>
   );
 }
 
