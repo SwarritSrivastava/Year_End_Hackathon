@@ -4,7 +4,7 @@
 
 **[Try Manabi live](https://13-234-94-74.sslip.io)**. Open a sample student to look around without an account.
 
-https://github.com/SwarritSrivastava/Year_End_Hackathon/releases/download/demo-video/demo.mp4
+https://github.com/user-attachments/assets/e8d51166-a979-4732-aef2-3b465fb61898
 
 ▶ [Watch the demo on Google Drive](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing) if the player above doesn't load.
 
