@@ -15,6 +15,7 @@ import { useDashboard, useScreenContext } from "./context";
 import { DiffView, PageHeader, PageSkeleton } from "./page-bits";
 import { PrismFeedback } from "./prism-feedback";
 import { ExplainInMyLanguage } from "./explain-in-language";
+import { practiceTranslationText } from "@/lib/content/practice-translation";
 
 const LETTERS = ["A", "B", "C", "D", "E"];
 const pct = (x: number) => `${Math.min(99, Math.round(x * 100))}%`;
@@ -220,6 +221,7 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
   }
 
   const canCheck = skill.can_check;
+  const questionText = item && !answered ? practiceTranslationText(item.question) : "";
 
   return (
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
@@ -251,19 +253,22 @@ function PracticeRun({ skill, onChange, onStartCheck }: { skill: M.SkillView; on
                   {item.nx.repeat ? `repeat (all ${item.nx.pool_size} questions seen)` : `new question ${item.nx.seen + 1} of ${item.nx.pool_size}`}
                 </span>
               }
-              extra={
-                item.question.hint ? (
-                  hint ? (
-                    <p className="rounded-field bg-chalk px-4 py-2.5">
-                      <span className="font-bold">Hint:</span> {item.question.hint} <span className="text-graphite">(a right answer after a hint counts as half evidence)</span>
-                    </p>
-                  ) : (
-                    <button type="button" onClick={() => setHint(true)} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
-                      Show a hint
-                    </button>
-                  )
-                ) : null
-              }
+              extra={questionText || item.question.hint ? (
+                <div className="space-y-3">
+                  {questionText && <ExplainInMyLanguage studentId={studentId} text={questionText} translateOnly />}
+                  {item.question.hint ? (
+                    hint ? (
+                      <p className="rounded-field bg-chalk px-4 py-2.5">
+                        <span className="font-bold">Hint:</span> {item.question.hint} <span className="text-graphite">(a right answer after a hint counts as half evidence)</span>
+                      </p>
+                    ) : (
+                      <button type="button" onClick={() => setHint(true)} className="font-bold underline decoration-rule underline-offset-4 hover:decoration-ink">
+                        Show a hint
+                      </button>
+                    )
+                  ) : null}
+                </div>
+              ) : null}
               feedbackView={
                 answered ? (
                   <PracticeFeedback

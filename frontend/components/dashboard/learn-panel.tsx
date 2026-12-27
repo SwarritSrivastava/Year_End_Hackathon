@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { loadLearn, type LearnTask, type LearnTopic } from "@/lib/content/learn";
 import { codeExerciseFor } from "@/lib/content/code-exercises";
 import { pickTopic } from "@/lib/content/lesson-topics";
+import { MAX_TRANSLATION_CHARS } from "@/lib/content/practice-translation";
 import { pageTitle, pillDark, pillOutline } from "@/components/studio/styles";
 import { useDashboard } from "./context";
 import { ExplainInMyLanguage } from "./explain-in-language";
@@ -67,6 +68,9 @@ export function LessonContent({ topic, standalone = false }: { topic: LearnTopic
   const marked = topic.questions.filter((q) => marks[q.id]).length;
   const Title = standalone ? "h1" : "h3";
   const PracticeTitle = standalone ? "h2" : "h4";
+  const example = topic.example
+    ? [topic.example.problem, ...topic.example.steps, topic.example.result].filter(Boolean).join("\n\n")
+    : "";
 
   return (
     <div className="space-y-4">
@@ -91,6 +95,11 @@ export function LessonContent({ topic, standalone = false }: { topic: LearnTopic
             ))}
           </ol>
           {topic.example.result && <p className="mt-2 font-bold">{topic.example.result}</p>}
+          {example && example.length <= MAX_TRANSLATION_CHARS && (
+            <div className="mt-3">
+              <ExplainInMyLanguage studentId={studentId} text={example} />
+            </div>
+          )}
         </div>
       )}
       {topic.mistake && (

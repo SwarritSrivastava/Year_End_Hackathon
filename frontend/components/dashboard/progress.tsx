@@ -13,6 +13,9 @@ import { pct, shortDate, parseDay, triggerLabel } from "./format";
 import * as M from "@/lib/mastery/client";
 import type { CheckDecision } from "@/lib/mastery/types";
 import { MasteryDecisionCard } from "@/components/mastery/skill-card";
+import { masteryEvidenceLines } from "@/lib/content/share-evidence";
+import { codeExercisesApi } from "@/lib/api/code-exercises";
+import { completedCapstoneStages, expenseTracker } from "@/lib/content/capstone";
 
 const STATUS: Record<string, string> = {
   demonstrated: "At goal level",
@@ -70,6 +73,9 @@ export function ProgressScreen() {
 }
 
 function ProgressView({ p }: { p: Progress }) {
+  const { studentId, data } = useDashboard();
+  const mastery = useAsync(() => M.summaries(studentId), [studentId, data.plan.version]);
+  const checks = mastery.data?.goal_id === data.overview.goal_id ? mastery.data : null;
   const met = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)).length;
   const untested = p.skills.filter((s) => UNCONFIRMED.has(s.status)).length;
   const learning = p.skills.length - met - untested;
@@ -107,7 +113,7 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <ShareSummary p={p} />
+      <ShareSummary p={p} mastery={mastery} checks={checks} />
 
       <section aria-labelledby="skills-h" className={studioCard + " p-5 sm:p-6"}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -134,7 +140,7 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <MasterySection />
+      {checks && <MasterySection checks={checks} />}
 
       <section aria-labelledby="tests-h" className={studioCard + " p-5 sm:p-6"}>
         <h2 id="tests-h" className="text-headline">
@@ -173,18 +179,33 @@ function ProgressView({ p }: { p: Progress }) {
   );
 }
 
-function ShareSummary({ p }: { p: Progress }) {
-  const { data } = useDashboard();
+function ShareSummary({ p, mastery, checks }: {
+  p: Progress;
+  mastery: { loading: boolean; error: string | null; retry: () => void };
+  checks: M.Summaries | null;
+}) {
+  const { data, studentId } = useDashboard();
   const [status, setStatus] = useState<string | null>(null);
+  const coding = useAsync(() => codeExercisesApi.list(studentId), [studentId]);
+  const loading = mastery.loading || coding.loading;
+  const partial = Boolean(mastery.error || coding.error);
+  const passed = coding.data?.progress.map(({ exercise_id }) => exercise_id) ?? [];
+  const exercises = passed.filter((id) => !expenseTracker.stages.includes(id)).length;
+  const project = completedCapstoneStages(passed);
   const atGoal = p.skills.filter((s) => s.mastery >= s.required_level && !UNCONFIRMED.has(s.status));
   const building = p.skills.filter((s) => !(s.mastery >= s.required_level && !UNCONFIRMED.has(s.status)));
+  const mastered = masteryEvidenceLines(p.skills, checks?.skills ?? []);
   const text = [
     `My progress on Manabi — learning to become a ${data.overview.goal_name}`,
-    `Readiness for this goal: ${pct(p.readiness)} (${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })})`,
+    ...(partial ? ["Partial summary: some achievement details could not be loaded."] : []),
+    `Readiness for this goal: ${pct(p.readiness)}`,
+    ...(mastered.length ? ["Passed an unseen mastery check:", ...mastered] : []),
     atGoal.length ? `At goal level (tested): ${atGoal.map((s) => s.name).join(", ")}` : "At goal level (tested): none yet",
     building.length ? `Still building: ${building.map((s) => s.name).join(", ")}` : "All goal skills are at goal level.",
+    ...(exercises ? [`Runnable practice completed: ${exercises} ${exercises === 1 ? "exercise" : "exercises"}`] : []),
+    ...(project > 0 ? [`Practice project: ${expenseTracker.title} — ${project} of ${expenseTracker.stages.length} stages complete`] : []),
     "Skill levels come from tested answers; mastery is checked on questions I have not seen.",
-    `Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
+    `Summary generated ${new Date().toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" })} · Made with Manabi · ${typeof window !== "undefined" ? window.location.origin : ""}`,
   ].join("\n");
 
   async function copy() {
@@ -202,10 +223,15 @@ function ShareSummary({ p }: { p: Progress }) {
         Share your progress
       </h2>
       <p className="mt-1 text-body-sm text-graphite">A short summary you can paste into LinkedIn, your resume, or a message to a mentor. It lists skills, not your account details.</p>
+      {loading && <p role="status" className="mt-2 text-body-sm text-graphite">Loading achievement details…</p>}
+      {partial && <ErrorNote message={coding.error ?? mastery.error ?? "Some achievement details could not be loaded."} onRetry={() => {
+        if (mastery.error) mastery.retry();
+        if (coding.error) coding.retry();
+      }} />}
       <pre className="mt-3 overflow-x-auto rounded-field bg-panel p-3 text-[0.875rem] whitespace-pre-wrap">{text}</pre>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => void copy()} className={pillDark}>
-          Copy summary
+        <button type="button" disabled={loading} onClick={() => void copy()} className={pillDark + " disabled:opacity-50"}>
+          {partial ? "Copy partial summary" : "Copy summary"}
         </button>
         {status && (
           <p role="status" className="text-[0.9375rem] text-graphite">
@@ -292,12 +318,9 @@ function ReadinessLine({ history }: { history: Progress["readiness_history"] }) 
   );
 }
 
-function MasterySection() {
-  const { studentId } = useDashboard();
-  const m = useAsync(() => M.summaries(studentId), [studentId]);
-  if (m.error || !m.data) return null;
-  const done = m.data.skills.filter((k) => k.evidence.practice > 0 || k.last_check);
-  const mastered = m.data.skills.filter((k) => k.status === "mastered").length;
+function MasterySection({ checks }: { checks: M.Summaries }) {
+  const done = checks.skills.filter((k) => k.evidence.practice > 0 || k.last_check);
+  const mastered = checks.skills.filter((k) => k.status === "mastered").length;
   return (
     <section aria-labelledby="mastery-h" className={studioCard + " p-5 sm:p-6"}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">

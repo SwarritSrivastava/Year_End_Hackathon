@@ -6,6 +6,8 @@ import { phi } from "@/lib/mastery/irt";
 import { SPEED_EXPLAINER } from "@/components/tests/timers";
 import { pageTitle, pillDark, studioCard } from "@/components/studio/styles";
 import { diagnosticApi, type DiagnosticResult, type PlanStep, type SkillResult, type SkillResultStatus } from "@/lib/api";
+import { ExplainInMyLanguage } from "@/components/dashboard/explain-in-language";
+import { MAX_TRANSLATION_CHARS } from "@/lib/content/practice-translation";
 
 const pct = (x: number) => `${Math.min(99, Math.round(x * 100))}%`;
 
@@ -59,6 +61,7 @@ export function plainSummary(r: DiagnosticResult) {
 export function ResultView({ studentId, result }: { studentId: string; result: DiagnosticResult }) {
   const mins = Math.max(1, Math.round(result.elapsed_sec / 60));
   const mismatches = result.skills.filter((s) => s.claim_vs_test === "higher" || s.claim_vs_test === "lower");
+  const summary = plainSummary(result);
 
   return (
     <article aria-labelledby="result-heading">
@@ -72,6 +75,12 @@ export function ResultView({ studentId, result }: { studentId: string; result: D
       </p>
 
       <Readiness before={result.readiness_before} after={result.readiness_after} />
+
+      {summary.length <= MAX_TRANSLATION_CHARS && (
+        <div className="mt-4">
+          <ExplainInMyLanguage studentId={studentId} text={summary} />
+        </div>
+      )}
 
       <BuddyNote studentId={studentId} result={result} />
 

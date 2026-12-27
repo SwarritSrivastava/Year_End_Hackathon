@@ -19,6 +19,7 @@ skill only when the learner passes questions they haven't seen. Built for the **
 
 1. Open the [live site](https://13-234-94-74.sslip.io) and choose **Reviewing Manabi? Open sample student**.
 2. Pick **Kavya**. Choose Hindi or Tamil, answer the Python question, listen to the explanation and explain it back.
+   Then open **Today → Expense tracker** to build and download a Python program in four stages.
 3. Go back and pick **Meera** to see a full study plan. Open **Ask Manabi** and try:
    - "What is a SQL join?", then select **Listen**
    - "अमूर्तन क्या है? एक आसान उदाहरण दो।" with the language set to Hindi
@@ -43,11 +44,23 @@ skill only when the learner passes questions they haven't seen. Built for the **
 
 - **Assess:** a short adaptive test finds what you know and where the gaps are.
 - **Plan:** an ordered skill path, basics first, with lessons, free resources and daily tasks that fit your hours.
-- **Practise:** questions target your weak parts. Some programming lessons have Python exercises that run in the browser.
+- **Practise:** questions target your weak parts. Twelve lessons have Python exercises that run in the browser, and
+  the Software Developer path adds a downloadable expense tracker. Coding checks are saved as practice.
 - **Coach:** a guided exercise finds the misconception behind a wrong answer, then checks it with a new question.
 - **Remember:** dictate notes or import a short PDF, then translate them or turn them into review questions.
+  Study saved material by section, or open **Today** to jump to your first due spaced review.
+- **Translate and listen:** hear worked examples and assessment summaries, or translate the prompt and choices
+  before answering supported multiple-choice practice questions.
+- **Share progress:** copy your mastery-check dates and evidence where available, with coding practice listed separately.
 
 There are 4 career goals, 9 skills and 63 lessons.
+
+![A browser-run Python exercise after passing its practice checks](docs/screenshots/try-code.jpg)
+
+*Run Python in a lesson, see which checks pass, and save the result as practice.*
+
+![The Spaced reviews due card links directly to the next revision](docs/screenshots/due-today.jpg)
+![A copyable progress summary with the completed expense tracker project listed as practice](docs/screenshots/share-card.jpg)
 
 ## How it uses Sarvam
 
@@ -118,12 +131,14 @@ Postgres stores the data, and `docker-compose.yml` runs everything together.
 
 ## Tests
 
-[GitHub runs these](.github/workflows/test.yml) on every push, and the live site updates only when they pass. To run them yourself, run each line from the project root. The backend PDF tests need `pdfinfo` from Poppler (`poppler-utils`),
-which is installed in the backend container.
+[GitHub runs these](.github/workflows/test.yml) on every push, and the live site updates only when they pass.
+To run them yourself, run each line from the project root. The backend PDF tests need `pdfinfo` from
+Poppler (`poppler-utils`), which is installed in the backend container. The frontend exercise checks use
+`uv` to run the Python starters and reference solutions.
 
 ```bash
 (cd backend && npm ci && npm test)
-(cd frontend && npm ci && npm run typecheck && npm run lint && node scripts/check-mastery-parity.mjs && node --test scripts/check-live-tutor-audio.mjs scripts/check-lesson-topics.mjs)
+(cd frontend && npm ci && npm run typecheck && npm run lint && node --test scripts/check-*.mjs)
 (cd student_intelligence && uv run --no-project --with-requirements requirements.txt --with pytest pytest)
 ```
 

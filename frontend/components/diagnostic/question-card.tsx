@@ -75,6 +75,7 @@ export function QuestionCard({
     function onKey(e: KeyboardEvent) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const target = e.target as HTMLElement;
+      if (target.tagName === "SELECT") return;
       const onButton = target.tagName === "BUTTON" || target.tagName === "A" || target.tagName === "SUMMARY";
       if (feedback) {
         if (e.key === "Enter" && !onButton) {

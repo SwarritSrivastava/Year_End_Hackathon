@@ -8,6 +8,7 @@ import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
 import liveTutorRoutes from "./liveTutor.routes.js";
 import { studentDubbingRoutes } from "./lessonDubbing.routes.js";
 import weeklyReviewRoutes from "./weeklyReview.routes.js";
+import codeExercisesRoutes from "./codeExercises.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, demoLoginLimit, listenLimit, loginLimits, perStudent, signupLimit, speakLimit } from "../middleware/sarvamLimits.middleware.js";
 import { loginStudent, registerStudent, revokeSession, sendStudentSession } from "../services/auth.service.js";
@@ -38,6 +39,7 @@ router.use("/me/review-questions", reviewQuestionsRoutes);
 router.use("/me/live-tutor", liveTutorRoutes);
 router.use("/lessons/dub", studentDubbingRoutes);
 router.use("/me/plan/weekly-review", weeklyReviewRoutes);
+router.use("/me/code-exercises", codeExercisesRoutes);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const bad = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 

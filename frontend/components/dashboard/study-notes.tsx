@@ -10,6 +10,7 @@ import { VoiceInput } from "./voice-input";
 import { StudyNoteImport } from "./study-note-import";
 import { ReviewQuestions } from "./review-questions";
 import { StudyNoteTranslation } from "./study-note-translation";
+import { PdfStudy } from "./pdf-study";
 
 export function StudyNotes({ studentId }: { studentId: string }) {
   const [notes, setNotes] = useState<StudyNote[] | null>(null);
@@ -133,6 +134,7 @@ export function StudyNotes({ studentId }: { studentId: string }) {
               <ListenButton studentId={studentId} text={note.text} language={note.language} />
               <StudyNoteTranslation note={note} />
               <ReviewQuestions kind="note" id={note.id} enabled={canGenerate} />
+              <PdfStudy note={note} canGenerate={canGenerate} />
             </li>
           ))}
         </ul>
