@@ -2,6 +2,7 @@ import pool from "../config/db.js";
 import { LANGUAGES, cleanLanguage } from "../utils/languages.util.js";
 import { sarvamRequest } from "../utils/sarvamRequest.js";
 import { lessons } from "./content.service.js";
+import { splitStudySections } from "../utils/studySections.js";
 
 const invalid = (message, statusCode) => Object.assign(new Error(message), { statusCode });
 const queryPool = (...args) => pool.query(...args);
@@ -12,17 +13,30 @@ export const reviewQuestionsEnabled = () =>
 
 export async function reviewSource(studentId, input, query = queryPool) {
     if (!shortText(input.id, 100)) throw invalid("Pick a saved note or lesson.", 400);
+    if (input.section !== undefined && (input.kind !== "note" || !Number.isInteger(input.section) || input.section < 0)) {
+        throw invalid("Pick a section of a saved note.", 400);
+    }
     if (input.kind === "note") {
         const { rows: [note] } = await query(
             "SELECT body AS text, language FROM study_notes WHERE student_id = $1 AND id::text = $2",
             [studentId, input.id]
         );
-        if (note) return note;
+        if (note && input.section === undefined) return note;
+        if (note) {
+            const section = splitStudySections(note.text)[input.section];
+            if (!section) throw invalid("That study section was not found.", 404);
+            return { text: `${section.heading}\n\n${section.text}`, language: note.language };
+        }
     } else if (input.kind === "lesson") {
         const lesson = lessons.find((item) => item.topic_id === input.id);
         if (lesson) return { text: `${lesson.title}\n${lesson.explanation}`, language: "en-IN" };
     }
     throw invalid("That review source was not found.", 404);
+}
+
+export async function studyNoteSections(studentId, noteId) {
+    const note = await reviewSource(studentId, { kind: "note", id: noteId });
+    return splitStudySections(note.text);
 }
 
 export async function generateReviewQuestions(source, call = sarvamRequest) {
