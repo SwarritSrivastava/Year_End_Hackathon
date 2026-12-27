@@ -24,6 +24,12 @@ const STEPS = [
   { title: "Prove it", text: "A skill only counts as mastered after a check on questions you have never seen — not on practice scores." },
 ];
 
+const DIFFERENCES = [
+  { title: "Your language, by voice", text: "Ask out loud and hear the answer in Hindi, Tamil, Bengali or 7 more Indian languages. Lessons and practice feedback can be translated and read aloud too." },
+  { title: "Proof, not streaks", text: "Reading a lesson never marks a skill as done. You master it by passing questions you haven't seen before." },
+  { title: "A plan that bends", text: "Tell Manabi you're sick or have exams until Friday. It suggests a lighter week, and nothing changes until you confirm." },
+];
+
 const PRODUCTS = [
   "Sarvam 105B", "Token Factory", "Saaras", "Bulbul", "Mayura Translate", "Sarvam Prism",
   "Dictate", "Document AI", "Voice Agents", "Content Studio", "Managed Agents",
@@ -59,7 +65,7 @@ export function Landing() {
             <span className={chip + " px-4"}>Adaptive study planner · 10 Indian languages + English</span>
             <h1 className="text-display-sm text-balance sm:text-display">An AI tutor you can talk to in your own language.</h1>
             <p className="max-w-[54ch] text-body-lg">
-              Pick your career goal, take a short starting assessment, and follow a calm daily study plan. Ask questions by voice or text in Hindi, Tamil, Bengali, Telugu, and more.
+              Pick a career goal, find out what you&apos;re missing, and learn it day by day. A skill only counts when you pass questions you have never seen.
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <Link href="/signup" className="inline-flex min-h-12 items-center rounded-full bg-ink px-6 text-label-lg text-white hover:bg-accent-strong">
@@ -72,6 +78,32 @@ export function Landing() {
           </div>
           <div className="flex items-center justify-center lg:col-span-5">
             <BookStack className="max-lg:max-w-[240px]" />
+          </div>
+        </section>
+
+        <section aria-labelledby="different-heading" className="grid gap-4 lg:grid-cols-12">
+          <figure className="flex flex-col justify-center gap-3 rounded-card bg-pastel-lavender p-6 sm:p-8 lg:col-span-5">
+            <figcaption className={chip}>Example question in Hindi</figcaption>
+            <p lang="hi" className="ml-auto max-w-[85%] rounded-card bg-ink px-4 py-3 text-body-lg text-white">
+              अमूर्तन क्या है? एक आसान उदाहरण दो।
+            </p>
+            <p lang="hi" className="max-w-[92%] rounded-card bg-surface px-4 py-3 text-body-lg">
+              अमूर्तन का अर्थ है अंदर की बारीकियाँ छिपाना और केवल ज़रूरी चीज़ें दिखाना। जैसे कॉफ़ी मशीन: आप बटन दबाते हैं और कॉफ़ी मिल जाती है।
+            </p>
+            <p className="text-body-sm">Asked: what is abstraction? Manabi: hide the details and show only what matters, like a coffee machine button.</p>
+          </figure>
+          <div className={studioCard + " flex flex-col gap-5 p-6 sm:p-8 lg:col-span-7"}>
+            <h2 id="different-heading" className="text-headline">
+              Learn it in your language. Prove it before you move on.
+            </h2>
+            <ul className="flex flex-col gap-4">
+              {DIFFERENCES.map((d) => (
+                <li key={d.title}>
+                  <h3 className="text-headline-sm">{d.title}</h3>
+                  <p className="max-w-[62ch] text-graphite">{d.text}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
