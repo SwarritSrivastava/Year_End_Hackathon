@@ -17,6 +17,7 @@ export const perStudent = (limit, message) => limiter(limit, HOUR, (req) => Stri
 
 export const wholeAppDaily = (limit, message) => limiter(limit, DAY, () => "app", message);
 export const demoLoginLimit = limiter(120, 60 * 1000, () => "sample-login", "Too many sample sessions were opened. Try again in a minute.");
+export const googleAuthLimit = limiter(120, 60 * 1000, () => "google-auth", "Too many Google sign-in attempts. Try again in a minute.");
 
 const QUARTER_HOUR = 15 * 60 * 1000;
 const failuresOnly = { skipSuccessfulRequests: true };

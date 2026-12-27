@@ -1,6 +1,7 @@
 import express from "express";
 import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
+import googleAuthRoutes from "./google-auth.routes.js";
 import coachingRoutes from "./coaching.routes.js";
 import studyNotesRoutes from "./studyNotes.routes.js";
 import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
@@ -9,7 +10,7 @@ import { studentDubbingRoutes } from "./lessonDubbing.routes.js";
 import weeklyReviewRoutes from "./weeklyReview.routes.js";
 import { requireAuth } from "../middleware/auth.middleware.js";
 import { chatLimit, dailySarvamLimit, demoLoginLimit, listenLimit, loginLimits, perStudent, signupLimit, speakLimit } from "../middleware/sarvamLimits.middleware.js";
-import { loginStudent, registerStudent, revokeSession } from "../services/auth.service.js";
+import { loginStudent, registerStudent, revokeSession, sendStudentSession } from "../services/auth.service.js";
 import { integrationStatus } from "../services/integrations.service.js";
 import { DUB_TOPIC } from "../services/lessonDubbing.service.js";
 import { buddyAct, buddyChat, buddyMemorySummary, expireLifeEvent } from "../services/buddyAgent.service.js";
@@ -25,9 +26,10 @@ import { MAX_TEXT, revealFields } from "../utils/answerGrading.js";
 import { matchGoals } from "../utils/goalMatch.js";
 import { generateChatResponse } from "../utils/llm.util.js";
 import { llmRubricPoints, withLlmPoints } from "../utils/openAnswerLLM.js";
-import { clearTokenCookie, setTokenCookie, signAccessToken } from "../utils/token.util.js";
+import { clearTokenCookie } from "../utils/token.util.js";
 
 const router = express.Router();
+router.use("/auth/google", googleAuthRoutes);
 router.use("/me/coaching", coachingRoutes);
 router.use("/me/notes", studyNotesRoutes);
 router.use("/me/review-questions", reviewQuestionsRoutes);
@@ -37,21 +39,16 @@ router.use("/me/plan/weekly-review", weeklyReviewRoutes);
 const wrap = (fn) => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 const bad = (message, statusCode = 400) => Object.assign(new Error(message), { statusCode });
 
-const signIn = (res, student, status = 200) => {
-    setTokenCookie(res, signAccessToken(student));
-    res.status(status).json({ token: "cookie", student_id: student.id, role: student.role, name: student.full_name });
-};
+router.post("/auth/login", loginLimits, wrap(async (req, res) => sendStudentSession(res, (await loginStudent(req.body || {})).student)));
 
-router.post("/auth/login", loginLimits, wrap(async (req, res) => signIn(res, (await loginStudent(req.body || {})).student)));
-
-router.post("/auth/signup", signupLimit, wrap(async (req, res) => signIn(res, await registerStudent(req.body || {}), 201)));
+router.post("/auth/signup", signupLimit, wrap(async (req, res) => sendStudentSession(res, await registerStudent(req.body || {}), 201)));
 
 router.get("/auth/demo-personas", (req, res) => {
     res.json(demoStudents.map(({ persona_id, title, subtitle }) => ({ persona_id, title, subtitle })));
 });
 
 router.post("/auth/demo-login", demoLoginLimit, wrap(async (req, res) => {
-    signIn(res, await createDemoStudent(req.body?.persona_id));
+    sendStudentSession(res, await createDemoStudent(req.body?.persona_id));
 }));
 
 router.post("/auth/logout", wrap(async (req, res) => {

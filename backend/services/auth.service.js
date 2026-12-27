@@ -1,7 +1,7 @@
 import bcrypt from "bcrypt";
 import pool from "../config/db.js";
 import { PASSWORD_CONFIG } from "../config/auth.config.js";
-import { signAccessToken, verifyAccessToken } from "../utils/token.util.js";
+import { setTokenCookie, signAccessToken, verifyAccessToken } from "../utils/token.util.js";
 
 const fail = (message, statusCode) => Object.assign(new Error(message), { statusCode });
 const tooLong = (password) => Buffer.byteLength(password, "utf8") > PASSWORD_CONFIG.MAX_BYTES;
@@ -32,11 +32,16 @@ export const loginStudent = async ({ email, password }) => {
         throw fail("Email and password are required.", 400);
     }
     const student = tooLong(password) ? null : await findStudentByEmail(email);
-    if (!student || student.demo_expires_at || !(await bcrypt.compare(password, student.password_hash))) {
+    if (!student?.password_hash || student.demo_expires_at || !(await bcrypt.compare(password, student.password_hash))) {
         throw fail("Invalid email or password.", 401);
     }
     return { token: signAccessToken(student), student };
 };
+
+export function sendStudentSession(res, student, status = 200) {
+    setTokenCookie(res, signAccessToken(student));
+    res.status(status).json({ token: "cookie", student_id: student.id, role: student.role, name: student.full_name });
+}
 
 export const revokeSession = async (token) => {
     if (!token) return;
