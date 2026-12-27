@@ -54,6 +54,25 @@ Open a terminal from **EC2 → Instances → manabi → Connect → Session Mana
 Update the app with `manabi-update`, not by updating the stack: a stack update can start a new, empty server. For regular
 backups, schedule EBS snapshots in **EC2 → Lifecycle Manager**.
 
+## Update on every push
+
+Run this once on the server:
+
+```bash
+cd /opt/manabi && sudo git pull --ff-only && sudo ./deploy/enable-auto-update.sh
+```
+
+The server then checks `main` every minute, backs up the database and deploys new commits. If the build fails, the
+running version stays up. It tries each commit three times, then waits for the next push. Anyone who can push to `main`
+can change the live site and run code on the server.
+
+| Task | Command |
+|---|---|
+| Follow updates | `sudo journalctl -fu manabi-auto-update` |
+| See which commit is live | `sudo cat /opt/manabi/.git/manabi-deployed` |
+| List the last seven backups | `sudo ls -lh /var/lib/manabi/backups` |
+| Turn it off | `sudo systemctl disable --now manabi-auto-update.timer` |
+
 ## Remove it
 
 Delete the stack in CloudFormation. The disk is kept so data isn't lost by accident. Delete it under **EC2 → Volumes**
