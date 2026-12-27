@@ -19,7 +19,7 @@ voice tutor that understands their language with an adaptive plan that changes a
 | Track | **Learn a New Skill** — Sarvam AI Year-End Hackathon |
 | Problem | Beginners know what they want to learn (data scientist, software developer, …) but not where to start, in which order, or how to ask for help in their own language. Manabi assesses, plans the path day by day, and tutors by voice in 10 Indian languages + English. |
 | Live app | **[Try Manabi live](https://13-234-94-74.sslip.io)** — no account needed: choose a sample student (e.g. Kavya) on the sign-in page |
-| Demo video | **[▶ Watch the 78-second demo](docs/demo.mp4)** — opens a sample student, asks Manabi in Hindi and listens to the spoken reply, then shows the study plan |
+| Demo video | **[▶ Watch the 78-second demo (Google Drive)](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing)** — opens a sample student, asks Manabi in Hindi and listens to the spoken reply, then shows the study plan |
 | Public GitHub repository | [Manabi source](https://github.com/SwarritSrivastava/Year_End_Hackathon) |
 | Run it yourself | [Step-by-step setup](#run-it) — Docker + one Sarvam API key, about 5 minutes |
 | Sarvam products used | 11 integrations — [product checklist, where to try each one, and the code](https://github.com/SwarritSrivastava/Year_End_Hackathon/blob/main/README.md#how-it-uses-sarvam) |
@@ -35,9 +35,9 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 
 ### Demo video
 
-**[▶ Watch the demo video (78 seconds)](docs/demo.mp4)**
+**[▶ Watch the demo video (78 seconds, Google Drive)](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing)**
 
-The clip opens a sample student without signing up, asks Manabi a question in Hindi and plays the spoken answer, then shows the ordered study plan and skill path. The same file is versioned in this repo at [`docs/demo.mp4`](docs/demo.mp4), and screenshots from it are under [What it does](#what-it-does).
+The clip opens a sample student without signing up, asks Manabi a question in Hindi and plays the spoken answer, then shows the ordered study plan and skill path. The same file is also versioned in this repo at [`docs/demo.mp4`](docs/demo.mp4) as a backup, and screenshots from it are under [What it does](#what-it-does).
 
 ### Reviewer walkthrough
 
@@ -77,7 +77,7 @@ English; the languages available in the optional live voice mode depend on the S
 
 ### Screenshots
 
-Frames from the [demo video](docs/demo.mp4):
+Frames from the [demo video](https://drive.google.com/file/d/13C5S7DTEfaAu_Tow_FBGMNADDRDKCnKv/view?usp=sharing):
 
 ![Ask Manabi answering in Hindi, with lesson sources cited under Based on](docs/screenshots/ask-in-hindi.jpg)
 
