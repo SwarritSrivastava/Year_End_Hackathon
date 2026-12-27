@@ -34,7 +34,7 @@ export const CHECK_SUMMARY = `
 print("ALL PASS" if not _failures else "NOT YET - " + str(len(_failures)) + " check(s) failed")
 `;
 
-const EXERCISES: CodeExercise[] = [
+export const CODE_EXERCISES: readonly CodeExercise[] = [
   {
     id: "withdraw",
     topic_id: "MOD_001_01",
@@ -124,5 +124,5 @@ _raises("a fractional n", lambda: factorial(2.5), ValueError)
 ];
 
 export function codeExerciseFor(topicId: string): CodeExercise | undefined {
-  return EXERCISES.find((e) => e.topic_id === topicId);
+  return CODE_EXERCISES.find((e) => e.topic_id === topicId);
 }
