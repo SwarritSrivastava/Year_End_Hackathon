@@ -1,36 +1,37 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-chalk: #f7f7f7;
-  --color-line: #e6e6e6;
-  --color-soft: #f1f1f1;
+  --color-chalk: #fbf9f7;
+  --color-line: #e5ddd5;
+  --color-soft: #f3ece6;
   --color-surface: #ffffff;
-  --color-ink: #1f1f1f;
-  --color-graphite: #5e5e5e;
-  --color-rule: #d9d9d9;
-  --color-accent: #d32f2f;
-  --color-accent-strong: #b30101;
-  --color-accent-wash: #fdecec;
+  --color-ink: #18181b;
+  --color-graphite: #57534e;
+  --color-rule: #cfc5bb;
+  --color-accent: #18181b;
+  --color-accent-strong: #27272a;
+  --color-accent-wash: #f3ece6;
   --color-danger: #b3261e;
   --color-danger-wash: #fbeceb;
 
-  --color-night: #1a1a1a;
+  --color-night: #18181b;
   --color-night-raised: #262626;
   --color-night-rule: #3a3a3a;
   --color-night-text: #f4f4f4;
   --color-night-muted: #b4b4b4;
   --color-accent-light: #ff8a80;
 
-  --color-pen: #1f1f1f;
-  --color-pen-wash: #f1f1f1;
+  --color-pen: #18181b;
+  --color-pen-wash: #f3ece6;
   --color-marker: #9a9a9a;
   --color-marker-ink: #444444;
   --color-marker-wash: #f1f1f1;
-  --color-good: #1f1f1f;
-  --color-good-wash: #f1f1f1;
+  --color-good: #1b6e42;
+  --color-good-wash: #dcf2e6;
 
-  --radius-field: 6px;
-  --radius-panel: 8px;
+  --radius-field: 12px;
+  --radius-panel: 16px;
+  --radius-button: 9999px;
 
   --color-sage: #9ebab0;
   --color-sage-container: #e2efea;
@@ -82,11 +83,12 @@
   --text-indic: 0.9375rem;
   --text-indic--line-height: 1.625rem;
 
-  --font-sans: var(--font-atkinson), "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  --font-weight-extrabold: 700;
+  --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
+  --font-mono: "Fira Code", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", ui-monospace, monospace;
 }
 
 html {
-  scrollbar-gutter: stable;
   background: var(--color-chalk);
   color: var(--color-ink);
   font-family: var(--font-sans);
@@ -97,10 +99,11 @@ html {
 body {
   background: var(--color-chalk);
   line-height: 1.5;
-  font-variant-numeric: tabular-nums;
 }
 
 @layer base {
+  :is(code, pre) { font-family: var(--font-mono); }
+
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 2px;
@@ -139,47 +142,7 @@ body {
 .lb-fade-in { animation: lb-fade-in 0.3s ease both; }
 .lb-fade-out { animation: lb-fade-out 0.25s ease both; }
 
-[class*="rounded-full"][class*="px-2"]:not(.studio *) { border-radius: 4px; }
-
 @keyframes lb-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
-
-@layer base {
-  .studio {
-    --color-chalk: #fbf9f7;
-    --color-line: #e5ddd5;
-    --color-soft: #f3ece6;
-    --color-ink: #18181b;
-    --color-graphite: #57534e;
-    --color-rule: #cfc5bb;
-    --color-accent: #18181b;
-    --color-accent-strong: #27272a;
-    --color-accent-wash: #f3ece6;
-    --color-pen: #18181b;
-    --color-pen-wash: #f3ece6;
-    --color-good: #1b6e42;
-    --color-good-wash: #dcf2e6;
-    --color-night: #18181b;
-    --radius-field: 12px;
-    --radius-panel: 16px;
-    --radius-button: 9999px;
-    --font-weight-extrabold: 700;
-    --font-sans: "Plus Jakarta Sans Variable", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", system-ui, sans-serif;
-    --font-mono: "Fira Code", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Gujarati", "Noto Sans Kannada", "Noto Sans Malayalam", "Noto Sans Gurmukhi", "Noto Sans Oriya", ui-monospace, monospace;
-    background-color: var(--color-chalk);
-    color: var(--color-ink);
-    font-family: var(--font-sans);
-    font-variant-numeric: normal;
-  }
-}
-
-@layer base {
-  .studio :is(code, pre) { font-family: var(--font-mono); }
-}
-
-html:has(.studio-page) {
-  background: #fbf9f7;
-  scrollbar-gutter: auto;
-}
 
 @media (min-width: 80rem) {
   .lb-drawer-in, .lb-drawer-out { animation: none; }

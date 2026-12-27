@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { getSession } from "@/lib/session";
-import { BookStack, StudioWordmark } from "./brand";
+import { BookStack } from "./brand";
+import { StudioPublicHeader } from "./header";
 import { chip, pillDark, pillOutline, pillPanel } from "./styles";
 
 const SAMPLE = "/login#sample-students";
@@ -27,21 +28,18 @@ export function Landing() {
 
   if (!signedOut) return null;
   return (
-    <div className="studio studio-page min-h-dvh">
-      <header className="mx-auto flex min-h-20 w-full max-w-[1240px] flex-wrap items-center justify-between gap-x-2 gap-y-3 px-4 py-3 sm:px-8 lg:py-0">
-        <StudioWordmark />
-        <nav aria-label="Account" className="flex flex-wrap items-center gap-2">
-          <Link href={SAMPLE} className={pillPanel + " max-lg:hidden"}>
-            Reviewing Manabi? Try a sample student
-          </Link>
-          <Link href="/login" className={pillOutline}>
-            Sign in
-          </Link>
-          <Link href="/signup" className={pillDark + " px-6 max-sm:hidden"}>
-            Create your plan
-          </Link>
-        </nav>
-      </header>
+    <div className="min-h-dvh">
+      <StudioPublicHeader>
+        <Link href={SAMPLE} className={pillPanel + " max-lg:hidden"}>
+          Reviewing Manabi? Try a sample student
+        </Link>
+        <Link href="/login" className={pillOutline}>
+          Sign in
+        </Link>
+        <Link href="/signup" className={pillDark + " px-6 max-sm:hidden"}>
+          Create your plan
+        </Link>
+      </StudioPublicHeader>
 
       <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-6 sm:px-8">
         <section className="grid items-center gap-8 rounded-hero bg-sage p-6 sm:p-8 lg:grid-cols-12">

@@ -2,6 +2,7 @@
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { StudioPage } from "@/components/studio/studio-page";
+import { selectedTab, tabControl, tabGroup, unselectedTab } from "@/components/studio/styles";
 import { useDashboard } from "../context";
 import { ChangesView } from "./changes-view";
 import { PathView } from "./path-view";
@@ -33,7 +34,7 @@ export function PlanScreen() {
           </p>
           <h1 className="mt-1 text-display-sm sm:text-display">Your study plan</h1>
         </div>
-        <div role="tablist" aria-label="Plan views" className="flex items-center gap-1 rounded-full border border-line bg-panel p-1">
+        <div role="tablist" aria-label="Plan views" className={tabGroup + " rounded-full"}>
           {VIEWS.map((v) => (
             <button
               key={v.id}
@@ -43,7 +44,7 @@ export function PlanScreen() {
               aria-selected={view === v.id}
               aria-controls="plan-view"
               onClick={() => go(v.id)}
-              className={"min-h-10 rounded-full px-4 text-label whitespace-nowrap " + (view === v.id ? "bg-ink text-white" : "text-ink hover:bg-surface")}
+              className={tabControl + (view === v.id ? selectedTab : unselectedTab)}
             >
               {v.label}
             </button>

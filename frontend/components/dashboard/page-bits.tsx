@@ -1,13 +1,20 @@
+import type { Ref } from "react";
 import type { PlanDiff } from "@/lib/api";
 import { StudioPage } from "@/components/studio/studio-page";
+import { pageTitle, studioCard } from "@/components/studio/styles";
 import { pct } from "./format";
 
-export function PageHeader({ title, subtitle, action }: { title: string; subtitle?: React.ReactNode; action?: React.ReactNode }) {
+export function PageHeader({ title, subtitle, action, headingRef }: {
+  title: string;
+  subtitle?: React.ReactNode;
+  action?: React.ReactNode;
+  headingRef?: Ref<HTMLHeadingElement>;
+}) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <div className="min-w-0">
-        <h1 className="text-[2rem] leading-tight font-extrabold tracking-tight">{title}</h1>
-        {subtitle && <p className="mt-1 text-graphite">{subtitle}</p>}
+        <h1 className={pageTitle + " focus:outline-none"} ref={headingRef} tabIndex={headingRef ? -1 : undefined}>{title}</h1>
+        {subtitle && <p className="mt-1 text-body-lg text-graphite">{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -17,10 +24,10 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
 export function PageSkeleton({ title }: { title: string }) {
   return (
     <div role="status" aria-label={`Loading ${title}`}>
-      <h1 className="text-[2rem] leading-tight font-extrabold tracking-tight">{title}</h1>
-      <div className="mt-1 h-5 w-64 animate-pulse rounded bg-rule/60" />
-      <div className="mt-6 h-40 animate-pulse rounded-panel bg-surface border border-line" />
-      <div className="mt-6 h-24 animate-pulse rounded-panel bg-surface border border-line" />
+      <h1 className={pageTitle}>{title}</h1>
+      <div className="mt-2 h-5 w-64 max-w-full animate-pulse rounded-full bg-panel" />
+      <div className={studioCard + " mt-6 h-40 animate-pulse"} />
+      <div className={studioCard + " mt-6 h-24 animate-pulse"} />
       <div className="mt-8 space-y-3">
         <div className="h-5 w-1/3 animate-pulse rounded bg-rule/60" />
         <div className="h-16 animate-pulse rounded bg-rule/40" />
@@ -34,7 +41,7 @@ export function StudioSkeleton({ title }: { title: string }) {
   return (
     <StudioPage>
       <div role="status" aria-label={`Loading ${title}`} className="flex flex-col gap-6">
-        <h1 className="text-display-sm sm:text-display">{title}</h1>
+        <h1 className={pageTitle}>{title}</h1>
         <div className="h-11 animate-pulse rounded-full bg-panel" />
         <div className="grid gap-4 md:grid-cols-2">
           {[0, 1, 2, 3].map((i) => (

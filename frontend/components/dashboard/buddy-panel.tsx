@@ -297,7 +297,7 @@ export function BuddyPanel() {
         ref={panel}
         id="buddy-panel"
         aria-label="Ask Manabi"
-        className={`studio fixed top-0 right-0 z-40 flex h-dvh w-full flex-col border-line sm:w-[440px] sm:border-l xl:sticky xl:z-10 xl:shrink-0 ${chatOpen ? "lb-drawer-in" : "lb-drawer-out xl:hidden"}`}
+        className={`fixed top-0 right-0 z-40 flex h-dvh w-full flex-col border-line bg-chalk sm:w-[440px] sm:border-l xl:sticky xl:z-10 xl:shrink-0 ${chatOpen ? "lb-drawer-in" : "lb-drawer-out xl:hidden"}`}
       >
         <div className="flex shrink-0 flex-col gap-2 border-b border-line bg-panel p-4 sm:p-6">
           <div className="flex items-center justify-between gap-2">

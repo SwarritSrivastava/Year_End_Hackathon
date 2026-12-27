@@ -6,11 +6,13 @@ import { useEffect, useRef, useState } from "react";
 import { ApiError, dashboardApi, type PlanHead } from "@/lib/api";
 import { clearSession, getSession } from "@/lib/session";
 import { useAsync } from "@/lib/use-async";
-import { StudioMark, StudioWordmark } from "@/components/studio/brand";
+import { StudioHeader } from "@/components/studio/header";
+import { StudioNavigation } from "@/components/studio/navigation";
 import { ErrorNote } from "@/components/ui/states";
 import { CalendarSymbol, CloseSymbol, FactCheckSymbol, FlagSymbol, ForumSymbol, GridSymbol, HomeSymbol } from "@/components/ui/symbols";
 import { DashboardProvider, useDashboard } from "./context";
 import { BuddyPanel } from "./buddy-panel";
+import { ReadinessRing } from "./readiness-ring";
 import { pct, triggerLabel } from "./format";
 
 const NAV = [
@@ -83,7 +85,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 }
 
 function Frame({ children }: { children: React.ReactNode }) {
-  return <div className="studio studio-page min-h-dvh">{children}</div>;
+  return <div className="min-h-dvh">{children}</div>;
 }
 
 const EXTERNAL = /^admin_/;
@@ -150,20 +152,6 @@ function UpdatedNote({ head, onClose }: { head: PlanHead; onClose: () => void })
   );
 }
 
-function Ring({ value, size = 44 }: { value: number; size?: number }) {
-  const r = size / 2 - 4;
-  const c = 2 * Math.PI * r;
-  return (
-    <span className="relative inline-flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} aria-hidden className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-panel-hover)" strokeWidth="4" />
-        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--color-accent)" strokeWidth="4" strokeLinecap="round" strokeDasharray={`${c * value} ${c}`} />
-      </svg>
-      <span className="absolute text-[0.75rem] font-extrabold">{Math.round(value * 100)}%</span>
-    </span>
-  );
-}
-
 function Layout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { data, openChat, chatOpen } = useDashboard();
@@ -176,65 +164,39 @@ function Layout({ children }: { children: React.ReactNode }) {
   const studio = STUDIO.some((h) => pathname.startsWith(h));
 
   return (
-    <div className="studio-page min-h-dvh overflow-x-clip bg-chalk lg:flex">
+    <div className="min-h-dvh overflow-x-clip lg:flex">
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-field focus:bg-surface focus:px-3 focus:py-2">
         Skip to content
       </a>
 
-      <aside aria-label="Primary navigation" className="studio sticky top-0 z-10 hidden h-dvh w-[76px] shrink-0 flex-col items-center justify-between overflow-y-auto border-r border-line bg-panel py-6 lg:flex">
-        <div className="flex flex-col items-center gap-6">
-          <Link href="/dashboard/today" aria-label="Manabi home" className="rounded-field">
-            <StudioMark className="size-11" />
-          </Link>
-          <nav aria-label="Main">
-            <ul className="flex flex-col items-center gap-2">
-              {NAV.map((n) => {
-                const active = isActive(pathname, n);
-                return (
-                  <li key={n.href}>
-                    <Link
-                      href={n.href}
-                      title={n.label}
-                      aria-label={n.label}
-                      aria-current={active ? "page" : undefined}
-                      className={
-                        "flex size-11 items-center justify-center rounded-full " +
-                        (active ? "bg-ink text-white" : "border border-line bg-surface text-ink hover:bg-panel-hover")
-                      }
-                    >
-                      <n.Icon />
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </nav>
-        </div>
-        <button
-          type="button"
-          data-ask
-          title="Ask Manabi"
-          aria-label="Ask Manabi"
-          aria-controls="buddy-panel"
-          aria-expanded={chatOpen}
-          onClick={() => openChat()}
-          className={"mt-6 size-11 shrink-0 items-center justify-center rounded-full bg-sage text-ink hover:bg-sage-container " + (chatOpen ? "hidden" : "flex")}
-        >
-          <ForumSymbol />
-        </button>
-      </aside>
+      <StudioNavigation
+        label="Main"
+        homeHref="/dashboard/today"
+        items={NAV.map((item) => ({ ...item, active: isActive(pathname, item) }))}
+        footer={
+          <button
+            type="button"
+            data-ask
+            title="Ask Manabi"
+            aria-label="Ask Manabi"
+            aria-controls="buddy-panel"
+            aria-expanded={chatOpen}
+            onClick={() => openChat()}
+            className={"size-11 shrink-0 items-center justify-center rounded-full bg-sage text-ink hover:bg-sage-container " + (chatOpen ? "hidden" : "flex")}
+          >
+            <ForumSymbol />
+          </button>
+        }
+      />
 
       <div className="min-w-0 flex-1">
-        <header className="studio sticky top-0 z-20 flex h-16 items-center justify-between border-b border-line bg-panel px-4 lg:hidden">
-          <Link href="/dashboard/today" aria-label="Manabi home">
-            <StudioWordmark />
-          </Link>
+        <StudioHeader homeHref="/dashboard/today" className="sticky top-0 z-20 lg:hidden">
           <Link href="/dashboard/progress" aria-label={`Ready for this goal: ${pct(data.plan.plan.readiness)}`}>
-            <Ring value={data.plan.plan.readiness} size={40} />
+            <ReadinessRing value={data.plan.plan.readiness} size={40} showValue />
           </Link>
-        </header>
+        </StudioHeader>
 
-        <main id="main" className={studio ? "studio lg:min-h-dvh" : "mx-auto w-full max-w-[68rem] px-4 pt-6 pb-44 sm:px-6 lg:px-10 lg:pt-9 lg:pb-16"}>
+        <main id="main" className={studio ? "lg:min-h-dvh" : "mx-auto w-full max-w-[68rem] px-4 pt-6 pb-44 sm:px-8 lg:pt-8 lg:pb-16"}>
           {external && (
             <div className={studio ? "px-4 pt-6 sm:px-8 lg:pt-8" : "mb-6"}>
               <UpdatedNote head={external} onClose={() => setExternal(null)} />
@@ -253,7 +215,7 @@ function Layout({ children }: { children: React.ReactNode }) {
         aria-expanded={chatOpen}
         onClick={() => openChat()}
         className={
-          "studio fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 min-h-12 items-center gap-2 rounded-full border border-rule bg-sage px-4 text-label shadow-[0_4px_16px_rgba(24,24,27,0.16)] lg:hidden " +
+          "fixed right-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-20 min-h-12 items-center gap-2 rounded-full border border-rule bg-sage px-4 text-label shadow-[0_4px_16px_rgba(24,24,27,0.16)] lg:hidden " +
           (chatOpen ? "hidden" : "flex")
         }
       >
@@ -261,24 +223,6 @@ function Layout({ children }: { children: React.ReactNode }) {
         Ask Manabi
       </button>
 
-      <nav aria-label="Main" className="studio fixed inset-x-0 bottom-0 z-20 grid grid-cols-5 border-t border-line bg-panel pb-[env(safe-area-inset-bottom)] lg:hidden">
-        {NAV.map((n) => {
-          const active = isActive(pathname, n);
-          return (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active ? "page" : undefined}
-              className={"flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 text-[0.6875rem] font-semibold " + (active ? "text-ink" : "text-graphite")}
-            >
-              <span className={"flex h-8 w-12 items-center justify-center rounded-full " + (active ? "bg-ink text-white" : "")}>
-                <n.Icon />
-              </span>
-              {n.label}
-            </Link>
-          );
-        })}
-      </nav>
     </div>
   );
 }
