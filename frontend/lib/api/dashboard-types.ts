@@ -217,6 +217,7 @@ export interface ChatApi {
   memory(studentId: string): Promise<BuddyMemory>;
   transcribe(studentId: string, body: { audio: string; mime: string; language: string }): Promise<{ text: string; language: string }>;
   speak(studentId: string, body: { text: string; language: string }): Promise<{ audios: string[]; mime: string }>;
+  explain(studentId: string, body: { text: string; language: string }): Promise<{ text: string; language: string; translated: boolean }>;
 }
 
 export type StepStatus = "ok" | "warning" | "failed";

@@ -5,6 +5,7 @@ import { loadLearn, type LearnTask, type LearnTopic } from "@/lib/content/learn"
 import { pickTopic } from "@/lib/content/lesson-topics";
 import { pageTitle, pillDark, pillOutline } from "@/components/studio/styles";
 import { useDashboard } from "./context";
+import { ExplainInMyLanguage } from "./explain-in-language";
 import { ReviewQuestions } from "./review-questions";
 import { DubbedLesson } from "./dubbed-lesson";
 
@@ -75,6 +76,7 @@ export function LessonContent({ topic, standalone = false }: { topic: LearnTopic
         <p className="mt-2 font-bold">{topic.objective}</p>
         <p className="mt-2">{topic.explanation}</p>
       </div>
+      <ExplainInMyLanguage studentId={studentId} text={`${topic.objective}\n\n${topic.explanation}`} />
       <DubbedLesson topic={topic.topic_id} />
       {topic.example && (
         <div className="rounded-field bg-pen-wash p-3">

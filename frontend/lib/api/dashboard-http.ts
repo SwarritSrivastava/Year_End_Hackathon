@@ -27,6 +27,7 @@ export const chatApi: ChatApi = {
   memory: () => request("/me/buddy/memory"),
   transcribe: (_id, body) => post("/me/voice/transcribe", body),
   speak: (_id, body) => post("/me/voice/speak", body),
+  explain: (_id, body) => post("/me/translate", body),
 };
 
 export const adminApi: AdminApi = {
