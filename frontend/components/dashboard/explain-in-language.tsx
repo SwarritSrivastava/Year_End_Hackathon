@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { chatApi } from "@/lib/api";
 import { LANGUAGES, loadLanguage, type LanguageCode } from "@/lib/languages";
 import { pillDark } from "@/components/studio/styles";
@@ -8,7 +8,10 @@ import { ListenButton } from "./listen-button";
 
 type Explained = { text: string; language: LanguageCode; translated: boolean };
 
-export function ExplainInMyLanguage({ studentId, text }: { studentId: string; text: string }) {
+export function ExplainInMyLanguage({ studentId, text, translateOnly = false }: {
+  studentId: string; text: string; translateOnly?: boolean;
+}) {
+  const id = useId();
   const [language, setLanguage] = useState<LanguageCode>("en-IN");
   const [result, setResult] = useState<Explained | null>(null);
   const [busy, setBusy] = useState(false);
@@ -34,16 +37,18 @@ export function ExplainInMyLanguage({ studentId, text }: { studentId: string; te
   }
 
   const name = LANGUAGES.find((l) => l.code === language)?.name ?? "English";
+  const action = translateOnly ? "Translate" : "Explain";
 
   return (
     <div className="space-y-2">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="text-[0.9375rem] font-bold" htmlFor={`explain-lang-${studentId}`}>
-          Explain in
+        <label className="text-[0.9375rem] font-bold" htmlFor={id}>
+          {action} in
         </label>
         <select
-          id={`explain-lang-${studentId}`}
+          id={id}
           value={language}
+          disabled={busy}
           onChange={(e) => {
             setLanguage(e.target.value as LanguageCode);
             setResult(null);
@@ -61,7 +66,7 @@ export function ExplainInMyLanguage({ studentId, text }: { studentId: string; te
           <ListenButton studentId={studentId} text={text} language="en-IN" pill />
         ) : (
           <button type="button" disabled={busy} onClick={() => void explain()} className={pillDark}>
-            {busy ? "Translating…" : `Explain in ${name}`}
+            {busy ? "Translating…" : `${action} in ${name}`}
           </button>
         )}
       </div>
