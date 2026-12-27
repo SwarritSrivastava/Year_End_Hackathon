@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { loadLearn, type LearnTask, type LearnTopic } from "@/lib/content/learn";
+import { codeExerciseFor } from "@/lib/content/code-exercises";
 import { pickTopic } from "@/lib/content/lesson-topics";
 import { pageTitle, pillDark, pillOutline } from "@/components/studio/styles";
 import { useDashboard } from "./context";
 import { ExplainInMyLanguage } from "./explain-in-language";
 import { ReviewQuestions } from "./review-questions";
+import { TryCode } from "./try-code";
 import { DubbedLesson } from "./dubbed-lesson";
 
 type Mark = "got" | "not";
@@ -77,6 +79,7 @@ export function LessonContent({ topic, standalone = false }: { topic: LearnTopic
         <p className="mt-2">{topic.explanation}</p>
       </div>
       <ExplainInMyLanguage studentId={studentId} text={`${topic.objective}\n\n${topic.explanation}`} />
+      {codeExerciseFor(topic.topic_id) && <TryCode exercise={codeExerciseFor(topic.topic_id)!} />}
       <DubbedLesson topic={topic.topic_id} />
       {topic.example && (
         <div className="rounded-field bg-pen-wash p-3">
