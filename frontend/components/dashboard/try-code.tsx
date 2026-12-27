@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+import { codeExercisesApi, type CodeProgress } from "@/lib/api/code-exercises";
 import { CHECK_PREAMBLE, CHECK_SUMMARY, type CodeExercise } from "@/lib/content/code-exercises";
 import { pillDark, pillOutline } from "@/components/studio/styles";
 
@@ -11,7 +12,7 @@ function runnerHtml(code: string) {
   const payload = JSON.stringify(code).replace(/</g, "\\u003c");
   return `<!doctype html><meta charset="utf-8"><body><script type="module">
 const code = ${payload};
-const report = (status, output) => parent.postMessage({ source: "manabi-try-code", status, output }, "*");
+const report = (status, output, passed) => parent.postMessage({ source: "manabi-try-code", status, output, passed }, "*");
 try {
   const { loadPyodide } = await import(${JSON.stringify(PYODIDE_URL)});
   const pyodide = await loadPyodide();
@@ -19,8 +20,8 @@ try {
   pyodide.setStdout({ batched: (s) => { out += s + "\\n"; } });
   pyodide.setStderr({ batched: (s) => { out += s + "\\n"; } });
   try {
-    await pyodide.runPythonAsync(code);
-    report("done", out.trim() || "(no output)");
+    const passed = await pyodide.runPythonAsync(code);
+    report("done", out.trim() || "(no output)", passed === true);
   } catch (e) {
     report("error", (out + "\\n" + String(e && e.message ? e.message : e)).trim());
   }
@@ -30,34 +31,51 @@ try {
 </script></body>`;
 }
 
-export function TryCode({ exercise }: { exercise: CodeExercise }) {
+export function TryCode({ exercise, onSaved }: { exercise: CodeExercise; onSaved?: (progress: CodeProgress) => void }) {
+  const id = useId();
   const [code, setCode] = useState(exercise.starter);
   const [runningCode, setRunningCode] = useState<string | null>(null);
   const [output, setOutput] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saveNote, setSaveNote] = useState("");
   const frameRef = useRef<HTMLIFrameElement | null>(null);
-  const runRef = useRef(0);
+  const timeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
-      if (!frameRef.current || event.source !== frameRef.current.contentWindow) return;
-      const data = event.data as { source?: string; status?: string; output?: string } | null;
+      if (timeoutRef.current === null || !frameRef.current || event.source !== frameRef.current.contentWindow) return;
+      const data = event.data as { source?: string; status?: string; output?: string; passed?: boolean } | null;
       if (!data || data.source !== "manabi-try-code") return;
+      window.clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
       setBusy(false);
       setRunningCode(null);
-      setOutput(data.output || (data.status === "done" ? "(no output)" : "Something went wrong while running your code."));
+      setOutput(typeof data.output === "string" ? data.output : "Something went wrong while running your code.");
+      if (data.status !== "done" || typeof data.passed !== "boolean") return;
+      void codeExercisesApi.record(exercise.id, data.passed).then(
+        (progress) => {
+          if (!data.passed || !progress.passed_at) return;
+          setSaveNote("Saved as coding practice.");
+          onSaved?.({ ...progress, passed_at: progress.passed_at });
+        },
+        () => { if (data.passed) setSaveNote("Your code passed, but progress wasn't saved. Run it again to retry."); },
+      );
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
+  }, [exercise.id, onSaved]);
+
+  useEffect(() => () => {
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
   }, []);
 
   function run() {
-    const mine = ++runRef.current;
     setBusy(true);
+    setSaveNote("");
     setOutput("Loading Python — the first run downloads it, so it can take a little while…");
-    setRunningCode(`${code}\n${CHECK_PREAMBLE}\n${exercise.tests}\n${CHECK_SUMMARY}`);
-    window.setTimeout(() => {
-      if (runRef.current !== mine) return;
+    setRunningCode(`${code}\n${CHECK_PREAMBLE}\n${exercise.tests}\n${CHECK_SUMMARY}\nnot _failures`);
+    timeoutRef.current = window.setTimeout(() => {
+      timeoutRef.current = null;
       setBusy(false);
       setRunningCode(null);
       setOutput("That took too long, so the run was stopped. A long or endless loop is the usual reason — check your loop or recursion, then try again.");
@@ -65,12 +83,12 @@ export function TryCode({ exercise }: { exercise: CodeExercise }) {
   }
 
   return (
-    <section aria-labelledby={`try-${exercise.id}`} className="rounded-field border border-line bg-surface p-4">
-      <h3 id={`try-${exercise.id}`} className="font-extrabold">Try it in Python: {exercise.title}</h3>
+    <section aria-labelledby={`${id}-title`} className="rounded-field border border-line bg-surface p-4">
+      <h3 id={`${id}-title`} className="font-extrabold">Try it in Python: {exercise.title}</h3>
       <p className="mt-1">{exercise.prompt}</p>
-      <label className="sr-only" htmlFor={`code-${exercise.id}`}>Your Python code</label>
+      <label className="sr-only" htmlFor={`${id}-code`}>Your Python code</label>
       <textarea
-        id={`code-${exercise.id}`}
+        id={`${id}-code`}
         value={code}
         onChange={(e) => setCode(e.target.value)}
         rows={10}
@@ -89,10 +107,10 @@ export function TryCode({ exercise }: { exercise: CodeExercise }) {
       {output !== null && (
         <pre aria-live="polite" className="mt-3 overflow-x-auto rounded-field bg-ink p-3 text-sm text-white">{output}</pre>
       )}
+      {saveNote && <p role="status" className="mt-2 text-body-sm text-graphite">{saveNote}</p>}
       {runningCode !== null && (
         <iframe
           ref={frameRef}
-          key={runRef.current}
           title="Python sandbox"
           sandbox="allow-scripts"
           srcDoc={runnerHtml(runningCode)}
