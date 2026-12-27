@@ -28,7 +28,7 @@ export async function weeklyReviewContext(studentId) {
     const plan = version.plan;
     return {
         goal: plan.goal_name || plan.goal_id,
-        hours: plan.hours_per_week,
+        planned_hours_per_week: plan.hours_per_week,
         next: plan.path.filter((step) => step.status === "now" || step.status === "next")
             .slice(0, 3).map((step) => skillName(step.skill_id)),
         last_seven_days: rows.map(({ skill, attempts, correct }) => ({ skill: skillName(skill), attempts, correct }))
@@ -55,15 +55,23 @@ async function readDraft(response) {
     }
     if (!finished) throw unavailable();
     const draft = JSON.parse(text.trim().replace(/^```(?:json)?\s*|\s*```$/gi, ""));
-    if (!bounded(draft?.summary, 400) || !Array.isArray(draft.next_steps) || draft.next_steps.length !== 3 ||
+    if (!/^(You|Your)\b/.test(String(draft?.summary).trim()) || !bounded(draft?.summary, 400) || !Array.isArray(draft.next_steps) || draft.next_steps.length !== 3 ||
         !draft.next_steps.every((step) => bounded(step, 250))) throw unavailable();
     return { summary: draft.summary.trim(), next_steps: draft.next_steps.map((step) => step.trim()) };
 }
 
 export async function draftWeeklyReview(agentId, context, call = sarvamRequest) {
+    try {
+        return await requestDraft(agentId, context, call);
+    } catch {
+        return await requestDraft(agentId, context, call);
+    }
+}
+
+async function requestDraft(agentId, context, call) {
     const options = { baseUrl: ROOT, bearer: true };
     const { id } = await call("/v1/conversations", {
-        method: "POST", headers, body: JSON.stringify({ agentId })
+        method: "POST", headers, body: JSON.stringify({ agentId, endUserId: `learner-${randomUUID()}` })
     }, options);
     if (typeof id !== "string" || !id) throw unavailable();
     try {
@@ -74,7 +82,7 @@ export async function draftWeeklyReview(agentId, context, call = sarvamRequest) 
                 message: {
                     id: randomUUID(), role: "user",
                     parts: [{ type: "text",
-                        text: `Draft a study review using only this data. Respond with JSON: {"summary":"short review","next_steps":["step 1","step 2","step 3"]}. Do not alter the plan, invoke tools or claim work was done.\n${JSON.stringify(context)}` }]
+                        text: `Draft a study review using only this data. Respond with JSON: {"summary":"short review","next_steps":["step 1","step 2","step 3"]}. Start the summary with "You" or "Your" and use no names. planned_hours_per_week is a target, not time spent. Do not alter the plan, invoke tools or claim work was done.\n${JSON.stringify(context)}` }]
                 }
             })
         }, { ...options, rawResponse: true, timeout: 45000 });
