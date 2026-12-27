@@ -1,4 +1,4 @@
-import { ENGLISH } from "../utils/languages.util.js";
+import { cleanLanguage, ENGLISH } from "../utils/languages.util.js";
 import { translateChunk } from "../utils/sarvam.util.js";
 import { splitText } from "../utils/splitText.util.js";
 
@@ -75,6 +75,20 @@ export const toEnglish = async (text, language) => {
         return await translateText(text, language, ENGLISH);
     } catch {
         return text;
+    }
+};
+
+export const MAX_EXPLAIN_TEXT = 4000;
+
+export const explainInLanguage = async (text, language, translate = translateChunk) => {
+    const input = String(text || "").trim().slice(0, MAX_EXPLAIN_TEXT);
+    const target = cleanLanguage(language);
+    if (!input) return { text: "", language: ENGLISH, translated: false };
+    if (target === ENGLISH) return { text: input, language: ENGLISH, translated: true };
+    try {
+        return { text: await translateText(input, ENGLISH, target, translate), language: target, translated: true };
+    } catch {
+        return { text: input, language: ENGLISH, translated: false };
     }
 };
 

@@ -22,6 +22,8 @@ import {
 } from "../services/student.service.js";
 import { listenToStudent, speakToStudent } from "../services/voice.service.js";
 import { practiceFeedback, practiceFeedbackInput, prismEnabled } from "../services/prismFeedback.service.js";
+import { explainInLanguage, MAX_EXPLAIN_TEXT } from "../services/translation.service.js";
+import { cleanLanguage, ENGLISH } from "../utils/languages.util.js";
 import { MAX_TEXT, revealFields } from "../utils/answerGrading.js";
 import { matchGoals } from "../utils/goalMatch.js";
 import { generateChatResponse } from "../utils/llm.util.js";
@@ -417,6 +419,21 @@ router.post("/me/voice/transcribe", requireAuth, speakLimit, dailySarvamLimit, w
 
 router.post("/me/voice/speak", requireAuth, listenLimit, dailySarvamLimit, wrap(async (req, res) => {
     res.json(await speakToStudent(req.body || {}));
+}));
+
+const explainLimit = perStudent(20, "You've translated a lot in the last hour. You can still read the English.");
+router.post("/me/translate", requireAuth, explainLimit, wrap(async (req, res, next) => {
+    const text = String(req.body?.text || "").trim().slice(0, MAX_EXPLAIN_TEXT);
+    if (!text) throw bad("Nothing to translate.");
+    const language = cleanLanguage(req.body?.language);
+    if (language === ENGLISH || !process.env.SARVAM_API_KEY?.trim()) {
+        return res.json({ text, language: ENGLISH, translated: language === ENGLISH });
+    }
+    res.locals.explain = { text, language };
+    next();
+}), dailySarvamLimit, wrap(async (_req, res) => {
+    const { text, language } = res.locals.explain;
+    res.json(await explainInLanguage(text, language));
 }));
 
 router.get("/me/buddy/memory", requireAuth, wrap(async (req, res) => res.json(await buddyMemorySummary(req.user.id))));
