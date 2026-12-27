@@ -28,6 +28,26 @@ setting ADMIN_EMAIL "$ADMIN_EMAIL"
 setting SARVAM_DAILY_LIMIT "${SARVAM_DAILY_LIMIT:-200}"
 setting COMPOSE_FILE docker-compose.yml:docker-compose.prod.yml
 
-docker compose up -d --build --remove-orphans
+deployed=.git/manabi-deployed
+previous=$(cat "$deployed" 2>/dev/null || true)
+current=$(git rev-parse HEAD)
+
+exec 9> .git/manabi-deploy.lock
+flock 9
+
+docker compose build
+restart=()
+if [ -n "$previous" ] && changed=$(git diff --name-only "$previous" "$current" 2>/dev/null); then
+  if grep -q '^deploy/Caddyfile$' <<< "$changed"; then restart+=(caddy); fi
+  if grep -q '^litellm/' <<< "$changed"; then restart+=(litellm); fi
+  if grep -q '^seed_data/' <<< "$changed"; then restart+=(sie backend); fi
+fi
+if [ ${#restart[@]} -gt 0 ]; then
+  docker compose up -d --no-deps --force-recreate "${restart[@]}"
+fi
+docker compose up -d --remove-orphans --wait --wait-timeout 300
+
+echo "$current" > "$deployed"
 docker image prune -f
+docker builder prune -f --filter until=168h
 docker compose ps
