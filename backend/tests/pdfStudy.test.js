@@ -25,6 +25,13 @@ test("short plain headings work and long outlines keep the remaining material", 
     assert.match(sections.at(-1).text, /Topic 14\n\nContent 14\.$/);
 });
 
+test("a long headingless note gets multiple reading checkpoints without losing text", () => {
+    const paragraphs = Array.from({ length: 6 }, (_, index) => `Paragraph ${index + 1} ${"with more details ".repeat(35).trim()}.`);
+    const sections = splitStudySections(paragraphs.join("\n\n"));
+    assert.ok(sections.length > 1);
+    assert.equal(sections.map(({ text }) => text).join("\n\n"), paragraphs.join("\n\n"));
+});
+
 test("section questions use only the selected content of the student's own note", async () => {
     const section = await reviewSource("owner", { kind: "note", id: "note-1", section: 1 }, async (sql, parameters) => {
         assert.match(sql, /WHERE student_id = \$1 AND id::text = \$2/);

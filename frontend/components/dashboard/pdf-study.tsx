@@ -66,7 +66,7 @@ function StudyOutline({ note, canGenerate }: { note: StudyNote; canGenerate: boo
               {canGenerate && <ReviewQuestions kind="note" id={note.id} section={index} enabled />}
             </details>
             <label className="mt-2 flex min-h-8 items-center gap-2">
-              <input type="checkbox" checked={done.includes(index)} onChange={(event) => mark(index, event.currentTarget.checked)} />
+              <input type="checkbox" aria-label={`Mark section ${index + 1} read: ${section.heading}`} checked={done.includes(index)} onChange={(event) => mark(index, event.currentTarget.checked)} />
               Mark section read
             </label>
           </li>

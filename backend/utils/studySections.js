@@ -1,4 +1,5 @@
 const MAX_SECTIONS = 12;
+const PARAGRAPH_GROUP_SIZE = 1200;
 const MARKDOWN_HEADING = /^#{1,6}[ \t]+(.+)$/;
 
 export function splitStudySections(text) {
@@ -24,5 +25,16 @@ export function splitStudySections(text) {
     if (body.length || heading) {
         sections.push({ heading: heading ?? "Introduction", text: body.join("\n\n") || heading });
     }
-    return sections;
+    if (sections.length !== 1 || heading || blocks.length < 2 || text.length <= PARAGRAPH_GROUP_SIZE) return sections;
+
+    const groups = [];
+    for (const paragraph of blocks) {
+        const last = groups.at(-1);
+        if (!last || (groups.length < MAX_SECTIONS && last.text.length + paragraph.length + 2 > PARAGRAPH_GROUP_SIZE)) {
+            groups.push({ heading: `Part ${groups.length + 1}`, text: paragraph });
+        } else {
+            last.text += `\n\n${paragraph}`;
+        }
+    }
+    return groups;
 }
