@@ -196,7 +196,17 @@ function TodayView({
           <h2 id="day-plan" className="text-headline-sm">
             {isToday ? "Today’s study plan" : `Study plan for ${weekday}`}
           </h2>
-          <span className="text-label text-graphite">{data.overview.goal_name} path</span>
+          <span className="flex flex-wrap items-center gap-2">
+            {isToday &&
+              left.some(({ t }) => t.type === "revision") && (
+                <span className="inline-flex min-h-8 items-center rounded-full bg-sage-container px-3 text-label-sm text-on-sage">
+                  {left.filter(({ t }) => t.type === "revision").length} spaced review
+                  {left.filter(({ t }) => t.type === "revision").length === 1 ? "" : "s"} due ·{" "}
+                  {mins(left.filter(({ t }) => t.type === "revision").reduce((a, { t }) => a + t.minutes, 0))}
+                </span>
+              )}
+            <span className="text-label text-graphite">{data.overview.goal_name} path</span>
+          </span>
         </div>
         {!tasks.length && !dayTest && <p className="text-body-sm text-graphite">{restDay ? "Rest day. No tasks are due." : "No tasks are planned for this day."}</p>}
         <div className="grid items-stretch gap-4 md:grid-cols-2">
