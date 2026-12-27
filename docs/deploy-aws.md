@@ -62,9 +62,13 @@ Run this once on the server:
 cd /opt/manabi && sudo git pull --ff-only && sudo ./deploy/enable-auto-update.sh
 ```
 
-The server then checks `main` every minute, backs up the database and deploys new commits. If the build fails, the
-running version stays up. It tries each commit three times, then waits for the next push. Anyone who can push to `main`
-can change the live site and run code on the server.
+GitHub runs the [tests](../.github/workflows/test.yml) on every push. The server checks `main` every minute, waits for
+the tests on the newest commit to pass, backs up the database and deploys that commit. If the tests or the build fail,
+the running version stays up. A failed build is tried three times. To retry failed tests, re-run them on GitHub; the
+server notices within about 10 minutes. A commit with `[skip ci]` in its message has no tests, so it is not deployed.
+
+Anyone who can push to `main` can change the live site and run code on the server. `sudo manabi-update` deploys `main`
+without waiting for the tests.
 
 | Task | Command |
 |---|---|
