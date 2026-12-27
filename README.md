@@ -65,7 +65,9 @@ The clip opens a sample student without signing up, asks Manabi a question in Hi
 - **Assess:** a short adaptive test finds what you know and where the gaps are.
 - **Plan:** you get an ordered skill path, basics first, with lessons, free resources and daily tasks. Every goal skill has
   an in-app lesson, including probability and statistics, calculus, and linear algebra.
-- **Practise:** questions match the parts you haven't got yet, and topic tests update your path.
+- **Practise:** questions match the parts you haven't got yet, and topic tests update your path. Some programming lessons
+  also include runnable Python exercises that execute in a sandbox in the browser and check themselves — they are for
+  learning, and never count towards mastery.
 - **Ask Manabi:** ask by voice or text. Answers use the app's own lessons and your plan.
 - **Coach me:** a guided Python exercise (in the main navigation) branches on the misconception behind a wrong answer, asks you to explain it back, then checks a transfer question.
 - **Hear it in your language:** every lesson and practice explanation can be translated and read aloud in any of the 11 tutoring languages, not just in chat.
