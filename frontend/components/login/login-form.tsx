@@ -45,7 +45,7 @@ export function LoginForm({
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-8 space-y-5">
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-5">
       {serverError && (
         <div role="alert" className="rounded-field border border-danger/40 bg-danger-wash px-3.5 py-3 text-danger">
           {serverError}

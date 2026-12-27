@@ -6,6 +6,7 @@ import { newDraft, saveDraft } from "@/lib/onboarding/draft";
 import type { AuthResponse } from "@/lib/api";
 import { saveSession } from "@/lib/session";
 import { AuthDone } from "@/components/auth/auth-shell";
+import { GoogleSignIn } from "@/components/auth/google-sign-in";
 import { LoginLanding } from "@/components/login/login-landing";
 import { SignupForm } from "./signup-form";
 
@@ -36,6 +37,7 @@ export function SignupScreen() {
             Create your account
           </h1>
           <p className="mt-2 text-graphite">Takes a minute. After this we&apos;ll set up your plan together.</p>
+          <GoogleSignIn dividerLabel="or sign up with email" />
           <SignupForm onSignedUp={onSignedUp} />
         </>
       )}

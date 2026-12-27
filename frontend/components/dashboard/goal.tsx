@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { GoogleAccount } from "@/components/auth/google-account";
 import { ApiError, dashboardApi, onboardingApi, type PlanDiff, type PlanVersion } from "@/lib/api";
 import { post } from "@/lib/api/http";
 import { clearSession } from "@/lib/session";
@@ -125,6 +126,7 @@ export function GoalScreen() {
         <SaveResult save={time.save} />
       </section>
 
+      <GoogleAccount key={studentId} />
       <button type="button" onClick={() => void signOut()} className="mt-8 h-11 rounded-field border border-rule bg-surface px-5 font-bold hover:border-ink">
         Sign out
       </button>
