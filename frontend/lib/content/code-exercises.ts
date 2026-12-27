@@ -50,7 +50,9 @@ def summarize(expenses):
 
 const addExpenseChecks = `
 cart = []
-_eq("append the first expense", add_expense(cart, "food", 25), [("food", 25)])
+updated_cart = add_expense(cart, "food", 25)
+_eq("append the first expense", updated_cart, [("food", 25)])
+_eq("return the same list", updated_cart is cart, True)
 _eq("add to the same list", cart, [("food", 25)])
 _eq("append a second expense", add_expense(cart, "books", 10), [("food", 25), ("books", 10)])
 _raises("reject zero", lambda: add_expense(cart, "food", 0), ValueError)
@@ -58,7 +60,9 @@ _raises("reject a fractional amount", lambda: add_expense(cart, "food", 1.5), Va
 `;
 
 const totalsChecks = `
-_eq("combine repeated categories", total_by_category([("food", 3), ("books", 10), ("food", 15)]), {"food": 18, "books": 10})
+totals = total_by_category([("food", 3), ("books", 10), ("food", 15)])
+_eq("combine repeated categories", totals, {"food": 18, "books": 10})
+_eq("keep categories in first-appearance order", list(totals) if isinstance(totals, dict) else None, ["food", "books"])
 _eq("a single expense", total_by_category([("food", 1)]), {"food": 1})
 _eq("empty totals", total_by_category([]), {})
 `;
