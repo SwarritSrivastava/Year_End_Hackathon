@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { listCodeExerciseProgress, recordCodeExercise } from "../services/codeExercises.service.js";
+import { assertCodeExerciseOwner, listCodeExerciseProgress, recordCodeExercise } from "../services/codeExercises.service.js";
 
 test("runnable results are owner-scoped practice records and retries preserve the first pass", async () => {
     const passedAt = "2026-12-20T10:00:00.000Z";
@@ -36,4 +36,10 @@ test("the completion list excludes failed attempts and belongs to the signed-in 
         assert.deepEqual(values, ["student-2"]);
         return { rows: [] };
     });
+});
+
+test("a dashboard cannot read or save progress after the signed-in account changes", () => {
+    assert.doesNotThrow(() => assertCodeExerciseOwner("student-1", "student-1"));
+    assert.throws(() => assertCodeExerciseOwner("student-1", "student-2"), { statusCode: 409 });
+    assert.throws(() => assertCodeExerciseOwner(undefined, "student-2"), { statusCode: 409 });
 });

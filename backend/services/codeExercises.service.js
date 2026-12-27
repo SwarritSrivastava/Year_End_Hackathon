@@ -8,6 +8,13 @@ const exerciseIds = new Set([
 const queryPool = (...args) => pool.query(...args);
 const invalid = (message) => Object.assign(new Error(message), { statusCode: 400 });
 
+export function assertCodeExerciseOwner(expectedStudent, authenticatedStudent) {
+    if (expectedStudent !== String(authenticatedStudent)) {
+        throw Object.assign(new Error("Your signed-in account changed. Reload Manabi before saving or viewing coding progress."),
+            { statusCode: 409 });
+    }
+}
+
 export async function recordCodeExercise(studentId, exerciseId, passed, query = queryPool) {
     if (!exerciseIds.has(exerciseId)) throw invalid("Unknown exercise.");
     if (typeof passed !== "boolean") throw invalid("The exercise result must be true or false.");

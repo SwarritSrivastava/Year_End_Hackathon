@@ -113,7 +113,7 @@ function ProgressView({ p }: { p: Progress }) {
         </div>
       </section>
 
-      <ShareSummary p={p} checks={checks} />
+      <ShareSummary p={p} mastery={mastery} checks={checks} />
 
       <section aria-labelledby="skills-h" className={studioCard + " p-5 sm:p-6"}>
         <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -179,10 +179,16 @@ function ProgressView({ p }: { p: Progress }) {
   );
 }
 
-function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }) {
+function ShareSummary({ p, mastery, checks }: {
+  p: Progress;
+  mastery: { loading: boolean; error: string | null; retry: () => void };
+  checks: M.Summaries | null;
+}) {
   const { data, studentId } = useDashboard();
   const [status, setStatus] = useState<string | null>(null);
-  const coding = useAsync(codeExercisesApi.list, [studentId]);
+  const coding = useAsync(() => codeExercisesApi.list(studentId), [studentId]);
+  const loading = mastery.loading || coding.loading;
+  const partial = Boolean(mastery.error || coding.error);
   const passed = coding.data?.progress.map(({ exercise_id }) => exercise_id) ?? [];
   const exercises = passed.filter((id) => !expenseTracker.stages.includes(id)).length;
   const project = completedCapstoneStages(passed);
@@ -191,6 +197,7 @@ function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }
   const mastered = masteryEvidenceLines(p.skills, checks?.skills ?? []);
   const text = [
     `My progress on Manabi — learning to become a ${data.overview.goal_name}`,
+    ...(partial ? ["Partial summary: some achievement details could not be loaded."] : []),
     `Readiness for this goal: ${pct(p.readiness)}`,
     ...(mastered.length ? ["Passed an unseen mastery check:", ...mastered] : []),
     atGoal.length ? `At goal level (tested): ${atGoal.map((s) => s.name).join(", ")}` : "At goal level (tested): none yet",
@@ -216,10 +223,15 @@ function ShareSummary({ p, checks }: { p: Progress; checks: M.Summaries | null }
         Share your progress
       </h2>
       <p className="mt-1 text-body-sm text-graphite">A short summary you can paste into LinkedIn, your resume, or a message to a mentor. It lists skills, not your account details.</p>
+      {loading && <p role="status" className="mt-2 text-body-sm text-graphite">Loading achievement details…</p>}
+      {partial && <ErrorNote message={coding.error ?? mastery.error ?? "Some achievement details could not be loaded."} onRetry={() => {
+        if (mastery.error) mastery.retry();
+        if (coding.error) coding.retry();
+      }} />}
       <pre className="mt-3 overflow-x-auto rounded-field bg-panel p-3 text-[0.875rem] whitespace-pre-wrap">{text}</pre>
       <div className="mt-3 flex flex-wrap items-center gap-3">
-        <button type="button" onClick={() => void copy()} className={pillDark}>
-          Copy summary
+        <button type="button" disabled={loading} onClick={() => void copy()} className={pillDark + " disabled:opacity-50"}>
+          {partial ? "Copy partial summary" : "Copy summary"}
         </button>
         {status && (
           <p role="status" className="text-[0.9375rem] text-graphite">

@@ -20,7 +20,7 @@ export function CapstoneCard() {
 }
 
 function ExpenseTracker({ studentId }: { studentId: string }) {
-  const saved = useAsync(codeExercisesApi.list, []);
+  const saved = useAsync(() => codeExercisesApi.list(studentId), [studentId]);
   const [passedHere, setPassedHere] = useState<string[]>([]);
   const [picked, setPicked] = useState<number | null>(null);
   const [code, setCode] = useState(stages[0].starter);
