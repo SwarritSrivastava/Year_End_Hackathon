@@ -64,6 +64,7 @@ export function StudyCard({
   children,
   footer,
   wide = false,
+  id,
 }: {
   tone: string;
   chips: React.ReactNode;
@@ -71,9 +72,10 @@ export function StudyCard({
   children?: React.ReactNode;
   footer: React.ReactNode;
   wide?: boolean;
+  id?: string;
 }) {
   return (
-    <article className={`flex h-full flex-col justify-between gap-4 rounded-card p-6 ${tone} ${wide ? "md:col-span-2" : ""}`}>
+    <article id={id} tabIndex={id ? -1 : undefined} className={`flex h-full scroll-mt-24 flex-col justify-between gap-4 rounded-card p-6 ${tone} ${wide ? "md:col-span-2" : ""}`}>
       <div className="flex items-center justify-between gap-2">{chips}</div>
       <div className="min-w-0">
         <h3 className="text-headline text-balance break-words">{title}</h3>
@@ -84,7 +86,7 @@ export function StudyCard({
   );
 }
 
-export function TaskCard({ t, k, done, next, onToggle }: { t: ScheduleTask; k: string; done: boolean; next: boolean; onToggle: (key: string) => void }) {
+export function TaskCard({ t, k, done, next, onToggle, id }: { t: ScheduleTask; k: string; done: boolean; next: boolean; onToggle: (key: string) => void; id?: string }) {
   const { skill, text } = splitTitle(t.title);
   const learn = useLearn(t.skill_id, t.topic_id, text);
   const [open, setOpen] = useState(false);
@@ -100,6 +102,7 @@ export function TaskCard({ t, k, done, next, onToggle }: { t: ScheduleTask; k: s
 
   return (
     <StudyCard
+      id={id}
       tone={tone}
       wide={open}
       title={taskName(t.title)}

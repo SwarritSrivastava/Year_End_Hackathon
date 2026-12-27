@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import type { Schedule, ScheduleDay } from "@/lib/api";
+import { summarizeDueReviews } from "@/lib/content/due-reviews";
 import { ErrorNote } from "@/components/ui/states";
 import {
   BedtimeSymbol,
@@ -95,6 +96,7 @@ function TodayView({
 
   const tasks = day.tasks.map((t, i) => ({ t, key: taskKey(day.date, t, i) }));
   const left = tasks.filter(({ key }) => !checks.done.has(key));
+  const dueReviews = isToday ? summarizeDueReviews(tasks, checks.done) : null;
   const leftMin = left.reduce((a, { t }) => a + t.minutes, 0);
   const path = data.plan.plan.path;
   const step = path.find((p) => p.status === "now");
@@ -191,27 +193,27 @@ function TodayView({
 
       {checks.error && <ErrorNote message={checks.error} />}
 
+      {dueReviews && (
+        <section aria-labelledby="review-heading" className="flex flex-wrap items-center justify-between gap-4 rounded-panel border border-line bg-sage-container p-5 text-on-sage">
+          <div>
+            <h2 id="review-heading" className="text-headline-sm">Spaced reviews due</h2>
+            <p className="mt-1 text-body-sm">{dueReviews.count} {dueReviews.count === 1 ? "review" : "reviews"} today · {mins(dueReviews.minutes)}</p>
+          </div>
+          <a href="#due-reviews" className={pillDark}>Review now</a>
+        </section>
+      )}
+
       <section aria-labelledby="day-plan" className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center justify-between gap-x-4">
           <h2 id="day-plan" className="text-headline-sm">
             {isToday ? "Today’s study plan" : `Study plan for ${weekday}`}
           </h2>
-          <span className="flex flex-wrap items-center gap-2">
-            {isToday &&
-              left.some(({ t }) => t.type === "revision") && (
-                <span className="inline-flex min-h-8 items-center rounded-full bg-sage-container px-3 text-label-sm text-on-sage">
-                  {left.filter(({ t }) => t.type === "revision").length} spaced review
-                  {left.filter(({ t }) => t.type === "revision").length === 1 ? "" : "s"} due ·{" "}
-                  {mins(left.filter(({ t }) => t.type === "revision").reduce((a, { t }) => a + t.minutes, 0))}
-                </span>
-              )}
-            <span className="text-label text-graphite">{data.overview.goal_name} path</span>
-          </span>
+          <span className="text-label text-graphite">{data.overview.goal_name} path</span>
         </div>
         {!tasks.length && !dayTest && <p className="text-body-sm text-graphite">{restDay ? "Rest day. No tasks are due." : "No tasks are planned for this day."}</p>}
         <div className="grid items-stretch gap-4 md:grid-cols-2">
           {doneLast.map(({ t, key }) => (
-            <TaskCard key={key} t={t} k={key} done={checks.done.has(key)} next={key === left[0]?.key} onToggle={(k) => void checks.toggle(k)} />
+            <TaskCard key={key} id={key === dueReviews?.firstKey ? "due-reviews" : undefined} t={t} k={key} done={checks.done.has(key)} next={key === left[0]?.key} onToggle={(k) => void checks.toggle(k)} />
           ))}
           {dayTest && <TestCard test={dayTest} today={today} due />}
           {upcoming.map((t) => (
