@@ -16,12 +16,14 @@ voice tutor that understands their language with an adaptive plan that changes a
 
 | Item | Where to find it |
 |---|---|
+| Track | **Learn a New Skill** — Sarvam AI Year-End Hackathon |
+| Problem | Beginners know what they want to learn (data scientist, software developer, …) but not where to start, in which order, or how to ask for help in their own language. Manabi assesses, plans the path day by day, and tutors by voice in 10 Indian languages + English. |
+| Live app | **[Try Manabi live](https://13-234-94-74.sslip.io)** — no account needed: choose a sample student (e.g. Kavya) on the sign-in page |
+| Demo video | **[▶ Watch the 78-second demo](docs/demo.mp4)** — opens a sample student, asks Manabi in Hindi and listens to the spoken reply, then shows the study plan |
 | Public GitHub repository | [Manabi source](https://github.com/SwarritSrivastava/Year_End_Hackathon) |
-| Working app | [Live site](https://13-234-94-74.sslip.io) or [local setup](#run-it) |
-| Demo video | [Watch the demo](#demo-video) |
-| Sarvam products | [Product checklist, app entry points and code](#how-it-uses-sarvam) |
-| Indian languages | [Ten supported languages](#what-it-does) |
-| Reproducible setup | [Docker, credentials and optional integrations](#run-it) |
+| Run it yourself | [Step-by-step setup](#run-it) — Docker + one Sarvam API key, about 5 minutes |
+| Sarvam products used | 11 integrations — [product checklist, where to try each one, and the code](https://github.com/SwarritSrivastava/Year_End_Hackathon/blob/main/README.md#how-it-uses-sarvam) |
+| Indian languages | 10 (Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi, Odia) + English — [details](#what-it-does) |
 
 Sarvam's [leaderboard](https://www.sarvam.ai/year-end-hackathon#leaderboard) also counts progress updates, real commit
 days, approved public build posts and product feedback. Build updates use the registered email, public GitHub URL,
@@ -33,7 +35,9 @@ and [leaderboard update form](https://www.sarvam.ai/year-end-hackathon#update).
 
 ### Demo video
 
-https://github.com/user-attachments/assets/751e4fa9-97d6-46e6-855e-47ad10e3149d
+**[▶ Watch the demo video (78 seconds)](docs/demo.mp4)**
+
+The clip opens a sample student without signing up, asks Manabi a question in Hindi and plays the spoken answer, then shows the ordered study plan and skill path. The same file is versioned in this repo at [`docs/demo.mp4`](docs/demo.mp4), and screenshots from it are under [What it does](#what-it-does).
 
 ### Reviewer walkthrough
 
@@ -70,6 +74,18 @@ rebuild the path.
 **Tutoring languages:** Hindi, Bengali, Tamil, Telugu, Gujarati, Kannada, Malayalam, Marathi, Punjabi and Odia,
 plus English. Ask Manabi accepts typed and recorded questions and can read replies in all 11. The navigation is in
 English; the languages available in the optional live voice mode depend on the Samvaad deployment.
+
+### Screenshots
+
+Frames from the [demo video](docs/demo.mp4):
+
+![Ask Manabi answering in Hindi, with lesson sources cited under Based on](docs/screenshots/ask-in-hindi.jpg)
+
+*Ask Manabi answers in Hindi (Listen / Speak), grounded in the app's own lessons shown under “Based on”.*
+
+![Study plan with ordered skills and topic tests](docs/screenshots/study-plan.jpg)
+
+*The study plan: ordered skill path first, then scheduled topic tests that update mastery.*
 
 ## How it uses Sarvam
 
@@ -113,23 +129,54 @@ when voice fails, and lesson search switches to keywords. Plans, practice and pr
 
 ## Run it
 
-You need Docker with Compose v2 and a [Sarvam API key](https://dashboard.sarvam.ai).
+**Prerequisites:** [Docker](https://docs.docker.com/get-docker/) with Compose v2, and a Sarvam API key from
+[Indus, Sarvam's dashboard](https://indus.sarvam.ai/key-management). Nothing else — Node, Python and Postgres
+run inside the containers. The only required setting is the API key; everything else has a working default in
+[`.env.example`](.env.example).
+
+### Step 1 — Clone
 
 ```bash
 git clone https://github.com/SwarritSrivastava/Year_End_Hackathon.git
 cd Year_End_Hackathon
-./scripts/quickstart.sh   # creates .env if needed, builds, waits for the app, prints next steps
 ```
 
-Manual equivalent: `cp .env.example .env` (then set `SARVAM_API_KEY` in `.env`), then `docker compose up`.
-Check your setup any time with `node scripts/doctor.mjs` — it reports which Sarvam integrations are ready without
-printing any secret values.
+### Step 2 — Add your Sarvam API key
 
-The first start takes a few minutes. Then open http://localhost:3000, create an account and select **Ask Manabi**.
-If your key lives in another checkout, pass its `.env` with `docker compose --env-file /path/to/project/.env up --build`.
+```bash
+cp .env.example .env
+# edit .env and set:  SARVAM_API_KEY=<your key from Indus>
+```
 
-If you have a running stack from before the rename, stop it with `docker compose -p learning-buddy down` before starting
-Manabi. The existing data volumes are reused. For a fresh, isolated installation, set `MANABI_VOLUME_PREFIX=manabi`.
+`.env` is git-ignored — never commit it. (No key handy? The app still starts and the sample students work;
+live AI answers, voice and translation need the key.)
+
+### Step 3 — Start everything with one script
+
+```bash
+./scripts/quickstart.sh
+```
+
+This builds and starts all five services (web app, backend API, Postgres, the Python student-intelligence
+service, and the LiteLLM proxy to Sarvam), waits until the app answers, and prints `Manabi is up:
+http://localhost:3000`. The first start takes a few minutes.
+
+Manual equivalent, if you prefer: `docker compose up --build -d`, then open http://localhost:3000.
+
+### Step 4 — Open the app (no account needed for a first look)
+
+Open **http://localhost:3000**. On the sign-in page, choose a sample student — **Kavya** for a guided Python
+exercise, or another student to see a full study plan. Sample sessions expire after 12 hours. To use your own
+progress, create an account and pick a goal (e.g. Software Developer), then take the short starting assessment.
+
+### Step 5 — Verify your setup
+
+```bash
+node scripts/doctor.mjs
+```
+
+It reports which Sarvam integrations are ready, without printing any secret values. The in-app
+**Integrations** page shows the same readiness for all eleven products.
 
 | Page | Address |
 |---|---|
@@ -137,7 +184,18 @@ Manabi. The existing data volumes are reused. For a fresh, isolated installation
 | Admin | http://localhost:3000/admin |
 | Database viewer | http://localhost:8080 |
 
-Browsers allow the microphone only on `localhost` or over https.
+Browsers allow the microphone only on `localhost` or over https, so voice features need one of those.
+
+<details>
+<summary><b>Troubleshooting</b></summary>
+
+- **Port already in use:** set `FRONTEND_PORT`, `BACKEND_PORT` or `ADMINER_PORT` in `.env` (defaults 3000 / 8000 / 8080), then re-run `./scripts/quickstart.sh`.
+- **App did not come up:** `docker compose logs frontend backend`.
+- **Your key lives in another checkout:** `docker compose --env-file /path/to/project/.env up --build`.
+- **Upgrading from the pre-rename stack:** stop it first with `docker compose -p learning-buddy down`; existing data volumes are reused. For a fresh, isolated install, set `MANABI_VOLUME_PREFIX=manabi` in `.env`.
+- **Stop everything:** `docker compose down`. Add `-v` to also delete all data, including accounts.
+
+</details>
 
 ### Sarvam flows are on by default
 
@@ -204,6 +262,9 @@ with their password and connect Google under **Goal** using the same email.
 </details>
 
 ## How it is built
+
+Next.js + React frontend · Node/Express API · Python (FastAPI) student-intelligence service · LiteLLM proxy
+to Sarvam · Postgres — all wired together by `docker-compose.yml` (see [Step 3](#run-it)).
 
 | Folder | What it holds |
 |---|---|
