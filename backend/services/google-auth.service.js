@@ -1,6 +1,11 @@
 import { createHash, randomBytes } from "node:crypto";
 import { OAuth2Client } from "google-auth-library";
 import pool from "../config/db.js";
+import {
+    connectStudentWithIdentity,
+    providerAccountConnected,
+    signInStudentWithIdentity
+} from "./provider-auth.service.js";
 
 export const GOOGLE_CHALLENGE_MAX_AGE_MS = 10 * 60 * 1000;
 
@@ -60,58 +65,8 @@ export async function verifyGoogleSignIn({ browserKey, nonce, sessionId, credent
     return googleIdentityFromClaims(claims, rows[0].nonce);
 }
 
-async function findGoogleStudent(subject) {
-    const { rows } = await pool.query(
-        `SELECT students.* FROM student_auth_identities
-         JOIN students ON students.id = student_auth_identities.student_id
-         WHERE provider = 'google' AND subject = $1 AND students.role = 'student' AND students.demo_expires_at IS NULL`,
-        [subject]
-    );
-    return rows[0];
-}
+export const signInGoogleStudent = (identity) => signInStudentWithIdentity("google", "Google", identity);
 
-export async function signInGoogleStudent({ subject, email, name }) {
-    const existing = await findGoogleStudent(subject);
-    if (existing) return existing;
+export const googleAccountConnected = (studentId) => providerAccountConnected("google", studentId);
 
-    try {
-        await pool.query(
-            `WITH new_student AS (
-                 INSERT INTO students (email, full_name) VALUES ($1, $2)
-                 ON CONFLICT (email) DO NOTHING RETURNING id
-             )
-             INSERT INTO student_auth_identities (provider, subject, student_id)
-             SELECT 'google', $3, id FROM new_student`,
-            [email, name, subject]
-        );
-    } catch (error) {
-        if (error.code !== "23505" || error.constraint !== "student_auth_identities_pkey") throw error;
-    }
-
-    const student = await findGoogleStudent(subject);
-    if (student) return student;
-    throw fail("This email already has a Manabi account. Sign in with your password, then connect Google under Goal.", 409);
-}
-
-export async function googleAccountConnected(studentId) {
-    const { rowCount } = await pool.query(
-        "SELECT 1 FROM student_auth_identities WHERE student_id = $1 AND provider = 'google'",
-        [studentId]
-    );
-    return rowCount > 0;
-}
-
-export async function connectGoogleStudent(studentId, { subject, email }) {
-    const { rowCount } = await pool.query(
-        `INSERT INTO student_auth_identities (provider, subject, student_id)
-         SELECT 'google', $2, id FROM students
-         WHERE id = $1 AND email = $3 AND role = 'student' AND password_hash IS NOT NULL AND demo_expires_at IS NULL
-         ON CONFLICT DO NOTHING`,
-        [studentId, subject, email]
-    );
-    if (rowCount) return;
-
-    const existing = await findGoogleStudent(subject);
-    if (existing?.id === studentId) return;
-    throw fail("Use a Google account with the same email as your Manabi account. It must not already be connected to another account.", 409);
-}
+export const connectGoogleStudent = (studentId, identity) => connectStudentWithIdentity("google", "Google", studentId, identity);
