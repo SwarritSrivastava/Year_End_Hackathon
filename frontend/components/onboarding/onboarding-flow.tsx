@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { post } from "@/lib/api/http";
 import { clearSession, getSession } from "@/lib/session";
 import { loadDraft, newDraft, saveDraft, type Draft } from "@/lib/onboarding/draft";
 import { STEPS } from "@/lib/onboarding/steps";
@@ -92,7 +93,8 @@ export function OnboardingFlow() {
       complete={STEPS.map((st, i) => i <= draft.furthest && Object.keys(validate(st.id, draft)).length === 0)}
       onJump={goTo}
       saveState={saveState}
-      onSignOut={() => {
+      onSignOut={async () => {
+        await post("/auth/logout").catch(() => undefined);
         clearSession();
         router.replace("/login");
       }}

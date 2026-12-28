@@ -1,5 +1,15 @@
 import { pageTitle, pillOutline } from "@/components/studio/styles";
 
+export function AuthDivider({ label }: { label: string }) {
+  return (
+    <div className="flex items-center gap-3 pt-2 text-[0.875rem] text-graphite">
+      <span aria-hidden className="h-px flex-1 bg-line" />
+      <span>{label}</span>
+      <span aria-hidden className="h-px flex-1 bg-line" />
+    </div>
+  );
+}
+
 export function AuthDone({
   headingId,
   title,

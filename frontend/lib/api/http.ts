@@ -1,6 +1,6 @@
 import { ApiError, type AuthApi } from "./types";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "/api/app";
+export const API_BASE = process.env.NEXT_PUBLIC_API_BASE ?? "/api/app";
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response;

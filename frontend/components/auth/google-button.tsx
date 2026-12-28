@@ -4,6 +4,7 @@ import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
 import { post } from "@/lib/api/http";
 import { useAsync } from "@/lib/use-async";
+import { signInButtonWidth } from "@/components/studio/styles";
 import { ErrorNote } from "@/components/ui/states";
 
 type Challenge = { enabled: false } | { enabled: true; client_id: string; nonce: string };
@@ -22,7 +23,7 @@ type GoogleSignIn = {
     size: "large";
     text: "continue_with";
     logo_alignment?: "left" | "center";
-    width?: number;
+    width?: string;
   }): void;
 };
 
@@ -52,9 +53,10 @@ export function GoogleButton({
   useEffect(() => { submit.current = onCredential; }, [onCredential]);
 
   useEffect(() => {
+    const wrapper = container.current;
     const target = button.current;
     const configuration = challenge.data;
-    if (!scriptReady || challenge.loading || !target || !configuration?.enabled) return;
+    if (!scriptReady || challenge.loading || !wrapper || !target || !configuration?.enabled) return;
     const frame = window as Window & { google?: { accounts: { id: GoogleSignIn } } };
     const google = frame.google?.accounts.id;
     if (!google) {
@@ -79,18 +81,26 @@ export function GoogleButton({
         });
       },
     });
-    const measured = container.current?.clientWidth ?? 0;
-    const width = fullWidth && measured >= 200 ? Math.min(Math.floor(measured), 400) : undefined;
-    google.renderButton(target, {
-      theme: "outline",
-      shape: fullWidth ? "rectangular" : "pill",
-      size: "large",
-      text: "continue_with",
-      ...(fullWidth ? { logo_alignment: "center" as const } : {}),
-      ...(width ? { width } : {}),
-    });
+    let renderedWidth: number | undefined;
+    const render = () => {
+      const width = fullWidth ? wrapper.clientWidth : undefined;
+      if (fullWidth && (!width || width === renderedWidth)) return;
+      renderedWidth = width;
+      target.replaceChildren();
+      google.renderButton(target, {
+        theme: "outline",
+        shape: "pill",
+        size: "large",
+        text: "continue_with",
+        ...(width ? { logo_alignment: "center", width: String(width) } : {}),
+      });
+    };
+    render();
+    const observer = fullWidth ? new ResizeObserver(render) : undefined;
+    observer?.observe(wrapper);
     return () => {
       active = false;
+      observer?.disconnect();
       target.replaceChildren();
     };
   }, [challenge.data, challenge.loading, fullWidth, scriptReady]);
@@ -101,7 +111,7 @@ export function GoogleButton({
   const hideButton = busy || !!error || scriptError || challenge.loading;
 
   return (
-    <div ref={container} className={fullWidth ? "mt-6 space-y-3" : "my-4 space-y-3"}>
+    <div ref={container} className={fullWidth ? signInButtonWidth + " mt-6 space-y-3" : "my-4 space-y-3"}>
       <Script
         src="https://accounts.google.com/gsi/client"
         onReady={() => setScriptReady(true)}

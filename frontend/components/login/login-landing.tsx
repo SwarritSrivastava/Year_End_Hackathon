@@ -10,6 +10,8 @@ import { pillDark, pillOutline } from "@/components/studio/styles";
 export function LoginLanding({ children, signup = false }: { children: React.ReactNode; signup?: boolean }) {
   const router = useRouter();
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("oauth_complete") === "github" || params.has("oauth_error")) return;
     if (getSession()) router.replace("/dashboard");
   }, [router]);
   return (

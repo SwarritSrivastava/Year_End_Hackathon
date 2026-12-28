@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { GoogleAccount } from "@/components/auth/google-account";
+import { GitHubAccount } from "@/components/auth/github-account";
 import { pillDark, pillOutline, studioCard } from "@/components/studio/styles";
 import { ApiError, dashboardApi, onboardingApi, type PlanDiff, type PlanVersion } from "@/lib/api";
 import { post } from "@/lib/api/http";
@@ -139,7 +140,8 @@ export function GoalScreen() {
         <span aria-hidden className="font-bold text-accent">View</span>
       </Link>
 
-      <GoogleAccount key={studentId} />
+      <GoogleAccount key={`google-${studentId}`} />
+      <GitHubAccount key={`github-${studentId}`} />
       <button type="button" onClick={() => void signOut()} className={pillOutline}>
         Sign out
       </button>
