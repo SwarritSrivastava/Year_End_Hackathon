@@ -30,6 +30,7 @@ export const failedLoginLimits = (perAccount = 10, perAddress = 50) => [
         (req) => `${address(req)} ${String(req.body?.email ?? "").trim().toLowerCase().slice(0, 255)}`, tooManyLogins, failuresOnly)
 ];
 export const loginLimits = failedLoginLimits();
+export const githubAuthLimit = limiter(120, 60 * 1000, address, "Too many GitHub sign-in attempts. Try again in a minute.");
 export const signupLimit = limiter(30, HOUR, address, "Too many accounts were created from this network. Try again in an hour.");
 
 const dailyLimit = Number(process.env.SARVAM_DAILY_LIMIT) || 500;

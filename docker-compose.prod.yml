@@ -21,6 +21,7 @@ services:
     environment:
       COOKIE_SECURE: "1"
       TRUST_PROXY: "1"
+      PUBLIC_ORIGIN: "https://${DOMAIN}"
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in .env}
       SARVAM_API_KEY: ${SARVAM_API_KEY:?Set SARVAM_API_KEY in .env}
 

@@ -2,6 +2,7 @@ import express from "express";
 import pool from "../config/db.js";
 import adminRoutes from "./admin.routes.js";
 import googleAuthRoutes from "./google-auth.routes.js";
+import githubAuthRoutes from "./github-auth.routes.js";
 import coachingRoutes from "./coaching.routes.js";
 import studyNotesRoutes from "./studyNotes.routes.js";
 import reviewQuestionsRoutes from "./reviewQuestions.routes.js";
@@ -33,6 +34,7 @@ import { clearTokenCookie } from "../utils/token.util.js";
 
 const router = express.Router();
 router.use("/auth/google", googleAuthRoutes);
+router.use("/auth/github", githubAuthRoutes);
 router.use("/me/coaching", coachingRoutes);
 router.use("/me/notes", studyNotesRoutes);
 router.use("/me/review-questions", reviewQuestionsRoutes);
@@ -61,7 +63,7 @@ router.post("/auth/logout", wrap(async (req, res) => {
     res.json({ ok: true });
 }));
 
-router.get("/auth/me", requireAuth, (req, res) => res.json({ student_id: req.user.id, role: req.user.role }));
+router.get("/auth/me", requireAuth, (req, res) => res.json({ student_id: req.user.id, role: req.user.role, name: req.user.name }));
 
 router.get("/me/integrations", requireAuth, wrap(async (_req, res) => {
     const { rows } = await pool.query("SELECT published FROM lesson_dubs WHERE topic_id = $1", [DUB_TOPIC]);

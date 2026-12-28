@@ -33,6 +33,7 @@ const authFrom = (cookieNames) => async (req, res, next) => {
             `
                 SELECT
                     s.role,
+                    s.full_name AS name,
                     s.token_version,
                     (s.demo_expires_at IS NOT NULL OR EXISTS (
                         SELECT 1 FROM student_profiles p WHERE p.student_id = s.id AND p.persona_id IS NOT NULL
@@ -63,6 +64,7 @@ const authFrom = (cookieNames) => async (req, res, next) => {
             id: decoded.id,
             email: decoded.email,
             role: account.role,
+            name: account.name,
             demo: account.demo,
             jti: decoded.jti,
             exp: decoded.exp
