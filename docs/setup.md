@@ -113,6 +113,8 @@ uv run --no-project --with sarvamai --env-file .env python scripts/sarvam_hello.
 | `ADMIN_PASSWORD` | none | Set at least 8 characters to create the admin account |
 | `COOKIE_SECURE` | `0` | Set to `1` when served over https |
 | `GOOGLE_CLIENT_ID` | none | Enables Google sign-in with a Google web client |
+| `GITHUB_CLIENT_ID` / `GITHUB_CLIENT_SECRET` | none | Enables GitHub sign-in (secret stays on the server) |
+| `PUBLIC_ORIGIN` | `http://localhost:3000` | Frontend origin used for the GitHub OAuth redirect URI; production Compose uses `https://${DOMAIN}` |
 
 Each student can send 40 chats, 30 voice questions and 20 listen requests an hour.
 
@@ -122,6 +124,12 @@ To enable Google sign-in, set `GOOGLE_CLIENT_ID` in `.env` and register the webs
 **Authorized JavaScript origins**. For local use, add `http://localhost` and `http://localhost:3000` and open the app
 at `http://localhost:3000`. The popup flow needs no client secret or redirect URI. Existing learners can sign in
 with their password and connect Google under **Goal** using the same email.
+
+To enable GitHub sign-in, create a GitHub OAuth app, set `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.env`, and
+register `<PUBLIC_ORIGIN>/api/app/auth/github/callback` as an authorized redirect URI. For local use, register
+`http://localhost:3000/api/app/auth/github/callback` and open Manabi at `http://localhost:3000`.
+Register the production callback separately in the app settings. GitHub needs a primary verified email;
+existing learners can sign in as usual and connect GitHub under **Goal** using that same email.
 
 <details>
 <summary><b>Reset the data</b></summary>
