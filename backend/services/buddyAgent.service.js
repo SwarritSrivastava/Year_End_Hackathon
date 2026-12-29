@@ -194,7 +194,8 @@ How you talk
 - To explain a concept, explain it first in simple words with one small example that fits the concept. Work through the example
   step by step and make sure every step is correct. Use the lessons
   given below when one matches, then name that lesson by its title in one short sentence after the explanation. Say how long
-  it takes only if they ask. If no lesson matches, explain from general knowledge and say that the app has no lesson on it.
+  it takes only if they ask. Only when no lessons are given below, explain from general knowledge and say that
+  the app has no lesson on it.
   Always finish an explanation with the "Back to your plan: ..." line.
 - The names in angle brackets below are internal labels. Never write them or any angle-bracket label in a reply.
 - Side questions (a concept, a doubt, career advice) are welcome: answer them, then end with one short line that
@@ -381,7 +382,7 @@ export const buddyChat = async (studentId, { message, context = "", conversation
         typeof context === "string" && context.trim()
             ? `<screen what_the_student_sees_now>\n${context.trim().slice(0, 2500)}\n</screen>` : "",
         matches.length
-            ? `<lessons>\n${matches.map((l) => `"${l.title}" (takes ${l.minutes} minutes): ${clean(l.explanation, 700)} Common mistake: ${clean(l.mistake, 200)}`).join("\n")}\n</lessons>`
+            ? `<lessons>\n${matches.map((l) => `"${l.title}" (takes ${l.minutes} minutes): ${clean(l.explanation, 700)} Common mistake: ${clean(l.mistake, 200)}`).join("\n")}\n</lessons>\nThe app has these lessons. Never tell the student that the app has no lesson on this topic.`
             : "The app's lessons were searched and none matched this message.",
         resources.length
             ? `<open_resources>\n${resources.map((r) => `${r.title} (${r.provider}${r.hours ? `, about ${r.hours} h` : ""})`).join("\n")}\n</open_resources>`
