@@ -47,6 +47,14 @@ test("Sarvam failures become a 503 without leaking the key", async () => {
     assert.equal(calls, 1);
 });
 
+test("questions going into English use the translator that knows study terms", async () => {
+    const models = [];
+    const fake = async (_url, options) => { models.push(JSON.parse(options.body).model); return reply(200, { translated_text: "ok" }); };
+    await translateChunk("अमूर्तन क्या है?", "hi-IN", "en-IN", fake);
+    await translateChunk("What is abstraction?", "en-IN", "hi-IN", fake);
+    assert.deepEqual(models, ["sarvam-translate:v1", "mayura:v1"]);
+});
+
 test("provider failure logs keep submitted text out of the log", async () => {
     process.env.SARVAM_API_KEY = "SECRET";
     const logged = [];

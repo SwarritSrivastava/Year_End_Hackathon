@@ -51,7 +51,7 @@ const postJson = (what, path, body, fetchImpl) =>
 
 export const translateChunk = async (input, source, target, fetchImpl = fetch) => {
     const data = await postJson("Translation", "/translate", {
-        model: "mayura:v1", input, source_language_code: source, target_language_code: target
+        model: target === "en-IN" ? "sarvam-translate:v1" : "mayura:v1", input, source_language_code: source, target_language_code: target
     }, fetchImpl);
     const text = String(data.translated_text || "").trim();
     if (!text) throw failed("Translation", null, "empty translation");
