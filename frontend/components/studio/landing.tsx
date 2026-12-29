@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { getSession } from "@/lib/session";
 import { BookStack } from "./brand";
 import { StudioPublicHeader } from "./header";
-import { chip, pillDark, pillOutline, pillPanel, studioCard } from "./styles";
+import { chip, pillDark, pillOutline, studioCard } from "./styles";
 
 const SAMPLE = "/login#sample-students";
 
@@ -47,17 +47,7 @@ export function Landing() {
   if (!signedOut) return null;
   return (
     <div className="min-h-dvh">
-      <StudioPublicHeader>
-        <Link href={SAMPLE} className={pillPanel + " max-lg:hidden"}>
-          Reviewing Manabi? Try a sample student
-        </Link>
-        <Link href="/login" className={pillOutline}>
-          Sign in
-        </Link>
-        <Link href="/signup" className={pillDark + " px-6 max-sm:hidden"}>
-          Create your plan
-        </Link>
-      </StudioPublicHeader>
+      <StudioPublicHeader />
 
       <main className="mx-auto flex w-full max-w-[1240px] flex-col gap-8 px-4 py-6 sm:px-8">
         <section className="grid items-center gap-8 rounded-hero bg-sage p-6 sm:p-8 lg:grid-cols-12">
